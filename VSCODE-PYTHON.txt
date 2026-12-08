@@ -1,0 +1,85 @@
+WHY VS CODE RAN THE WRONG PYTHON  (fixed 2026-12-08)
+======================================================
+
+What happened
+-------------
+You pressed "Run Python File" in VS Code and it used
+    C:\Users\Ahmed\.local\bin\python3.14.exe      (host Python 3.14)
+instead of
+    <stick>\python\python.exe                    (stick Python 3.12.15)
+
+Why
+---
+The VS Code Python extension does NOT look at "the python folder next to
+the project". It searches:
+  1. the Windows registry (HKCU\Software\Python\PythonCore\...)  -> your
+     registry points at a long-gone OpenClaude-Portable Python 3.12 that
+     no longer exists on disk, so that entry was skipped;
+  2. whatever is on PATH;
+  3. conda / pyenv / pipenv / poetry / .venv folders.
+
+The stick's python.exe is a *portable* Python. It is not registered and
+it is not on PATH, so the extension never found it. It found the two
+host interpreters that ARE discoverable (uv's cpython-3.14.5 and the
+~/.local/bin shim) and picked one of them.
+
+Proof, from VS Code's own log on the stick:
+  VS code\data\user-data\logs\<session>\window1\exthost\
+      ms-python.vscode-python-envs\Python Environments.log
+    "Discovered env: C:\Users\Ahmed\AppData\Roaming\uv\python\cpython-3.14.5-...\python.exe"
+    "Discovered env: C:\Users\Ahmed\.local\bin\python3.14.exe"
+    "Environment discovery complete: 2 environments found"
+  -> zero stick environments. The stick python was never a candidate.
+
+The fix (already applied)
+-------------------------
+1. .vscode/settings.json next to each day's folder, with
+       "python.defaultInterpreterPath": "${workspaceFolder}/../../../python/python.exe"
+   The path is relative, so it keeps working whichever drive letter the
+   stick gets when you plug it into another machine.
+
+2. Start-VSCode.bat on the stick now puts the stick's python folder on
+   PATH and exports STICK_PY, so integrated terminals and the extension
+   both see it.
+
+3. pandas installed into the stick's python (it was only on the other
+   copy of the stick):
+       "<stick>\python\python.exe" -m pip install --no-cache-dir pandas
+
+WHAT YOU MUST DO NOW
+---------------------
+1. In VS Code: Ctrl+Shift+P  ->  "Developer: Reload Window"
+   (just reopening the file is not enough - the extension caches the
+   interpreter list for the session)
+
+2. Ctrl+Shift+P -> "Python: Select Interpreter"
+   You should now see "Python 3.12.15" pointing at ...\python\python.exe
+   Pick it if it is not already selected.
+
+3. Bottom-right of VS Code should show "Python 3.12.15 (stick)".
+
+4. Run a file. The terminal line must read:
+       & '...\Virtual flash drive\python\python.exe' '...'
+   NOT
+       & 'C:\Users\Ahmed\.local\bin\python3.14.exe' '...'
+
+IF IT STILL PICKS THE HOST PYTHON
+---------------------------------
+The workspace folder you opened in VS Code is the folder that decides the
+relative path. Open the folder that contains .vscode, i.e. make sure you
+opened  ...\cs-journey\day01  (not the single .py file, and not
+...\Virtual flash drive\ root). If you opened a single file, VS Code has
+no workspace folder and the relative path cannot resolve.
+
+MANUAL OVERRIDE (always works)
+------------------------------
+    Ctrl+Shift+P -> "Python: Select Interpreter" -> "Enter interpreter path"
+    -> paste:  C:\Users\Ahmed\Downloads\Virtual flash drive\python\python.exe
+
+THEN ALWAYS RUN SCRIPTS LIKE THIS (works with any editor, no VS Code
+settings involved):
+    cd "C:\Users\Ahmed\Downloads\Virtual flash drive"
+    .\python\python.exe files\cs-journey\day01\ex01_basics.py
+
+The rule from AGENTS.md: use ..\python\python.exe, never the host's
+Python. The host's 3.14 is only for the tools you install with uv.
