@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associate Degree (2-Year) CS Curriculum – Online Plan</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+  h1{border-bottom:3px solid #1a4f8b;padding-bottom:.3rem}
+  h2{background:#1a4f8b;color:#fff;padding:.4rem .8rem;margin-top:2rem;border-radius:4px}
+  .course{border:1px solid #ccc;border-radius:6px;padding:.8rem 1rem;margin:1rem 0;background:#fafafa}
+  .course.cat-cs{background:#e6f4ea;border-color:#a8d5b5}
+  .course.cat-math{background:#e7f0fb;border-color:#a9c4e8}
+  .course.cat-other{background:#fbf1de;border-color:#e0cb9c}
+  .legend{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0;font-size:.9rem}
+  .legend span{display:inline-block;padding:.25rem .6rem;border-radius:4px;border:1px solid #ccc}
+  .course h3{margin:.1rem 0 .5rem;color:#1a4f8b}
+  .course h4{margin:.6rem 0 .2rem;font-size:.9rem;text-transform:uppercase;color:#555}
+  ul{margin:.2rem 0 .4rem 1.2rem;padding:0}
+  .note{font-size:.85rem;color:#a33}
+  .gap{font-size:.85rem;color:#a33;font-style:italic}
+  nav a{margin-right:1rem}
+  
+  .quiz label{display:block;margin:.15rem 0}
+.quiz .q{margin:.8rem 0}
+.quiz button{padding:.4rem 1rem;background:#1a4f8b;color:#fff;border:0;border-radius:4px;cursor:pointer}
+#placeResult{font-weight:bold;margin-top:.8rem;padding:.6rem;background:#eef4fb;border-radius:4px;display:none}
+  
+  
+</style>
+</head>
+<body>
+<h1>Associate Degree (2-Year) Computer Science Curriculum</h1>
+
+<p class="legend">
+  <span style="background:#e6f4ea;border-color:#a8d5b5">CS (incl. AI)</span>
+  <span style="background:#e7f0fb;border-color:#a9c4e8">Math</span>
+  <span style="background:#fbf1de;border-color:#e0cb9c">Other</span>
+</p>
+  
+  <h2>Year 0 / Pre-Entry – Precalculus and Placement</h2>
+
+<div class="course cat-math">
+  <h3>Precalculus (Placement Diagnostic + Course)</h3>
+  <p class="note">Take the diagnostic first. The score tells you whether to review algebra, take the full precalculus course, or go straight to Calculus I.</p>
+
+  <h4>Step 1 – Placement diagnostic (12 questions)</h4>
+  <form class="quiz" id="placeForm">
+    <div class="q">1. Solve 2x + 3 = 11.
+      <label><input type="radio" name="q1" value="a"> x = 3</label>
+      <label><input type="radio" name="q1" value="b"> x = 4</label>
+      <label><input type="radio" name="q1" value="c"> x = 7</label></div>
+    <div class="q">2. Factor x² − 5x + 6.
+      <label><input type="radio" name="q2" value="a"> (x − 2)(x − 3)</label>
+      <label><input type="radio" name="q2" value="b"> (x + 2)(x + 3)</label>
+      <label><input type="radio" name="q2" value="c"> (x − 1)(x − 6)</label></div>
+    <div class="q">3. Solve x² − 4x − 5 = 0.
+      <label><input type="radio" name="q3" value="a"> x = 5 or x = −1</label>
+      <label><input type="radio" name="q3" value="b"> x = −5 or x = 1</label>
+      <label><input type="radio" name="q3" value="c"> x = 4 or x = 5</label></div>
+    <div class="q">4. If f(x) = x² + 1 and g(x) = 2x − 3, find f(g(2)).
+      <label><input type="radio" name="q4" value="a"> 2</label>
+      <label><input type="radio" name="q4" value="b"> 5</label>
+      <label><input type="radio" name="q4" value="c"> 10</label></div>
+    <div class="q">5. What is the domain of f(x) = √(x − 3)?
+      <label><input type="radio" name="q5" value="a"> x ≤ 3</label>
+      <label><input type="radio" name="q5" value="b"> x ≥ 3</label>
+      <label><input type="radio" name="q5" value="c"> all real numbers</label></div>
+    <div class="q">6. Evaluate log₂(8).
+      <label><input type="radio" name="q6" value="a"> 2</label>
+      <label><input type="radio" name="q6" value="b"> 3</label>
+      <label><input type="radio" name="q6" value="c"> 4</label></div>
+    <div class="q">7. Solve 2ˣ = 16.
+      <label><input type="radio" name="q7" value="a"> x = 4</label>
+      <label><input type="radio" name="q7" value="b"> x = 8</label>
+      <label><input type="radio" name="q7" value="c"> x = 2</label></div>
+    <div class="q">8. Evaluate sin(30°).
+      <label><input type="radio" name="q8" value="a"> √3/2</label>
+      <label><input type="radio" name="q8" value="b"> 1/2</label>
+      <label><input type="radio" name="q8" value="c"> 1</label></div>
+    <div class="q">9. Evaluate cos(π).
+      <label><input type="radio" name="q9" value="a"> 1</label>
+      <label><input type="radio" name="q9" value="b"> 0</label>
+      <label><input type="radio" name="q9" value="c"> −1</label></div>
+    <div class="q">10. Find the inverse of f(x) = 3x − 6.
+      <label><input type="radio" name="q10" value="a"> (x + 6)/3</label>
+      <label><input type="radio" name="q10" value="b"> (x − 6)/3</label>
+      <label><input type="radio" name="q10" value="c"> 3x + 6</label></div>
+    <div class="q">11. Find the slope of the line through (1, 2) and (3, 8).
+      <label><input type="radio" name="q11" value="a"> 2</label>
+      <label><input type="radio" name="q11" value="b"> 3</label>
+      <label><input type="radio" name="q11" value="c"> 6</label></div>
+    <div class="q">12. What is the period of y = sin(2x)?
+      <label><input type="radio" name="q12" value="a"> π</label>
+      <label><input type="radio" name="q12" value="b"> 2π</label>
+      <label><input type="radio" name="q12" value="c"> 4π</label></div>
+    <button type="button" onclick="scorePlacement()">Score my placement</button>
+    <div id="placeResult"></div>
+  </form>
+
+  <p><strong>Official-style practice tests:</strong></p>
+  <ul>
+    <li><a href="https://openstax.org/books/precalculus-2e/pages/2-practice-test">OpenStax Precalculus 2e – chapter practice tests (each chapter ends with one)</a></li>
+    <li><a href="https://www.google.com/search?q=CLEP+Precalculus+practice+test">CLEP Precalculus practice test (credit-by-exam option)</a></li>
+    <li><a href="https://www.google.com/search?q=AP+Precalculus+practice+exam">AP Precalculus practice exam</a></li>
+  </ul>
+
+  <h4>Step 2 – Course materials</h4>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://openstax.org/details/books/precalculus-2e">OpenStax Precalculus 2e (free online text with exercises and practice tests)</a></li>
+    <li><a href="https://www.khanacademy.org/math/precalculus">Khan Academy: Precalculus</a></li>
+    <li><a href="https://www.edx.org/search?q=precalculus">edX: Precalculus courses</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>OpenStax, <em>Precalculus 2e</em> (free; Abramson et al.)</li>
+    <li>Stewart, Redlin &amp; Watson, <em>Precalculus: Mathematics for Calculus</em></li>
+    <li>Gelfand &amp; Shen, <em>Algebra</em> (enrichment)</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Professor+Leonard+Precalculus+College+Algebra&sp=EgIQAw%253D%253D">Professor Leonard – Precalculus / College Algebra</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Professor+Leonard+Trigonometry&sp=EgIQAw%253D%253D">Professor Leonard – Trigonometry</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=freeCodeCamp+Precalculus+full+course">freeCodeCamp – Precalculus full course</a></li>
+  </ul>
+
+  <h4>Placement rule</h4>
+  <ul>
+    <li>0–5 correct: Algebra review (Khan Academy Algebra 1/2), then Precalculus.</li>
+    <li>6–9 correct: Take the full Precalculus module, focusing on the topics you missed.</li>
+    <li>10–12 correct: Go directly to Calculus I.</li>
+  </ul>
+</div>
+
+<script>
+function scorePlacement(){
+  const key={q1:'b',q2:'a',q3:'a',q4:'a',q5:'b',q6:'b',q7:'a',q8:'b',q9:'c',q10:'a',q11:'b',q12:'a'};
+  const topics={q1:'linear equations',q2:'factoring',q3:'quadratics',q4:'function composition',q5:'domain',q6:'logarithms',q7:'exponentials',q8:'trig values',q9:'unit circle',q10:'inverse functions',q11:'slope',q12:'trig graphs'};
+  let score=0, missed=[], skipped=0;
+  for(const k in key){
+    const v=document.querySelector('input[name='+k+']:checked');
+    if(!v){skipped++;continue;}
+    if(v.value===key[k]) score++; else missed.push(topics[k]);
+  }
+  let rec = score<=5 ? 'Start with an algebra review, then take Precalculus.'
+          : score<=9 ? 'Take the full Precalculus module.'
+          : 'Place into Calculus I.';
+  const out=document.getElementById('placeResult');
+  out.style.display='block';
+  out.textContent='Score: '+score+'/12. '+rec+(missed.length?' Review: '+missed.join(', ')+'.':'')+(skipped?' ('+skipped+' unanswered)':'');
+}
+</script>
+  
+  
+<p>Years 1–2 core, drawn from the 4-year plan. Links to courses and videos are search links.</p>
+
+<h2>Year 1 – Fall</h2>
+
+<div class="course cat-cs">
+  <h3>Intro Programming</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.edx.org/search?q=CS50%27s+Introduction+to+Computer+Science">edX: HarvardX CS50's Introduction to Computer Science</a></li>
+    <li><a href="https://www.udacity.com/catalog?searchValue=Programming%20for%20Data%20Science%20with%20Python">Udacity: Programming for Data Science with Python</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Guttag, <em>Introduction to Computation and Programming Using Python</em></li>
+    <li>Matthes, <em>Python Crash Course</em></li>
+    <li>Ceder, <em>The Quick Python Book</em></li>
+    <li>Saha, <em>Doing Math with Python</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Harvard+CS50+Full+Computer+Science+University+Course&sp=EgIQAw%253D%253D">Harvard CS50 – Full Computer Science University Course</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=CS50%27s+Introduction+to+Programming+with+Python&sp=EgIQAw%253D%253D">CS50's Introduction to Programming with Python</a></li>
+  </ul>
+</div>
+
+<div class="course cat-math">
+  <h3>Calculus I</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.edx.org/search?q=DelftX+Mastering+Calculus">edX: DelftX Mastering Calculus</a></li>
+    <li><a href="https://www.edx.org/search?q=MITx+Single+Variable+Calculus">edX: MITx Single Variable Calculus series</a></li>
+    <li><a href="https://www.udacity.com/catalog?searchValue=Calculus%20Essentials">Udacity: Calculus Essentials (lighter, ML-focused)</a></li>
+    <li><a href="https://ocw.mit.edu/search/?q=18.01">MIT OCW 18.01</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Stewart, <em>Calculus</em></li>
+    <li>Larson, <em>Calculus</em> (10th ed)</li>
+    <li>Lang, <em>A First Course in Calculus</em></li>
+    <li>Swokowski, <em>Calculus with Analytic Geometry</em></li>
+    <li>Leithold, <em>The Calculus with Analytic Geometry</em></li>
+    <li>Thompson, <em>Calculus Made Easy</em> (gentle supplement)</li>
+    <li>Spivak, <em>Calculus</em> (rigorous honors option)</li>
+    <li>Kojima, <em>Manga Guide to Calculus</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Professor+Leonard+Calculus+1+Full+Length+Videos&sp=EgIQAw%253D%253D">Professor Leonard – Calculus 1 (Full Length Videos)</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Calculus+I+Complete+Course+with+Guided+Notes&sp=EgIQAw%253D%253D">Calculus I, Complete Course with Guided Notes</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Linda+Green+UNC+Calculus+1+freeCodeCamp">Dr. Linda Green – UNC Calculus 1 (freeCodeCamp)</a></li>
+  </ul>
+</div>
+
+<div class="course cat-math">
+  <h3>Discrete Mathematics</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/search/?q=6.042">MIT OCW 6.042 (full video course)</a></li>
+    <li><a href="https://www.edx.org/search?q=Discrete+Math+for+Computer+Science">edX: Discrete Math for Computer Science (about 2 hours only)</a></li>
+    <li><a href="https://www.udemy.com/courses/search/?q=discrete+mathematics">Udemy: Discrete Mathematics (about 19 hours)</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Epp, <em>Discrete Mathematics with Applications</em> (5th ed, standard text)</li>
+    <li>Levin, <em>Discrete Mathematics</em> (open text)</li>
+    <li>Kolman, <em>Discrete Mathematical Structures</em></li>
+    <li>Belcastro, <em>Discrete Mathematics with Ducks</em></li>
+    <li>Hammack, <em>Book of Proof</em></li>
+    <li>Velleman, <em>How to Prove It</em></li>
+    <li>Chartrand, <em>Mathematical Proofs</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Discrete+Mathematics+My+Lesson+full+course&sp=EgIQAw%253D%253D">Discrete Mathematics (My Lesson), 6-hour full course</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Discrete+Math+Lecture+playlist&sp=EgIQAw%253D%253D">Discrete Math Lecture playlist</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Discrete+Math+for+CS+Explained+Visually">Discrete Math for CS, Explained Visually</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Lecture+Series+on+Discrete+Mathematics&sp=EgIQAw%253D%253D">Lecture Series on Discrete Mathematics (logic, proofs, relations, functions, graphs)</a></li>
+  </ul>
+</div>
+
+<div class="course cat-other">
+  <h3>Writing, Computing and Society Seminar</h3>
+  <h4>Courses</h4>
+  <ul><li class="gap">TBD</li></ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Fowler &amp; Aaron, <em>The Little Brown Handbook</em> (composition handbook)</li>
+    <li>Hayot, <em>The Elements of Academic Style</em></li>
+    <li>Zinsser, <em>Writing to Learn</em></li>
+    <li>Swan, <em>Practical English Usage</em></li>
+    <li>Ogden, <em>Basic English</em> (supplement)</li>
+    <li>Dasgupta, <em>Computer Science: A Very Short Introduction</em></li>
+    <li>Vallor, <em>The AI Mirror</em></li>
+    <li>Bonini &amp; Treré, <em>Algorithms of Resistance</em></li>
+    <li>McLuhan, <em>Understanding Media</em></li>
+    <li>Wiener, <em>Cybernetics</em></li>
+    <li>Coeckelbergh (listed as "Capelen"), <em>Making AI Intelligible</em></li>
+    <li>Zuboff, <em>The Age of Surveillance Capitalism</em></li>
+    <li>Mallaby, <em>The Infinity Machine</em></li>
+  </ul>
+  <h4>Articles</h4>
+  <ul>
+        
+               <li>
+
+
+            <a href="https://www.nytimes.com/2026/12/14/style/gen-z-fobo-career-anxiety-ai.html?unlocked_article_code=1.X1E.D4kZ.IEkD_sdamfYC&smid=url-share">
+              
+       Why Gen Z Has ‘FOBO’
+                 
+                 </a>, New York Times, Dec 14, 2026. 
+
+
+          </li>
+          <li>
+
+          <a href="https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html?unlocked_article_code=1.X1E.AwYQ.3cjt6oMYbgCH&smid=url-share">
+            
+            
+           This fall, my A.I. agent did something I never did: graduate from college
+            
+            </a>, New York Times, Dec 14, 2026. 
+
+          </li>
+
+  </ul>
+  <h4>YouTube</h4>
+  <ul><li class="gap">TBD</li></ul>
+</div>
+
+<h2>Year 1 – Spring</h2>
+
+<div class="course cat-cs">
+  <h3>Data Structures</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.edx.org/search?q=Georgia+Tech+Data+Structures+and+Algorithms+Professional+Certificate">edX: Georgia Tech Data Structures and Algorithms Professional Certificate (Java)</a></li>
+    <li><a href="https://www.udacity.com/catalog?searchValue=Data%20Structures">Udacity: Data Structures (Python); C/C++ Data Structures</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Goodrich, <em>Data Structures &amp; Algorithms in Python</em></li>
+    <li>Wengrow, <em>A Common-Sense Guide to Data Structures and Algorithms</em></li>
+    <li>Bhargava, <em>Grokking Algorithms</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Princeton+Data+Structures+and+Algorithms+Sedgewick+Wayne&sp=EgIQAw%253D%253D">Princeton Data Structures and Algorithms (Sedgewick &amp; Wayne)</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Data+Structures+and+Algorithms+Specialization+UC+San+Diego&sp=EgIQAw%253D%253D">UC San Diego Data Structures and Algorithms Specialization</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=William+Fiset+data+structures&sp=EgIQAw%253D%253D">William Fiset – Data Structures</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=MIT+OCW+6.006+Introduction+to+Algorithms&sp=EgIQAw%253D%253D">MIT OCW 6.006</a></li>
+  </ul>
+</div>
+
+<div class="course cat-math">
+  <h3>Calculus II (multivariable / vector)</h3>
+  <p class="note">Optional for some AS tracks; usually needed for transfer to a BS in CS.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.edx.org/search?q=DelftX+Calculus+II+Multivariable+Functions">edX: DelftX Calculus II: Multivariable Functions</a></li>
+    <li><a href="https://ocw.mit.edu/search/?q=18.02">MIT OCW 18.02</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Stewart, <em>Calculus</em> (continued)</li>
+    <li>Colley, <em>Vector Calculus</em></li>
+    <li>Lang, <em>Calculus of Several Variables</em></li>
+    <li>Schey, <em>Div, Grad, Curl, and All That</em></li>
+    <li>Legendre, <em>Calculus</em> vols 1–3</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul><li class="gap">TBD. Professor Leonard's Calculus 1 series ends at integration, area, volume and arc length.</li></ul>
+</div>
+
+<div class="course cat-other">
+  <h3>Lab Science (Physics) – Y1 Spring / Y2 Spring</h3>
+  <h4>Courses</h4>
+  <ul><li class="gap">TBD</li></ul>
+  <h4>Books</h4>
+  <ul><li>Halliday, <em>Fundamentals of Physics Extended</em> (9th ed)</li></ul>
+  <h4>YouTube</h4>
+  <ul><li class="gap">TBD</li></ul>
+</div>
+
+<h2>Year 2 – Fall</h2>
+
+<div class="course cat-cs">
+  <h3>Algorithms and Analysis</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.edx.org/search?q=UC+San+Diego+Algorithms+and+Data+Structures+MicroMasters">edX: UC San Diego Algorithms and Data Structures MicroMasters</a></li>
+    <li><a href="https://www.udacity.com/catalog?searchValue=Intro%20to%20Algorithms">Udacity: Intro to Algorithms; Data Structures and Algorithms Nanodegree</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Cormen et al., <em>Introduction to Algorithms</em> (CLRS)</li>
+    <li>Erickson, <em>Algorithms</em></li>
+    <li>Knuth, <em>The Art of Computer Programming</em> (reference)</li>
+    <li>Graham/Knuth/Patashnik, <em>Concrete Mathematics</em></li>
+    <li>Bhargava, <em>Grokking Algorithms</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=UC+San+Diego+Algorithmic+Toolbox+Algorithms+on+Graphs+Algorithms+on+Strings&sp=EgIQAw%253D%253D">UC San Diego: Algorithmic Toolbox, Algorithms on Graphs, Algorithms on Strings</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=MIT+6.006+2011+Introduction+to+Algorithms&sp=EgIQAw%253D%253D">MIT OCW 6.006 (2011)</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Tim+Roughgarden+Algorithms+Illuminated+lectures">Tim Roughgarden – Algorithms Illuminated lectures</a></li>
+  </ul>
+</div>
+
+<div class="course cat-math">
+  <h3>Linear Algebra, Probability and Statistics</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.deeplearning.ai/courses/mathematics-for-machine-learning-and-data-science-specialization/">DeepLearning.AI: Mathematics for Machine Learning and Data Science</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Strang, <em>Introduction to Linear Algebra</em></li>
+    <li>Strang, <em>Linear Algebra and Its Applications</em></li>
+    <li>Lay, <em>Linear Algebra and Its Applications</em> (5th ed)</li>
+    <li>Friedberg, <em>Linear Algebra</em> (4th ed)</li>
+    <li>Hoffman &amp; Kunze, <em>Linear Algebra</em></li>
+    <li>Klein, <em>Coding the Matrix</em> (CS-oriented)</li>
+    <li>Tsukada, <em>Linear Algebra with Python</em></li>
+    <li>Takahashi, <em>Manga Guide to Linear Algebra</em></li>
+    <li>Ross, <em>A First Course in Probability</em> (9th ed)</li>
+    <li>Wackerly, <em>Mathematical Statistics</em></li>
+    <li>Wasserman, <em>All of Statistics</em></li>
+    <li>Mosteller, <em>Probability and Statistics</em></li>
+    <li>Feller, <em>Probability and Applications</em></li>
+    <li>Takahashi, <em>Manga Guide to Statistics</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=3Blue1Brown+Essence+of+Linear+Algebra&sp=EgIQAw%253D%253D">3Blue1Brown – Essence of Linear Algebra</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=3Blue1Brown+Essence+of+Calculus&sp=EgIQAw%253D%253D">3Blue1Brown – Essence of Calculus</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=StatQuest+Statistics+Fundamentals&sp=EgIQAw%253D%253D">StatQuest – Statistics Fundamentals</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Brandon+Foltz+Introduction+to+Probability&sp=EgIQAw%253D%253D">Brandon Foltz – Introduction to Probability</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Professor+Leonard+Statistics+Full+Length+Videos&sp=EgIQAw%253D%253D">Professor Leonard – Statistics (Full Length Videos)</a></li>
+  </ul>
+</div>
+
+<div class="course cat-cs">
+  <h3>Computer Organization and Architecture</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.edx.org/search?q=HarveyMuddX+Computer+Architecture">edX: HarveyMuddX Computer Architecture (14 weeks, best match)</a></li>
+    <li><a href="https://www.edx.org/search?q=MIT+Computation+Structures+2+Computer+Architecture">edX: MIT Computation Structures 2: Computer Architecture</a></li>
+    <li><a href="https://www.edx.org/search?q=Arm+Computer+Architecture+Essentials">edX: Arm Computer Architecture Essentials on Arm</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Bryant &amp; O'Hallaron, <em>Computer Systems: A Programmer's Perspective</em> (CSAPP)</li>
+    <li>Petzold, <em>Code: The Hidden Language of Computer Hardware and Software</em></li>
+    <li>Petzold, <em>The Annotated Turing</em> (supplement)</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Computer+Architecture+Lectures+Anshul+Kumar+IIT+Delhi&sp=EgIQAw%253D%253D">Computer Architecture Lectures (Prof. Anshul Kumar, IIT Delhi)</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Computer+Organization+and+Architecture+GATE&sp=EgIQAw%253D%253D">Computer Organization and Architecture (GATE-oriented)</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Berkeley+CS+61C+lectures&sp=EgIQAw%253D%253D">Berkeley CS 61C</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=MIT+6.004+Computation+Structures&sp=EgIQAw%253D%253D">MIT 6.004</a></li>
+  </ul>
+</div>
+
+<h2>Year 2 – Spring</h2>
+
+<div class="course cat-cs">
+  <h3>Systems Programming (C/Unix)</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.udacity.com/catalog?searchValue=C%2FC%2B%2B%20Data%20Structures">Udacity: C/C++ Data Structures (partial match)</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><em>Linux with Operating System Concepts</em></li>
+    <li><em>CompTIA Linux Complete</em> (supplement)</li>
+    <li>CSAPP (partial coverage)</li>
+    <li class="gap">Still to acquire: Kernighan &amp; Ritchie, <em>The C Programming Language</em> (2nd ed); optional Stevens &amp; Rago, <em>Advanced Programming in the UNIX Environment</em>, or Kerrisk, <em>The Linux Programming Interface</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=UNSW+COMP1521+Computer+Systems+Fundamentals&sp=EgIQAw%253D%253D">UNSW COMP1521 – Computer Systems Fundamentals</a></li>
+  </ul>
+</div>
+
+<div class="course cat-cs">
+  <h3>Foundations of Programming Languages</h3>
+  <p class="note">Often a transfer or elective course at the 2-year level.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.coursera.org/search?query=Programming%20Languages%20Dan%20Grossman">Coursera: Dan Grossman, UW Programming Languages</a></li>
+    <li><a href="https://www.edx.org/search?q=Compilers">edX: Compilers (related)</a></li>
+    <li><a href="https://www.udacity.com/catalog?searchValue=Compilers">Udacity: Compilers: Theory and Practice (related)</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Krishnamurthi, <em>Programming Languages: Application and Interpretation</em> (PLAI)</li>
+    <li>Pierce, <em>Types and Programming Languages</em></li>
+    <li>Abelson &amp; Sussman, <em>Structure and Interpretation of Computer Programs</em> (SICP)</li>
+    <li>Hindley &amp; Seldin, <em>Lambda-Calculus and Combinators</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul><li class="gap">TBD</li></ul>
+</div>
+
+<div class="course cat-cs">
+  <h3>Theory of Computation</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.udacity.com/catalog?searchValue=Intro%20to%20Theoretical%20Computer%20Science">Udacity: Intro to Theoretical Computer Science (free; NP-completeness and unsolvability, no automata)</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Sipser, <em>Introduction to the Theory of Computation</em> (3rd ed, canonical text)</li>
+    <li>Petzold, <em>The Annotated Turing</em></li>
+    <li>von Neumann, <em>Theory of Automata</em></li>
+    <li>Markov, <em>Theory of Algorithms</em></li>
+    <li>Goldstein, <em>Incompleteness</em> (context)</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Neso+Academy+Theory+of+Computation+Automata+Theory&sp=EgIQAw%253D%253D">Neso Academy – Theory of Computation and Automata Theory</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Easy+Theory+Intro+Theory+of+Computation+Lectures&sp=EgIQAw%253D%253D">Easy Theory – Intro Theory of Computation Lectures</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Theory+of+Computation+65+lectures&sp=EgIQAw%253D%253D">Theory of Computation, 65 lectures</a></li>
+  </ul>
+</div>
+  
+  
+  <h2>Year 2 – Spring (Add-on electives): Introduction to AI and Machine Learning</h2>
+
+<div class="course cat-cs">
+  <h3>Introduction to AI and Machine Learning</h3>
+  <p class="note">Take this after Data Structures, Linear Algebra/Statistics and Intro Programming. The Y3 AI/ML course in the full plan builds on it.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.elementsofai.com/">Elements of AI – University of Helsinki / MinnaLearn (free, non-technical, start here)</a></li>
+    <li><a href="https://developers.google.com/machine-learning/crash-course">Google Machine Learning Crash Course (free, about 15 hours, includes neural networks, embeddings and an LLM module)</a></li>
+    <li><a href="https://course.fast.ai/">fast.ai – Practical Deep Learning for Coders, Part 1 (9 lessons of about 90 minutes, PyTorch and Hugging Face)</a></li>
+    <li><a href="https://www.coursera.org/specializations/machine-learning-introduction">DeepLearning.AI / Stanford: Machine Learning Specialization</a></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em></li>
+    <li>Chollet, <em>Deep Learning with Python</em></li>
+    <li>Deisenroth et al., <em>Mathematics for Machine Learning</em></li>
+    <li>Alheraki, <em>AI Concepts Using Python</em></li>
+    <li>Vallor, <em>The AI Mirror</em> (ethics reading)</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=3Blue1Brown+Neural+Networks&sp=EgIQAw%253D%253D">3Blue1Brown – Neural Networks</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=StatQuest+Machine+Learning&sp=EgIQAw%253D%253D">StatQuest – Machine Learning</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=fast.ai+Practical+Deep+Learning+for+Coders&sp=EgIQAw%253D%253D">fast.ai – Practical Deep Learning for Coders</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Andrej+Karpathy+Neural+Networks+Zero+to+Hero&sp=EgIQAw%253D%253D">Andrej Karpathy – Neural Networks: Zero to Hero</a></li>
+  </ul>
+  <h4>Suggested project</h4>
+  <ul>
+    <li>Train a simple classifier (fast.ai Lesson 1 or the Crash Course exercises) and write a one-page analysis of its errors and fairness.</li>
+  </ul>
+</div>
+  
+  
+  <div class="course cat-cs">
+  <h3>AI Engineer – Building Applications with LLMs</h3>
+  <p class="note">Applied capstone-style module. Take it after Intro to AI/ML, Data Structures and Intro Programming. It focuses on building with existing foundation models (prompting, RAG, agents, evaluation, local deployment) instead of training models from scratch.</p>
+
+  <h4>Learning outcomes</h4>
+  <ul>
+    <li>Call LLM APIs and run open-source models locally.</li>
+    <li>Build retrieval-augmented generation (RAG) pipelines.</li>
+    <li>Build tool-using agents.</li>
+    <li>Evaluate and monitor AI systems.</li>
+    <li>Apply basic fine-tuning concepts and responsible-use practices.</li>
+  </ul>
+
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://huggingface.co/learn/llm-course">Hugging Face LLM Course (free; transformers, tokenizers, datasets, fine-tuning, sharing models)</a></li>
+    <li><a href="https://huggingface.co/learn/agents-course">Hugging Face AI Agents Course (free; smolagents, LangGraph, LlamaIndex, final project, certificate)</a></li>
+    <li><a href="https://www.deeplearning.ai/courses/">DeepLearning.AI short courses (agentic AI, RAG, agents)</a></li>
+    <li><a href="https://learn.deeplearning.ai/search?topic=topic:RAG">DeepLearning.AI – RAG courses</a></li>
+    <li><a href="https://course.fast.ai/">fast.ai – Practical Deep Learning for Coders</a></li>
+  </ul>
+
+  <h4>Books</h4>
+  <ul>
+    <li>Huyen, <em>AI Engineering: Building Applications with Foundation Models</em> (O'Reilly, 2025)</li>
+    <li>Chollet, <em>Deep Learning with Python</em></li>
+    <li>Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em> (reference)</li>
+    <li>Vallor, <em>The AI Mirror</em> (ethics reading)</li>
+  </ul>
+
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Andrej+Karpathy+Intro+to+Large+Language+Models&sp=EgIQAw%253D%253D">Andrej Karpathy – Intro to Large Language Models</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Andrej+Karpathy+Let%27s+build+GPT+from+scratch">Andrej Karpathy – Let's build GPT from scratch</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=3Blue1Brown+transformers+attention&sp=EgIQAw%253D%253D">3Blue1Brown – Transformers and attention</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=freeCodeCamp+RAG+LangChain+full+course">freeCodeCamp – RAG / LangChain full course</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Running+AI+Models+Locally+HuggingFace+LangChain+Tech+with+Tim">Tech with Tim – Running AI Models Locally with Hugging Face and LangChain</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Ollama+run+local+LLM+tutorial">Ollama – running local LLMs (tutorials)</a></li>
+  </ul>
+
+  <h4>Tools to learn</h4>
+  <ul>
+    <li><a href="https://ollama.com/">Ollama</a> and <a href="https://lmstudio.ai/">LM Studio</a> (local inference)</li>
+    <li><a href="https://huggingface.co/">Hugging Face Hub and Transformers</a></li>
+    <li><a href="https://github.com/chiphuyen/aie-book">AI Engineering book GitHub repo (companion resources)</a></li>
+  </ul>
+
+  <h4>Suggested projects</h4>
+  <ul>
+    <li>Build a local RAG chatbot over your own PDF or podcast-transcript collection.</li>
+    <li>Build a small tool-using agent (search, calculator, file reader) and log its failures.</li>
+    <li>Write an evaluation script that scores your RAG system's answers against a test set of questions.</li>
+  </ul>
+</div>
+
+<br>
+  <br>
+  <br>
+
+</body>
+</html>
