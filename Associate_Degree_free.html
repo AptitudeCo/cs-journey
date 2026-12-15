@@ -42,7 +42,7 @@
 
 <div class="course cat-math">
   <h3>Precalculus (Placement Diagnostic + Course)</h3>
-  <p class="note">Take the diagnostic first. The score tells you whether to review algebra, take the full precalculus course, or go straight to Calculus I.</p>
+  <p class="note">Take the diagnostic first. Anything less than 12/12 means the Precalculus competency check is required.</p>
 
   <h4>Step 1 – Placement diagnostic (12 questions)</h4>
   <form class="quiz" id="placeForm">
@@ -98,38 +98,10 @@
     <div id="placeResult"></div>
   </form>
 
-  <p><strong>Official-style practice tests:</strong></p>
-  <ul>
-    <li><a href="https://openstax.org/books/precalculus-2e/pages/2-practice-test">OpenStax Precalculus 2e – chapter practice tests (each chapter ends with one)</a></li>
-    <li><a href="https://www.google.com/search?q=CLEP+Precalculus+practice+test">CLEP Precalculus practice test (credit-by-exam option)</a></li>
-    <li><a href="https://www.google.com/search?q=AP+Precalculus+practice+exam">AP Precalculus practice exam</a></li>
-  </ul>
-
-  <h4>Step 2 – Course materials</h4>
-  <h4>Courses</h4>
-  <ul>
-    <li><a href="https://openstax.org/details/books/precalculus-2e">OpenStax Precalculus 2e (free online text with exercises and practice tests)</a></li>
-    <li><a href="https://www.khanacademy.org/math/precalculus">Khan Academy: Precalculus</a></li>
-    <li><a href="https://www.edx.org/search?q=precalculus">edX: Precalculus courses</a></li>
-  </ul>
-  <h4>Books</h4>
-  <ul>
-    <li>OpenStax, <em>Precalculus 2e</em> (free; Abramson et al.)</li>
-    <li>Stewart, Redlin &amp; Watson, <em>Precalculus: Mathematics for Calculus</em></li>
-    <li>Gelfand &amp; Shen, <em>Algebra</em> (enrichment)</li>
-  </ul>
-  <h4>YouTube</h4>
-  <ul>
-    <li><a href="https://www.youtube.com/results?search_query=Professor+Leonard+Precalculus+College+Algebra&sp=EgIQAw%253D%253D">Professor Leonard – Precalculus / College Algebra</a></li>
-    <li><a href="https://www.youtube.com/results?search_query=Professor+Leonard+Trigonometry&sp=EgIQAw%253D%253D">Professor Leonard – Trigonometry</a></li>
-    <li><a href="https://www.youtube.com/results?search_query=freeCodeCamp+Precalculus+full+course">freeCodeCamp – Precalculus full course</a></li>
-  </ul>
-
   <h4>Placement rule</h4>
   <ul>
-    <li>0–5 correct: Algebra review (Khan Academy Algebra 1/2), then Precalculus.</li>
-    <li>6–9 correct: Take the full Precalculus module, focusing on the topics you missed.</li>
-    <li>10–12 correct: Go directly to Calculus I.</li>
+    <li>0–11 correct: Precalculus competency check required. Start with <a href="https://openstax.org/details/books/contemporary-mathematics">OpenStax – Contemporary Mathematics</a>, paying particular attention to chapters 1–5 and 7–10. If you are comfortable with those topics, you can either proceed to Calculus, or spend more time on specific areas of algebra and trigonometry, which can be found at <a href="https://openstax.org/subjects/math">OpenStax Math</a>. If more basic competency is needed, start here: <a href="https://openstax.org/details/books/prealgebra-2e">OpenStax – Prealgebra 2e</a>.</li>
+    <li>12 correct: Go directly to Calculus I.</li>
   </ul>
 </div>
 
@@ -143,12 +115,11 @@ function scorePlacement(){
     if(!v){skipped++;continue;}
     if(v.value===key[k]) score++; else missed.push(topics[k]);
   }
-  let rec = score<=5 ? 'Start with an algebra review, then take Precalculus.'
-          : score<=9 ? 'Take the full Precalculus module.'
-          : 'Place into Calculus I.';
   const out=document.getElementById('placeResult');
   out.style.display='block';
-  out.textContent='Score: '+score+'/12. '+rec+(missed.length?' Review: '+missed.join(', ')+'.':'')+(skipped?' ('+skipped+' unanswered)':'');
+  out.innerHTML = score<12
+    ? score+'/12 - Precalculus competency check required. Start with <a href="https://openstax.org/details/books/contemporary-mathematics">OpenStax – Contemporary Mathematics</a> (chapters 1–5 and 7–10). If comfortable with those topics, proceed to Calculus, or spend more time on specific algebra and trigonometry areas at <a href="https://openstax.org/subjects/math">OpenStax Math</a>. If more basic competency is needed, start here: <a href="https://openstax.org/details/books/prealgebra-2e">OpenStax – Prealgebra 2e</a>.'
+    : score+'/12 - Place into Calculus I.';
 }
 </script>
   
