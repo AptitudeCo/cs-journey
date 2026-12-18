@@ -150,8 +150,8 @@
   <h4>Gate rule</h4>
   <ul>
     <li><strong>8–10 correct</strong> → start <em>Circuits I</em> (OCW 6.002) now, alongside Gate 1 remediation if needed.</li>
-    <li><strong>4–7 correct</strong> → 3 weeks of refresher: complex numbers, phasors, first-order RC/RL, then start Circuits I.</li>
-    <li><strong>0–3 correct</strong> → 6 weeks: review Ohm/KVL/KCL, trig, and complex numbers, then start Circuits I. Do not skip this — everything in EE depends on it.</li>
+    <li><strong>4–7 correct</strong> → 3 weeks of refresher → <a href="#track3">the 3-week track</a> below. Focus on complex numbers, phasors, first-order RC/RL and measurement.</li>
+    <li><strong>0–3 correct</strong> → 6 weeks of foundation → <a href="#track6">the 6-week track</a> below. Do not skip this: everything in EE rests on it, and 6 weeks now is cheaper than 6 months of confusion later.</li>
     <li>Missed topics map to specific free remediation:
       <ul>
         <li>Ohm/KVL/KCL, series-parallel → <a href="https://www.allaboutcircuits.com/textbook/">Kuphaldt, Lessons In Electric Circuits</a> (DC chapters)</li>
@@ -161,6 +161,156 @@
       </ul>
     </li>
   </ul>
+
+  <h4 id="track6">The 6-week foundation track (0–3 on the gate)</h4>
+  <p class="note">
+    Six weeks, about <strong>6 hours a week</strong> (36 hours total). Weeks 1–4 need nothing but paper, Python and
+    <a href="https://www.falstad.com/circuit/">Falstad</a>; the breadboard appears in week 6.
+    Run <strong>Gate 1 (the pre-calculus diagnostic in the CS page)</strong> in parallel — it is the same arithmetic base.
+  </p>
+
+  <h4>Daily rhythm (6 days a week, ~60 min)</h4>
+  <ul>
+    <li><strong>15 min</strong> — re-solve yesterday's 3 problems without notes.</li>
+    <li><strong>25 min</strong> — read one textbook section (the links below) and work the examples by hand.</li>
+    <li><strong>20 min</strong> — problem set, timed.</li>
+    <li><strong>10 min</strong> — write three lines in a lab notebook: what you learned, what broke, what you will not repeat.</li>
+    <li><strong>One day off</strong>. Rest is part of the method; do not trade it for an extra problem-set hour.</li>
+  </ul>
+
+  <h4>Week-by-week</h4>
+  <table>
+    <tr><th>Week</th><th>Topics (in order)</th><th>Free resources</th><th>Checkpoint (you must pass it)</th></tr>
+
+    <tr>
+      <td><strong>1</strong><br>Numbers</td>
+      <td>Metric prefixes (m, μ, n, k, M) · scientific notation · fractions, powers, roots · unit conversion ·
+      solving linear equations · proportions and ratios</td>
+      <td>Kuphaldt ch. 4: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-4/metric-prefix-conversions/">metric prefixes</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-4/scientific-notation/">scientific notation</a> ·
+      <a href="https://openstax.org/details/books/elementary-algebra-2e">OpenStax Elementary Algebra 2e</a> (ch. on linear equations) ·
+      <a href="https://www.khanacademy.org/math/precalculus">Khan precalculus review</a></td>
+      <td>20 linear equations solved without notes; convert 1 mA across 10 kΩ to volts (answer: 10 V) — a wrong unit here poisons every later unit</td>
+    </tr>
+
+    <tr>
+      <td><strong>2</strong><br>DC circuits</td>
+      <td>Voltage, current, resistance · Ohm's law and its limits · power P = VI = I²R = V²/R · series and parallel ·
+      voltage and current dividers · KVL and KCL · open and short circuits</td>
+      <td>Kuphaldt ch. 1: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-1/voltage-current/">voltage and current</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-1/resistance/">resistance</a> ·
+      ch. 2: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-2/voltage-current-resistance-relate/">Ohm's law</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-2/calculating-electric-power/">power</a> ·
+      ch. 5: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-5/what-are-series-and-parallel-circuits/">series &amp; parallel</a> ·
+      ch. 6: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/kirchhoffs-voltage-law-kvl/">KVL</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/kirchhoffs-current-law-kcl/">KCL</a> ·
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/voltage-divider-circuits/">voltage divider</a></td>
+      <td>15 random resistor networks solved by hand in under 3 minutes each; explain out loud why two parallel resistors <em>do not</em> add</td>
+    </tr>
+
+    <tr>
+      <td><strong>3</strong><br>Trigonometry</td>
+      <td>Radians vs degrees · the unit circle · sin, cos, tan at 30°, 45°, 60° · inverse trig ·
+      sum and difference identities · phase angles and lead/lag</td>
+      <td><a href="https://openstax.org/details/books/trigonometry-2e">OpenStax Trigonometry 2e</a> ·
+      <a href="https://www.khanacademy.org/math/precalculus">Khan precalculus</a> ·
+      Kuphaldt AC ch. 1: <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-1/ac-phase/">AC phase</a> ·
+      video: <a href="https://www.youtube.com/results?search_query=trigonometry+for+engineers+phasors+lecture">trigonometry for engineers / phasors</a></td>
+      <td>Evaluate sin/cos/tan at the standard angles from memory; convert 10 voltages between rectangular and polar form</td>
+    </tr>
+
+    <tr>
+      <td><strong>4</strong><br>Complex numbers</td>
+      <td>j and the imaginary unit · rectangular vs polar form · magnitude and phase ·
+      complex addition, multiplication and division · complex conjugates ·
+      impedance Z = R + jX for R, L and C · series R–L and R–C</td>
+      <td>Kuphaldt AC ch. 2: <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-2/introduction-to-complex-numbers/">intro to complex numbers</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-2/polar-rectangular-notation/">polar ↔ rectangular</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-2/complex-number-arithmetic/">complex arithmetic</a> ·
+      <a href="https://www.youtube.com/results?search_query=3blue1brown+complex+numbers+roots+of+unity">3Blue1Brown — complex numbers</a> ·
+      AC ch. 3–4: <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-3/series-resistor-inductor-circuits/">R–L</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-4/series-resistor-capacitor-circuits/">R–C</a></td>
+      <td>Compute the impedance (magnitude <em>and</em> phase) of five RLC networks; write a 10-line Python helper that does it for you, then check it against one hand calculation</td>
+    </tr>
+
+    <tr>
+      <td><strong>5</strong><br>Energy &amp; transients</td>
+      <td>Capacitors: capacitance, energy, series/parallel · inductors: inductance, energy ·
+      first-order RC and RL step and natural response · time constant τ = RC and τ = L/R ·
+      steady state vs transient · a first look at the Laplace transform</td>
+      <td>Kuphaldt ch. 13: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-13/electric-fields-capacitance/">capacitors</a> ·
+      ch. 15: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-15/magnetic-fields-and-inductance/">inductors</a> ·
+      ch. 16: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/electrical-transients/">electrical transients</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/capacitor-transient-response/">RC transient</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/inductor-transient-response/">RL transient</a> ·
+      <a href="https://ocw.mit.edu/courses/18-031-system-functions-and-the-laplace-transform-spring-2019/">MIT 18.031 System Functions and the Laplace Transform</a> ·
+      <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/">MIT 18.03SC Differential Equations</a></td>
+      <td>Solve a first-order RC transient from scratch; in Falstad, measure τ on the scope trace and check it equals RC within 10 %</td>
+    </tr>
+
+    <tr>
+      <td><strong>6</strong><br>Analysis &amp; measurement</td>
+      <td>Series-parallel reduction of complex networks · node-voltage (nodal) method · mesh-current method ·
+      superposition · Thévenin and Norton equivalents · series-parallel resistor networks · how a multimeter works and what it measures · batteries and ratings</td>
+      <td>Kuphaldt ch. 7: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-7/what-is-a-series-parallel-circuit/">series-parallel circuits</a> ·
+      ch. 10: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method/">node voltage</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/mesh-current-method/">mesh current</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem/">Thévenin</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/nortons-theorem/">Norton</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/superposition-theorem/">superposition</a> ·
+      ch. 8: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-8/what-is-a-meter/">meters</a> ·
+      ch. 11: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-11/battery-ratings/">batteries</a></td>
+      <td>Build your first circuit on a breadboard — a 2-resistor divider across 9 V — measure it with a DMM, predict it on paper first, compare. Then <strong>retake the gate above</strong>: you need <strong>8/10</strong> to start Circuits I</td>
+    </tr>
+  </table>
+
+  <h4>What to skip while on this track</h4>
+  <ul>
+    <li>Do <strong>not</strong> start the 6.002 lectures in parallel. You will watch them without understanding and feel like you are learning.</li>
+    <li>Do <strong>not</strong> buy textbooks. Kuphaldt, OpenStax and MIT OCW cover all six weeks for free; you already own Alexander &amp; Sadiku for when you start Circuits I properly.</li>
+    <li>Do <strong>not</strong> skip a checkpoint because the topic "looks obvious". The checkpoints are the track.</li>
+    <li>Do <strong>not</strong> skip the week-6 breadboard work. Physics that never touches a component does not stick.</li>
+  </ul>
+
+  <h4>End of week 6</h4>
+  <ul>
+    <li><strong>8/10 or better on the retake</strong> → start <a href="#y1f">Year 1 Fall, Circuits I</a> with the OCW 6.002 labs alongside.</li>
+    <li><strong>4–7 on the retake</strong> → repeat weeks 2, 3 and 4 only (three more weeks), then retake again.</li>
+    <li><strong>Still 0–3</strong> → the gap is arithmetic and trigonometry, not circuits. Spend four paid hours with a tutor on linear equations, fractions and trig, then repeat weeks 1, 3 and 4. This is the one place where paying for help beats struggling alone.</li>
+  </ul>
+
+  <h4 id="track3">The 3-week refresher (4–7 on the gate)</h4>
+  <p class="note">Same method, same 6-day rhythm, about 18 hours total. You are skipping weeks 1 and 6 above.</p>
+  <table>
+    <tr><th>Week</th><th>What to do</th><th>Checkpoint</th></tr>
+    <tr>
+      <td><strong>1</strong></td>
+      <td>Days 1–2: Ohm/KVL/KCL and dividers — Kuphaldt ch. 5–6 (<a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-5/simple-series-circuits/">series</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-5/simple-parallel-circuits/">parallel</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/kirchhoffs-voltage-law-kvl/">KVL</a>).
+      Days 3–4: trigonometry refresher — <a href="https://openstax.org/details/books/trigonometry-2e">OpenStax Trigonometry 2e</a> plus
+      <a href="https://www.khanacademy.org/math/precalculus">Khan</a>. Days 5–6: complex numbers —
+      <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-2/introduction-to-complex-numbers/">Kuphaldt AC ch. 2</a> +
+      <a href="https://www.youtube.com/results?search_query=3blue1brown+complex+numbers+roots+of+unity">3Blue1Brown</a></td>
+      <td>10 resistor networks and 5 polar↔rectangular conversions, error-free</td>
+    </tr>
+    <tr>
+      <td><strong>2</strong></td>
+      <td>AC and impedance: R–L and R–C series circuits (Kuphaldt AC ch. 3–4, links above) ·
+      transients and τ (Kuphaldt ch. 16, <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/electrical-transients/">transients</a>) ·
+      Falstad lab: RC step response, measure τ</td>
+      <td>Compute impedance of 5 RLC networks and a first-order RC transient, with the phase angle correct</td>
+    </tr>
+    <tr>
+      <td><strong>3</strong></td>
+      <td>Network analysis and measurement: nodal and mesh (Kuphaldt ch. 10,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method/">node voltage</a>,
+      <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/mesh-current-method/">mesh current</a>),
+      Thévenin/Norton, meters (ch. 8) · breadboard a divider, measure it ·
+      retake the gate</td>
+      <td>8/10 or better on the retake</td>
+    </tr>
+  </table>
 </div>
 
 <h2 id="y1f">Year 1 — Fall</h2>
@@ -785,12 +935,13 @@ function scoreGate(){
   out.style.display='block';
   let verdict;
   if(score>=8) verdict="<strong>Ready.</strong> Start Circuits I (OCW 6.002) now.";
-  else if(score>=4) verdict="<strong>Partial.</strong> Spend 3 weeks on the missed topics below, then start Circuits I.";
-  else verdict="<strong>Not yet.</strong> Spend 6 weeks on the missed topics below before Circuits I.";
+  else if(score>=4) verdict="<strong>Partial.</strong> Do the <a href='#track3'>3-week refresher</a> below, then start Circuits I.";
+  else verdict="<strong>Not yet.</strong> Do the <a href='#track6'>6-week foundation track</a> below before Circuits I.";
   let fix="";
   if(missed.length){
     fix="<p><strong>Missed topics and where to fix them:</strong></p><ul>"+
-      missed.map(t=>"<li>"+t+" — <a href='"+GATE_FIX[t].split(" — ")[1]+"'>"+GATE_FIX[t].split(" — ")[0]+"</a></li>").join("")+"</ul>";
+      missed.map(t=>"<li>"+t+" — <a href='"+GATE_FIX[t].split(" — ")[1]+"'>"+GATE_FIX[t].split(" — ")[0]+"</a></li>").join("")+"</ul>"+
+      "<p><em>Your track: "+(score<=3?"the <a href='#track6'>6-week foundation track</a>":"the <a href='#track3'>3-week refresher</a>")+" (both just below).</em></p>";
   }
   out.innerHTML="<p>Score: <strong>"+score+"/10</strong> (answered "+answered+", skipped "+skipped+"). "+verdict+"</p>"+fix;
 }
