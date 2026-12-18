@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free, self-study Systems Programming and AI Infrastructure track built from MIT OpenCourseWare, Stanford/CMU/Berkeley open courseware, free books and open-source code. No tuition, no enrolment.">
+<title>Systems Programming &amp; AI Infrastructure – Free Self-Study Track</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+  h1{border-bottom:3px solid #3730a3;padding-bottom:.3rem}
+  h2{background:#3730a3;color:#fff;padding:.4rem .8rem;margin-top:2rem;border-radius:4px}
+  .course{border:1px solid #ccc;border-radius:6px;padding:.8rem 1rem;margin:1rem 0;background:#fafafa}
+  .course.cat-sys{background:#ede9fe;border-color:#c4b5fd}
+  .course.cat-data{background:#e7f0fb;border-color:#a9c4e8}
+  .course.cat-tools{background:#fbf1de;border-color:#e0cb9c}
+  .legend{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0;font-size:.9rem}
+  .legend span{display:inline-block;padding:.25rem .6rem;border-radius:4px;border:1px solid #ccc}
+  .course h3{margin:.1rem 0 .5rem;color:#3730a3}
+  .course h4{margin:.6rem 0 .2rem;font-size:.9rem;text-transform:uppercase;color:#555}
+  ul{margin:.2rem 0 .4rem 1.2rem;padding:0}
+  .note{font-size:.85rem;color:#a33}
+  .gap{font-size:.85rem;color:#a33;font-style:italic}
+  .ok{font-size:.85rem;color:#166534}
+  nav{background:#f3f4f6;padding:.5rem .8rem;border-radius:6px;margin:1rem 0}
+  nav a{margin-right:1rem;font-size:.9rem}
+  table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.88rem}
+  th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}
+  th{background:#eef4fb}
+  code{background:#f3f4f6;padding:0 .25rem;border-radius:3px;font-size:.88em}
+  .quiz label{display:block;margin:.15rem 0}
+  .quiz .q{margin:.8rem 0}
+  .quiz button{padding:.4rem 1rem;background:#3730a3;color:#fff;border:0;border-radius:4px;cursor:pointer}
+  #gateResult{font-weight:normal;margin-top:.8rem;padding:.6rem;background:#eef4fb;border-radius:4px;display:none}
+  #progress{margin:1rem 0;padding:.5rem .8rem;background:#eef2ff;border:1px solid #c4b5fd;border-radius:6px;font-size:.9rem}
+  .done{color:#3730a3;font-weight:bold}
+  .tag{display:inline-block;font-size:.72rem;padding:.05rem .35rem;border-radius:3px;background:#3730a3;color:#fff;vertical-align:middle}
+  .tag.v{background:#166534}
+  .tag.f{background:#92400e}
+  .foot{font-size:.85rem;color:#555;border-top:1px solid #ccc;margin-top:2.5rem;padding-top:.8rem}
+  a{color:#0b4f9e}
+</style>
+</head>
+<body>
+
+<h1>Systems Programming &amp; AI Infrastructure — Free Self-Study Track</h1>
+
+<p class="note">
+  Third page of this repo, alongside the
+  <a href="Associate_Degree_free.html">CS curriculum</a> and the
+  <a href="EE_Curriculum_free.html">EE curriculum</a>.
+  This track hangs off the <strong>CS side</strong>: its prerequisites are C, data structures and computer
+  architecture — not circuits. It covers the systems domain the other two pages do not:
+  OS internals and kernels, compilers and runtimes, databases and storage, networking, distributed systems
+  and cloud, parallelism and performance, GPU programming, and AI infrastructure / inference engines.
+  Same philosophy: everything free, and <strong>the labs are the part you must not skip</strong>.
+</p>
+
+<p class="legend">
+  <span style="background:#ede9fe;border-color:#c4b5fd">Systems core (OS · compilers · performance · GPU)</span>
+  <span style="background:#e7f0fb;border-color:#a9c4e8">Data &amp; distributed (DB · networks · cloud · AI infra)</span>
+  <span style="background:#fbf1de;border-color:#e0cb9c">Tools, labs &amp; practice</span>
+</p>
+
+<nav>
+  <a href="#y0">Stage 0 – Gate</a>
+  <a href="#s1">1 Toolchain</a>
+  <a href="#s2">2 OS &amp; kernels</a>
+  <a href="#s3">3 Compilers</a>
+  <a href="#s4">4 Databases</a>
+  <a href="#s5">5 Networks &amp; cloud</a>
+  <a href="#s6">6 Performance</a>
+  <a href="#s7">7 GPU</a>
+  <a href="#s8">8 AI infra</a>
+  <a href="#ladder">Project ladder</a>
+  <a href="#tools">Tools</a>
+  <a href="#schedule">Schedules</a>
+  <a href="#pitfalls">Pitfalls</a>
+  <a href="#access">Free-access status</a>
+  <a href="#library">Your library &amp; gaps</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<div id="progress">Loading progress…</div>
+
+<h2 id="y0">Stage 0 — Prerequisites and Readiness Gate</h2>
+
+<div class="course cat-tools">
+  <h3>Gate A — Finish the CS foundations first (reuse, don't duplicate)</h3>
+  <p class="note">This track assumes the CS page's Year 1–2 systems foundations. If any of these are not done, do them there first.</p>
+  <ul>
+    <li><strong>C and Unix:</strong> the "Systems Programming (C/Unix)" block of the
+      <a href="Associate_Degree_free.html">CS curriculum</a> — pointers, memory, processes, files, shell. Non-negotiable.</li>
+    <li><strong>Data structures &amp; algorithms:</strong> the CS page's DS&amp;A block (trees, hash tables, complexity).
+      Free spine: <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT 6.006</a>.</li>
+    <li><strong>Computer architecture:</strong> either the CS page's RISC-V/COMP1521 material or the EE page's
+      <a href="EE_Curriculum_free.html">Architecture block</a> (you own Patterson &amp; Hennessy and Harris &amp; Harris — both serve here).</li>
+    <li><strong>Environment:</strong> a real Linux userland. On Windows use
+      <a href="https://learn.microsoft.com/en-us/windows/wsl/">WSL2</a> — every lab in this track assumes it.</li>
+  </ul>
+</div>
+
+<div class="course cat-sys">
+  <h3>Gate B — Systems readiness (new, this page)</h3>
+  <p class="note">8 questions. Everything here is re-taught in Stages 1–2 — the gate tells you whether to start in week 1 or spend two weeks warming up first.</p>
+
+  <form class="quiz" id="gateForm">
+    <div class="q">1. On a 64-bit machine, <code>sizeof(char*)</code> is…
+      <label><input type="radio" name="q1" value="a"> 8 bytes</label>
+      <label><input type="radio" name="q1" value="b"> 1 byte</label>
+      <label><input type="radio" name="q1" value="c"> the length of the string it points to</label></div>
+    <div class="q">2. In C, reading <code>*p</code> after <code>free(p)</code> is…
+      <label><input type="radio" name="q2" value="a"> guaranteed to return 0</label>
+      <label><input type="radio" name="q2" value="b"> a compile-time error</label>
+      <label><input type="radio" name="q2" value="c"> undefined behaviour</label></div>
+    <div class="q">3. A local array <code>int a[100];</code> inside a function normally lives on…
+      <label><input type="radio" name="q3" value="a"> the heap</label>
+      <label><input type="radio" name="q3" value="b"> the stack</label>
+      <label><input type="radio" name="q3" value="c"> static storage</label></div>
+    <div class="q">4. −1 in 8-bit two's complement is…
+      <label><input type="radio" name="q4" value="a"> 10000001</label>
+      <label><input type="radio" name="q4" value="b"> 01111111</label>
+      <label><input type="radio" name="q4" value="c"> 11111111</label></div>
+    <div class="q">5. Threads of the same process share…
+      <label><input type="radio" name="q5" value="a"> the address space</label>
+      <label><input type="radio" name="q5" value="b"> their stacks</label>
+      <label><input type="radio" name="q5" value="c"> their register values</label></div>
+    <div class="q">6. Worst-case lookup in a balanced binary search tree of n nodes is…
+      <label><input type="radio" name="q6" value="a"> O(1)</label>
+      <label><input type="radio" name="q6" value="b"> O(log n)</label>
+      <label><input type="radio" name="q6" value="c"> O(n)</label></div>
+    <div class="q">7. When <code>malloc</code> cannot satisfy a request it returns…
+      <label><input type="radio" name="q7" value="a"> an empty 0-byte block</label>
+      <label><input type="radio" name="q7" value="b"> nothing — the program aborts</label>
+      <label><input type="radio" name="q7" value="c"> NULL</label></div>
+    <div class="q">8. Two threads increment a shared counter with no lock. The final value…
+      <label><input type="radio" name="q8" value="a"> is always correct</label>
+      <label><input type="radio" name="q8" value="b"> may lose increments</label>
+      <label><input type="radio" name="q8" value="c"> always deadlocks</label></div>
+    <button type="button" onclick="scoreGate()">Score my systems readiness</button>
+    <button type="button" onclick="resetGate()">Reset</button>
+    <div id="gateResult"></div>
+  </form>
+
+  <h4>Gate rule</h4>
+  <ul>
+    <li><strong>7–8 correct</strong> → start Stage 1 now; you can compress it to a week.</li>
+    <li><strong>4–6 correct</strong> → do the <a href="#track2">2-week warm-up track</a> below, then Stage 1.</li>
+    <li><strong>0–3 correct</strong> → go back to the <a href="Associate_Degree_free.html">CS page</a> Year 1–2 C/Unix and DS&amp;A blocks. This track will not make sense yet, and that is fine — it is a Year-3 track.</li>
+  </ul>
+
+  <h4 id="track2">The 2-week warm-up track (4–6 on the gate)</h4>
+  <p class="note">Two weeks, ~6 h/week (12 hours). Nothing but a Linux userland (WSL2 counts), gcc and gdb.</p>
+  <table>
+    <tr><th>Week</th><th>Topics</th><th>Free resources</th><th>Checkpoint</th></tr>
+    <tr>
+      <td><strong>1</strong><br>C memory</td>
+      <td>Pointers and pointer arithmetic · stack vs heap · <code>malloc/free</code> and leaks · dangling pointers ·
+      undefined behaviour · debugging a segfault with gdb · valgrind</td>
+      <td><a href="https://beej.us/guide/bgc/">Beej's Guide to C</a> (pointers, memory chapters) ·
+      <a href="https://gustedt.gitlabpages.inria.fr/modern-c/">Modern C</a> (free) ·
+      <a href="https://www.sourceware.org/gdb/">gdb</a> · <a href="https://valgrind.org/">valgrind</a></td>
+      <td>Deliberately write 5 broken C programs (leak, double free, out-of-bounds, use-after-free, uninitialised read); find each with gdb/valgrind and fix it</td>
+    </tr>
+    <tr>
+      <td><strong>2</strong><br>Machine &amp; concurrency</td>
+      <td>Two's complement · integer overflow · processes vs threads · shared address space · race conditions ·
+      mutexes · big-O of trees and hash tables</td>
+      <td><a href="https://csapp.cs.cmu.edu/3e/">CS:APP</a> ch. 2 (free chapter on the official site) ·
+      your own PDF of Arpaci, <em>Operating Systems: Three Easy Pieces</em> (concurrency chapters) ·
+      <a href="https://cs162.org/">Berkeley CS 162</a> (early lectures) ·
+      <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT 6.006</a> (BST/hash lectures)</td>
+      <td>Write a pthreads counter with and without a mutex; demonstrate lost increments, then fix it. Explain out loud why threads share memory but not stacks</td>
+    </tr>
+  </table>
+  <p class="ok">✓ Exit rule: retake Gate B and score ≥7, or finish both checkpoints and start Stage 1 anyway — the checkpoints matter more than the score.</p>
+</div>
+
+<h2 id="s1">Stage 1 — Toolchain &amp; Systems Fluency (~2–3 weeks)</h2>
+
+<div class="course cat-tools">
+  <h3>Shell, build, debug, version — the water you will swim in</h3>
+  <p class="note">Cheap stage, enormous payoff. Every later lab assumes you are fluent here.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://missing.csail.mit.edu/">MIT — The Missing Semester of Your CS Education</a> — <span class="tag v">free</span> shell, vim, git, gdb-adjacent tooling, profiling basics. Do all exercises.</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Free: <a href="https://beej.us/guide/bgc/">Beej's Guide to C Programming</a> · <a href="https://gustedt.gitlabpages.inria.fr/modern-c/">Modern C (Gustedt)</a> — C11/C17-era, free</li>
+    <li>Free: <a href="https://doc.rust-lang.org/book/">The Rust Programming Language</a> — read ch. 4 (ownership) even if you never write Rust; it is the best explanation of memory lifetime anywhere</li>
+    <li>Free reference: <a href="https://man7.org/linux/man-pages/">Linux man pages</a> · <a href="https://man7.org/tlpi/code/">TLPI example code</a> (all free from the author)</li>
+    <li>Borrow/buy (cheap used): Kernighan &amp; Ritchie, <em>The C Programming Language, 2e</em> — the CS page already flags it "to acquire"</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://missing.csail.mit.edu/">Missing Semester lecture videos</a> (linked from each lecture page)</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab 1: dotfiles repo under git; shell aliases; ssh keys; a <code>Makefile</code> written from scratch for a 3-file C project.</li>
+    <li>Lab 2: break and fix C programs with <a href="https://www.sourceware.org/gdb/">gdb</a> and <a href="https://valgrind.org/">valgrind</a> (see warm-up week 1 — repeat until boring).</li>
+    <li>Lab 3: read your own binary: <code>objdump -d</code>, <code>nm</code>, <code>strace</code> on a hello-world; compare -O0 vs -O2 output on <a href="https://godbolt.org/">Compiler Explorer</a>.</li>
+  </ul>
+  <p class="ok">✓ Done when: you can debug a segfault to the exact line without printf, and write a correct Makefile from memory.</p>
+</div>
+
+<h2 id="s2">Stage 2 — OS Internals &amp; Kernels (~8–10 weeks)</h2>
+
+<div class="course cat-sys">
+  <h3>Processes, virtual memory, filesystems — then a real kernel</h3>
+  <p class="note">The heart of the track. OSTEP for the concepts, xv6 for the code. Do the labs; reading alone fails here.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-1810-operating-system-engineering-fall-2023/">MIT OCW 6.1810 Operating System Engineering (Fall 2023)</a> — <span class="tag v">free, unlimited</span></li>
+    <li><a href="https://pdos.csail.mit.edu/6.828/2023/">MIT 6.1810 course site (PDOS)</a> — <span class="tag v">free</span> the <a href="https://pdos.csail.mit.edu/6.828/2023/schedule.html">schedule</a> and all lab handouts; the <a href="https://pdos.csail.mit.edu/6.828/2023/xv6/book-riscv-rev3.pdf">xv6 book (RISC-V)</a> is a free PDF</li>
+    <li><a href="https://cs162.org/">Berkeley CS 162 Operating Systems</a> — <span class="tag v">free</span> public site, lecture videos linked each term</li>
+    <li>Older alternative: <a href="https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/">MIT OCW 6.828 (Fall 2012, x86 JOS labs)</a> — <span class="tag v">free</span></li>
+    <li>Systems-design breadth: <a href="https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/">MIT RES.6-004 Principles of Computer System Design</a> — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Arpaci &amp; Arpaci-Dusseau, <em>Operating Systems: Three Easy Pieces</em> — the primary text. (The old wisc.edu host is dead; your PDF is the copy.)</li>
+    <li><strong>To acquire:</strong> Bryant &amp; O'Hallaron, <em>Computer Systems: A Programmer's Perspective</em> — free chapters and <em>all labs</em> at <a href="https://csapp.cs.cmu.edu/3e/">csapp.cs.cmu.edu</a>; the labs are the value</li>
+    <li>Free: the <a href="https://pdos.csail.mit.edu/6.828/2023/xv6/book-riscv-rev3.pdf">xv6 book</a> · <a href="https://www.kernel.org/doc/html/latest/">Linux kernel documentation</a></li>
+    <li>Optional reference: Kerrisk, <em>The Linux Programming Interface</em> — the <a href="https://man7.org/tlpi/code/">code</a> and <a href="https://man7.org/linux/man-pages/">man pages</a> are free</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Berkeley+CS162+operating+systems+lectures">Berkeley CS 162 lectures</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab 1: CS:APP <strong>bomblab</strong> (defuse a binary by reading assembly) and <strong>malloclab</strong> (write your own allocator) — free from <a href="https://csapp.cs.cmu.edu/3e/">the CS:APP site</a>.</li>
+    <li>Lab 2: <strong>xv6 labs</strong> from the <a href="https://pdos.csail.mit.edu/6.828/2023/schedule.html">6.1810 schedule</a>: util → syscall → pagetables → traps → copy-on-write → threads. Do at least four.</li>
+    <li>Lab 3: <code>strace</code> a real program and explain every syscall; read one subsystem in the <a href="https://www.kernel.org/doc/html/latest/">kernel docs</a>.</li>
+    <li>Reading loop: <a href="https://lwn.net/">LWN.net</a> weekly; <a href="https://ebpf.io/">eBPF</a> when you want to observe a live kernel.</li>
+  </ul>
+  <p class="ok">✓ Done when: ≥4 xv6 labs pass their tests, and you can explain a page fault end-to-end from trap to page-table walk to resume.</p>
+</div>
+
+<h2 id="s3">Stage 3 — Compilers &amp; Runtimes (~6–8 weeks)</h2>
+
+<div class="course cat-sys">
+  <h3>From source text to running code — build two interpreters and a JIT</h3>
+  <p class="note">The CS page covers PL <em>theory</em> (PLAI, TAPL, SICP). This stage is <em>implementation</em>.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://web.stanford.edu/class/cs143/">Stanford CS143 Compilers (Alex Aiken)</a> — <span class="tag v">free</span> public handouts; lectures on YouTube/edX</li>
+    <li><a href="https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/">MIT OCW 6.035 Computer Language Engineering (Spring 2010)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://llvm.org/docs/tutorial/">LLVM Kaleidoscope tutorial</a> — <span class="tag v">free</span> build a JIT-compiled language against real LLVM</li>
+    <li><a href="https://mlir.llvm.org/docs/">MLIR documentation</a> — <span class="tag v">free</span> read after Kaleidoscope; this is the infrastructure modern AI compilers are built on</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Free, complete: <a href="https://craftinginterpreters.com/">Nystrom, <em>Crafting Interpreters</em></a> — the single best implementation book; both halves (Java tree-walker, C bytecode VM) are online free. Bookmark = owned.</li>
+    <li>Borrow if curious: Aho et al., <em>Compilers: Principles, Techniques, and Tools</em> (the Dragon book) — reference, not a first read</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Alex+Aiken+compilers+Stanford+CS143+lectures">Alex Aiken — CS143 compiler lectures</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab 1: <strong>Lox</strong> — both halves of Crafting Interpreters, with your own test suite.</li>
+    <li>Lab 2: <strong>Kaleidoscope</strong> chapters 1–7 (lexer → parser → IR → optimisation → JIT).</li>
+    <li>Lab 3: add one optimisation pass (constant folding or dead-code elimination) and prove it with <a href="https://godbolt.org/">Compiler Explorer</a> diffs.</li>
+    <li>Lab 4: write a mark-and-sweep garbage collector for a tiny heap (≈300 lines of C).</li>
+  </ul>
+  <p class="ok">✓ Done when: your bytecode VM runs closures and GC correctly, and you can explain SSA form and why optimisers want it.</p>
+</div>
+
+<h2 id="s4">Stage 4 — Databases &amp; Storage (~8 weeks)</h2>
+
+<div class="course cat-data">
+  <h3>How a database actually works — build the engine, don't just query it</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><strong>CMU 15-445/645 Database Systems (Andy Pavlo)</strong> — <span class="tag v">free lectures</span> start at <a href="https://www.cs.cmu.edu/~pavlo/">Pavlo's homepage</a> (links every term's course site with projects) and the <a href="https://www.youtube.com/@CMUDatabaseGroup">CMU Database Group channel</a></li>
+    <li><a href="https://ocw.mit.edu/courses/6-5830-database-systems-fall-2023/">MIT OCW 6.5830 Database Systems (Fall 2023)</a> — <span class="tag v">free</span></li>
+    <li>Older alternative: <a href="https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/">MIT OCW 6.830 (Fall 2010)</a> — <span class="tag v">free</span> SimpleDB labs in Java</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>To acquire:</strong> Silberschatz, Korth &amp; Sudarshan, <em>Database System Concepts</em> — free slides/notes at <a href="https://www.db-book.com/">db-book.com</a>; or skip it and use Pavlo's lectures (same ground, better projects)</li>
+    <li><strong>To acquire (the one book worth buying here):</strong> Kleppmann, <em>Designing Data-Intensive Applications</em> — no legal free copy; bridges this stage and Stage 5</li>
+    <li><strong>You own:</strong> both O'Reilly <em>Vector Databases</em> books — read them at the end of this stage, after B+trees and indexes make sense</li>
+    <li>Free primary sources: <a href="https://www.sqlite.org/docs.html">SQLite docs</a> (read "how it works" sections) · <a href="https://www.postgresql.org/docs/current/index.html">PostgreSQL docs</a> · <a href="https://redis.io/docs/latest/">Redis docs</a></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/@CMUDatabaseGroup">CMU Database Group</a> — 15-445 (intro) and 15-721 (advanced) full terms</li>
+    <li><a href="https://www.youtube.com/results?search_query=CMU+15-445+database+systems+lectures">CMU 15-445 lectures (search)</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab 1: 15-445 projects (via <a href="https://www.cs.cmu.edu/~pavlo/">Pavlo's course sites</a>): buffer pool manager → B+ tree index → query execution → concurrency control.</li>
+    <li>Lab 2: build a key-value store two ways — B+ tree and LSM (memtable + SSTables + compaction); benchmark write/read amplification.</li>
+    <li>Lab 3: <code>EXPLAIN ANALYZE</code> five queries in <a href="https://www.postgresql.org/docs/current/index.html">PostgreSQL</a>; add an index; explain the plan change.</li>
+    <li>Lab 4: crash-recovery drill: kill -9 a database mid-write; explain how WAL makes it safe.</li>
+  </ul>
+  <p class="ok">✓ Done when: your B+ tree passes the course tests, and you can explain WAL, MVCC and the four isolation anomalies without notes.</p>
+</div>
+
+<h2 id="s5">Stage 5 — Networking, Distributed Systems &amp; Cloud (~8–10 weeks)</h2>
+
+<div class="course cat-data">
+  <h3>Build TCP, then build consensus, then run a cluster you own</h3>
+  <p class="note">Cloud honesty: there is no free cloud MOOC worth trusting. Learn the primitives by building them locally — kind/minikube give you real Kubernetes for $0.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://cs144.stanford.edu/">Stanford CS144 Introduction to Computer Networking</a> — <span class="tag v">free</span> public materials + the build-your-own-TCP project</li>
+    <li><a href="https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/">MIT OCW 6.829 Computer Networks</a> — <span class="tag v">free</span> · <a href="https://ocw.mit.edu/courses/6-263j-data-communication-networks-fall-2002/">6.263j Data Communication Networks</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-824-distributed-computer-systems-engineering-spring-2006/">MIT OCW 6.824 Distributed Systems (Spring 2006)</a> — <span class="tag v">free</span> classic papers; note it predates Raft — pair it with the Raft paper below</li>
+    <li><a href="https://cs244b.stanford.edu/">Stanford CS244b Distributed Systems</a> — <span class="tag v">free</span> modern public syllabus and notes</li>
+    <li>Kubernetes from primary docs: <a href="https://kubernetes.io/docs/home/">kubernetes.io</a> — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Hwang, Dongarra &amp; Fox, <em>Distributed and Cloud Computing</em> — the cluster/virtualisation chapters map to this stage</li>
+    <li><strong>You own:</strong> Anderson, <em>Security Engineering</em> — read the protocols chapters alongside TCP/TLS</li>
+    <li><strong>To acquire:</strong> Kurose &amp; Ross, <em>Computer Networking: A Top-Down Approach</em> — or skip it: CS144's TCP project teaches more than reading it</li>
+    <li>Free: <a href="https://beej.us/guide/bgnet/">Beej's Guide to Network Programming</a> (sockets API) · the <a href="https://raft.github.io/raft.pdf">Raft paper</a> (free, unusually readable) · <a href="https://raft.github.io/">raft.github.io</a> (visualisations + implementations)</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Stanford+CS144+computer+networks+lectures">Stanford CS144 lectures</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab 1: <strong>CS144 TCP implementation</strong> — pass the course's test suite. The single best networking lab that exists.</li>
+    <li>Lab 2: sockets chat server (<a href="https://beej.us/guide/bgnet/">Beej</a>) → rewrite with an <code>epoll</code> event loop; load-test it.</li>
+    <li>Lab 3: watch a real handshake in <a href="https://www.wireshark.org/">Wireshark</a>/<code>tcpdump</code>: SYN/SYN-ACK/ACK, retransmission, window scaling.</li>
+    <li>Lab 4: <strong>Raft leader election</strong> in Go or Python (Go's <a href="https://go.dev/doc/">docs</a> if new); partition the "network", watch re-election; then log replication.</li>
+    <li>Lab 5: 3-node Kubernetes with <a href="https://kind.sigs.k8s.io/">kind</a> (or <a href="https://minikube.sigs.k8s.io/docs/">minikube</a>) inside WSL2; deploy your KV store from Stage 4 with a <a href="https://docs.docker.com/">Docker</a> image; kill a node; observe rescheduling. Read the <a href="https://kubernetes.io/docs/home/">K8s docs</a> as needed — that <em>is</em> the cloud course.</li>
+  </ul>
+  <p class="ok">✓ Done when: your TCP passes CS144's tests, your Raft elects a leader under partition, and you have killed a node in your own cluster and explained what happened.</p>
+</div>
+
+<h2 id="s6">Stage 6 — Parallelism &amp; Performance Engineering (~6 weeks)</h2>
+
+<div class="course cat-sys">
+  <h3>Make code fast — with measurements, not vibes</h3>
+  <p class="note">This stage is the prerequisite for GPU work. Skipping it is the most common mistake in the whole AI-infra path.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/">MIT OCW 6.172 Performance Engineering of Software Systems (Fall 2018)</a> — <span class="tag v">free</span> the spine of this stage; includes roofline analysis</li>
+    <li><a href="https://ocw.mit.edu/courses/12-950-parallel-programming-for-multicore-machines-using-openmp-and-mpi-january-iap-2010/">MIT OCW 12.950 Parallel Programming with OpenMP and MPI (IAP 2010)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/18-337j-parallel-computing-fall-2011/">MIT OCW 18.337j Parallel Computing (Fall 2011)</a> — <span class="tag v">free</span></li>
+    <li>Optional theory: <a href="https://ocw.mit.edu/courses/6-827-multithreaded-parallelism-languages-and-compilers-fall-2002/">MIT OCW 6.827 Multithreaded Parallelism</a> — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>To acquire:</strong> Bryant &amp; O'Hallaron, <em>CS:APP</em> ch. 5–6 (optimisation, memory hierarchy) — free chapters at <a href="https://csapp.cs.cmu.edu/3e/">the official site</a></li>
+    <li>Borrow/buy: Gregg, <em>Systems Performance</em> — meanwhile his site is free and covers most of it: <a href="https://www.brendangregg.com/">brendangregg.com</a>, <a href="https://www.brendangregg.com/perf.html">Linux perf examples</a>, <a href="https://www.brendangregg.com/flamegraphs.html">flame graphs</a></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=MIT+6.172+performance+engineering+lectures">MIT 6.172 lectures</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab 1: the <strong>matrix-multiply ladder</strong>: naive → loop reorder → tiling → SIMD → threads. Measure GFLOPS at every rung; keep the table.</li>
+    <li>Lab 2: profile a real program with <a href="https://www.brendangregg.com/perf.html">perf</a>; produce a <a href="https://www.brendangregg.com/flamegraphs.html">flame graph</a>; fix the top frame; re-measure. (<a href="https://perf.wiki.kernel.org/">perf wiki</a>)</li>
+    <li>Lab 3: demonstrate false sharing with two threads on one cache line; fix with padding; show the before/after numbers.</li>
+    <li>Lab 4: OpenMP and MPI versions of one stencil computation (from 12.950); plot speedup vs cores and explain the gap from linear.</li>
+    <li>Lab 5: draw a roofline plot for your matmul (6.172 teaches the method; see also <a href="https://en.wikipedia.org/wiki/Roofline_model">Roofline model</a> <span class="tag f">verify in browser</span> — Wikipedia rate-limited the build machine).</li>
+  </ul>
+  <p class="ok">✓ Done when: ≥10× speedup on the ladder with profiling evidence for every step, and you can say whether a loop is compute-bound or memory-bound before measuring.</p>
+</div>
+
+<h2 id="s7">Stage 7 — GPU Programming (~6–8 weeks)</h2>
+
+<div class="course cat-sys">
+  <h3>CUDA, memory hierarchy, Triton — kernels you can defend</h3>
+  <p class="note">Hardware: an NVIDIA GPU. No GPU? <a href="https://colab.research.google.com/">Google Colab</a>'s free tier gives you a T4 — enough for every lab here.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://www.nvidia.com/en-us/training/">NVIDIA DLI</a> — <span class="tag v">free self-paced</span> "Fundamentals of Accelerated Computing with CUDA C/C++" and CUDA Python (certificates cost; the learning does not)</li>
+    <li><a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html">CUDA C++ Programming Guide</a> — <span class="tag v">free</span> the primary reference; read the memory-hierarchy and execution-model chapters properly</li>
+    <li><a href="https://developer.nvidia.com/cuda-toolkit">CUDA Toolkit</a> — <span class="tag v">free</span> compiler, libraries, samples</li>
+    <li><a href="https://pytorch.org/docs/stable/notes/cuda.html">PyTorch CUDA semantics</a> — <span class="tag v">free</span> streams, events, memory caching allocator</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>To acquire:</strong> Kirk &amp; Hwu, <em>Programming Massively Parallel Processors</em> — no legal free copy; the DLI courses + CUDA guide cover the same ground free</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=CUDA+programming+tutorial+GPU+architecture">CUDA programming / GPU architecture lectures (search)</a> — pick a recent full course; check it against the CUDA guide</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab 1: vector add → reduction → <strong>tiled shared-memory matmul</strong> in CUDA; compare against cuBLAS on the same GPU.</li>
+    <li>Lab 2: profile your matmul with <a href="https://developer.nvidia.com/nsight-compute">Nsight Compute</a>: occupancy, coalescing, bank conflicts. Fix one bottleneck; re-measure.</li>
+    <li>Lab 3: <a href="https://triton-lang.org/main/getting-started/tutorials/index.html">Triton tutorials</a> — fused softmax and matmul in <a href="https://github.com/triton-lang/triton">Triton</a>; compare with your CUDA versions (same GPU, same sizes).</li>
+    <li>Lab 4: timeline a PyTorch training step with <a href="https://developer.nvidia.com/nsight-systems">Nsight Systems</a>: find the CPU–GPU gaps.</li>
+  </ul>
+  <p class="ok">✓ Done when: your tiled matmul is within ~2× of cuBLAS, and you can explain coalescing, occupancy and shared-memory bank conflicts from your own profiler screenshots.</p>
+</div>
+
+<h2 id="s8">Stage 8 — AI Infrastructure &amp; Inference Engines (~6–8 weeks)</h2>
+
+<div class="course cat-data">
+  <h3>Serving, batching, KV caches, distributed training — the top of the stack</h3>
+  <p class="note">No textbook exists for this yet; the primary sources are code, docs and papers. Everything before this stage was preparation for reading them.</p>
+  <h4>Courses / primary sources</h4>
+  <ul>
+    <li><a href="https://github.com/vllm-project/vllm">vLLM</a> + <a href="https://docs.vllm.ai/en/latest/">docs</a> — <span class="tag v">free, open source</span> continuous batching, PagedAttention; read the design docs, then the scheduler code</li>
+    <li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> — <span class="tag v">free</span> CPU/quantised inference in plain C/C++; the best codebase to actually read end-to-end</li>
+    <li><a href="https://github.com/triton-lang/triton">Triton</a> — <span class="tag v">free</span> the kernel language the inference stacks use</li>
+    <li><a href="https://iree.dev/">IREE</a> — <span class="tag v">free</span> MLIR-based compiler/runtime; read after Stage 3's MLIR exposure</li>
+    <li><a href="https://pytorch.org/tutorials/intermediate/ddp_tutorial.html">PyTorch Distributed Data Parallel tutorial</a> — <span class="tag v">free</span> the training-systems entry point</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> the two O'Reilly <em>Vector Databases</em> books — the retrieval side of AI infrastructure</li>
+    <li>Kleppmann's <em>DDIA</em> (Stage 4) is the closest thing to a textbook for the serving/distributed half</li>
+    <li class="gap">Gap: no canonical training-systems book exists — use the DDP tutorial, vLLM/llama.cpp code and engine design docs as the text.</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab 1: serve a small model with <a href="https://docs.vllm.ai/en/latest/">vLLM</a> (Colab T4 works); benchmark throughput vs batch size and vs max concurrent requests; plot it.</li>
+    <li>Lab 2: run the same model quantised in <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> on CPU; compare tokens/s and memory; explain the quality/latency trade.</li>
+    <li>Lab 3: write a <a href="https://triton-lang.org/main/getting-started/tutorials/index.html">Triton</a> kernel (fused RMSNorm or softmax) and wire it into a PyTorch model; verify numerics and measure the speedup.</li>
+    <li>Lab 4: 2-process DDP training (<a href="https://pytorch.org/tutorials/intermediate/ddp_tutorial.html">tutorial</a>; CPU/gloo works without 2 GPUs); measure scaling efficiency; add checkpoint save/resume and kill a worker mid-epoch.</li>
+    <li>Capstone: a one-page benchmark report — serving throughput, KV-cache memory math, prefill vs decode (compute-bound vs memory-bound), and where your Triton kernel helped. If you can defend every number, this track is done.</li>
+  </ul>
+  <p class="ok">✓ Done when: you can explain KV caches, PagedAttention and why decode is memory-bound — and your capstone report has the measurements to prove it.</p>
+</div>
+
+<h2 id="ladder">Appendix A — The Project Ladder</h2>
+<p>Ten rungs. Each has a pass criterion that is not "I finished the videos".</p>
+<table>
+  <tr><th>#</th><th>Project</th><th>Stage</th><th>~Hours</th><th>Pass criterion</th></tr>
+  <tr><td>1</td><td>Dotfiles + Makefile + gdb/valgrind drills</td><td>1</td><td>10</td><td>Segfault found to the line without printf</td></tr>
+  <tr><td>2</td><td>CS:APP bomblab + malloclab</td><td>2</td><td>25</td><td>Bomb defused; allocator passes correctness + utilisation tests</td></tr>
+  <tr><td>3</td><td>xv6 labs (≥4: util, syscall, pgtbl, traps, COW, threads)</td><td>2</td><td>40</td><td>Course test scripts pass</td></tr>
+  <tr><td>4</td><td>Lox interpreter — both halves of Crafting Interpreters</td><td>3</td><td>40</td><td>Closures + GC pass your test suite</td></tr>
+  <tr><td>5</td><td>15-445 buffer pool + B+ tree (+ query execution if time)</td><td>4</td><td>40</td><td>Course tests pass; crash-recovery explained</td></tr>
+  <tr><td>6</td><td>CS144 TCP stack + epoll chat server</td><td>5</td><td>35</td><td>CS144 test suite passes; server survives load test</td></tr>
+  <tr><td>7</td><td>Raft leader election + 3-node kind cluster deploy</td><td>5</td><td>30</td><td>Re-election under partition; node-kill observed and explained</td></tr>
+  <tr><td>8</td><td>Matmul optimisation ladder + flame graphs</td><td>6</td><td>25</td><td>≥10× with profiling evidence per step</td></tr>
+  <tr><td>9</td><td>CUDA tiled matmul + Triton softmax + Nsight profiling</td><td>7</td><td>35</td><td>Within ~2× of cuBLAS; profiler story told</td></tr>
+  <tr><td>10</td><td>vLLM serving benchmark + custom Triton kernel + DDP scaling</td><td>8</td><td>35</td><td>Capstone report defended</td></tr>
+</table>
+<p class="note">Total ≈ 315 lab hours + ≈ 150–200 reading/lecture hours. The labs are the curriculum; the lectures are commentary.</p>
+
+<h2 id="tools">Appendix B — Tools (all free)</h2>
+<table>
+  <tr><th>Tool</th><th>For</th><th>Link</th></tr>
+  <tr><td>WSL2</td><td>Linux userland on Windows — the environment for everything</td><td><a href="https://learn.microsoft.com/en-us/windows/wsl/">learn.microsoft.com/windows/wsl</a></td></tr>
+  <tr><td>GCC / Clang</td><td>C/C++ compiler</td><td><a href="https://gcc.gnu.org/">gcc.gnu.org</a></td></tr>
+  <tr><td>gdb</td><td>debugger</td><td><a href="https://www.sourceware.org/gdb/">sourceware.org/gdb</a></td></tr>
+  <tr><td>Valgrind</td><td>memory errors, leaks</td><td><a href="https://valgrind.org/">valgrind.org</a></td></tr>
+  <tr><td>Compiler Explorer</td><td>see the assembly your C becomes</td><td><a href="https://godbolt.org/">godbolt.org</a></td></tr>
+  <tr><td>perf + flame graphs</td><td>CPU profiling</td><td><a href="https://www.brendangregg.com/perf.html">perf examples</a> · <a href="https://perf.wiki.kernel.org/">perf wiki</a></td></tr>
+  <tr><td>Wireshark / tcpdump</td><td>packet capture</td><td><a href="https://www.wireshark.org/">wireshark.org</a></td></tr>
+  <tr><td>Docker + kind / minikube</td><td>containers and local Kubernetes</td><td><a href="https://docs.docker.com/">docs.docker.com</a> · <a href="https://kind.sigs.k8s.io/">kind</a> · <a href="https://minikube.sigs.k8s.io/docs/">minikube</a></td></tr>
+  <tr><td>CUDA Toolkit + Nsight</td><td>GPU compile + profile</td><td><a href="https://developer.nvidia.com/cuda-toolkit">toolkit</a> · <a href="https://developer.nvidia.com/nsight-compute">Nsight Compute</a> · <a href="https://developer.nvidia.com/nsight-systems">Nsight Systems</a></td></tr>
+  <tr><td>Google Colab</td><td>free T4 GPU when you have no NVIDIA card</td><td><a href="https://colab.research.google.com/">colab.research.google.com</a></td></tr>
+  <tr><td>Go / Rust</td><td>Raft lab in Go; ownership thinking in Rust</td><td><a href="https://go.dev/doc/">go.dev/doc</a> · <a href="https://doc.rust-lang.org/book/">Rust book</a></td></tr>
+  <tr><td>eBPF / LWN</td><td>live-kernel observation / kernel news</td><td><a href="https://ebpf.io/">ebpf.io</a> · <a href="https://lwn.net/">lwn.net</a></td></tr>
+</table>
+
+<h2 id="schedule">Appendix C — Schedules</h2>
+<table>
+  <tr><th>Stage</th><th>8 h/week (~14–17 months)</th><th>15 h/week (~8–9 months)</th></tr>
+  <tr><td>0 Gate (+ warm-up if needed)</td><td>week 1 (–3)</td><td>week 1 (–2)</td></tr>
+  <tr><td>1 Toolchain</td><td>weeks 2–4</td><td>weeks 2–3</td></tr>
+  <tr><td>2 OS &amp; kernels</td><td>weeks 5–14</td><td>weeks 4–9</td></tr>
+  <tr><td>3 Compilers</td><td>weeks 15–22</td><td>weeks 10–14</td></tr>
+  <tr><td>4 Databases</td><td>weeks 23–30</td><td>weeks 15–19</td></tr>
+  <tr><td>5 Networks, distributed, cloud</td><td>weeks 31–40</td><td>weeks 20–25</td></tr>
+  <tr><td>6 Performance</td><td>weeks 41–46</td><td>weeks 26–29</td></tr>
+  <tr><td>7 GPU</td><td>weeks 47–54</td><td>weeks 30–34</td></tr>
+  <tr><td>8 AI infra + capstone</td><td>weeks 55–62</td><td>weeks 35–39</td></tr>
+</table>
+<p class="note">Weekly rhythm that works: ~2 h lectures, ~2 h reading, ~4 h labs at 8 h/week. At 15 h/week the extra hours go to labs, never to more videos. Stages 2→6 are strictly ordered; 3 and 4 can swap; 7 needs 6; 8 needs 7.</p>
+
+<h2 id="pitfalls">Appendix D — Pitfalls</h2>
+<ul>
+  <li><strong>Reading without labs.</strong> OSTEP read cover-to-cover with zero xv6 labs = you have not learned OS. The pass criteria exist to stop this.</li>
+  <li><strong>Jumping to GPU/AI infra first.</strong> Without Stage 2 (memory) and Stage 6 (measurement), CUDA is cargo-culting. The order is the curriculum.</li>
+  <li><strong>Windows-native-only.</strong> Every lab assumes Linux. Install <a href="https://learn.microsoft.com/en-us/windows/wsl/">WSL2</a> in hour one; do not fight the tooling for a year.</li>
+  <li><strong>Buying all six books first.</strong> You need to buy at most two (DDIA, K&amp;R used). Free paths cover the rest — see <a href="#library">the library table</a>.</li>
+  <li><strong>Cloud certifications instead of building.</strong> A $0 kind cluster you have broken and repaired teaches more than any paid cloud course. Free-tier billing traps are real — set a budget alarm if you ever touch a real cloud.</li>
+  <li><strong>Benchmarking without method.</strong> Warm up, pin frequency/cores where possible, repeat ≥5 runs, report variance. A number without method is a rumour.</li>
+  <li><strong>Old OCW versions.</strong> 6.824 (2006) predates Raft; pair it with the <a href="https://raft.github.io/raft.pdf">Raft paper</a> and CS244b. Prefer the newest edition listed in each block.</li>
+  <li><strong>Fast-moving AI infra.</strong> vLLM/Triton APIs change monthly. Pin versions in your labs, read release notes, and re-run your capstone benchmarks when you upgrade.</li>
+</ul>
+
+<h2 id="access">Appendix E — Free-Access Status (checked 18 Dec 2026)</h2>
+<table>
+  <tr><th>Source</th><th>Status</th><th>Notes</th></tr>
+  <tr><td>MIT OCW (all courses listed)</td><td><span class="tag v">free, unlimited</span></td><td>No login, no expiry. Verified live.</td></tr>
+  <tr><td>MIT PDOS 6.1810 site + xv6 book</td><td><span class="tag v">free</span></td><td>Schedule, labs and book PDF all public.</td></tr>
+  <tr><td>Stanford CS143 / CS144 / CS244b</td><td><span class="tag v">free public materials</span></td><td>Sites verified; some terms gate handouts behind Stanford login — the public ones suffice.</td></tr>
+  <tr><td>Berkeley CS162</td><td><span class="tag v">free</span></td><td>Public site; lecture videos linked per term.</td></tr>
+  <tr><td>CMU 15-445</td><td><span class="tag v">free lectures</span></td><td>YouTube channel verified. Course-site host (15445.courses.cs.cmu.edu) did not resolve from the build machine — reach it via <a href="https://www.cs.cmu.edu/~pavlo/">Pavlo's homepage</a> in your browser.</td></tr>
+  <tr><td>Crafting Interpreters</td><td><span class="tag v">free, complete</span></td><td>Full book online, author-sanctioned.</td></tr>
+  <tr><td>Modern C · Beej's guides · Rust book</td><td><span class="tag v">free, complete</span></td><td>Author-hosted.</td></tr>
+  <tr><td>db-book.com</td><td><span class="tag f">slides free, book paid</span></td><td>Or use Pavlo's lectures instead.</td></tr>
+  <tr><td>NVIDIA DLI self-paced CUDA</td><td><span class="tag v">free learning</span></td><td>Certificate/assessment costs money; the course material does not.</td></tr>
+  <tr><td>CUDA toolkit/docs · Nsight · Triton · vLLM · llama.cpp · IREE</td><td><span class="tag v">free</span></td><td>Open source / free download. GPU or Colab T4 required for the GPU labs.</td></tr>
+  <tr><td>Google Colab free tier</td><td><span class="tag f">free, quota-limited</span></td><td>T4 availability varies; every GPU lab here fits a T4.</td></tr>
+  <tr><td>CS:APP site</td><td><span class="tag f">chapters + labs free, book paid</span></td><td>The labs (the real value) are free.</td></tr>
+  <tr><td>DDIA · K&amp;R · PMPP · Kurose&amp;Ross · Gregg</td><td><span class="tag f">paid</span></td><td>No legal free copies. Free substitutes listed per stage.</td></tr>
+  <tr><td>Wikipedia Roofline model</td><td><span class="tag f">verify in browser</span></td><td>Rate-limited (429) from the build machine; fine in a normal browser.</td></tr>
+  <tr><td>OSTEP (Arpaci)</td><td><span class="tag v">you own the PDF</span></td><td>The old wisc.edu host is dead/moved — your copy is the reliable one.</td></tr>
+  <tr><td>Coursera / edX</td><td><span class="tag f">not load-bearing</span></td><td>Nothing in this track requires them. Audit policies change; same caveat as the EE page. [unverified]</td></tr>
+</table>
+
+<h2 id="library">Appendix F — Your Library vs the Gaps</h2>
+<p>Checked against <code>P:\pCloud Save</code> (96 PDFs, catalogued Dec 2026).</p>
+<h4>You already own (use them here)</h4>
+<table>
+  <tr><th>Book</th><th>Used in</th></tr>
+  <tr><td>Arpaci &amp; Arpaci-Dusseau — <em>Operating Systems: Three Easy Pieces</em></td><td>Stage 2 primary text</td></tr>
+  <tr><td>Hwang, Dongarra &amp; Fox — <em>Distributed and Cloud Computing</em></td><td>Stage 5</td></tr>
+  <tr><td>Patterson &amp; Hennessy — <em>Computer Organization and Design (RISC-V)</em></td><td>Gate A architecture; Stage 6 memory hierarchy</td></tr>
+  <tr><td>Harris &amp; Harris — <em>Digital Design and Computer Architecture</em></td><td>Gate A architecture</td></tr>
+  <tr><td>Anderson — <em>Security Engineering</em></td><td>Stage 5 protocols/security chapters</td></tr>
+  <tr><td>Spear — <em>SystemVerilog for Verification</em></td><td>EE-side hardware verification (not needed here)</td></tr>
+  <tr><td>Two O'Reilly <em>Vector Databases</em> books</td><td>Stage 4 end / Stage 8 retrieval</td></tr>
+</table>
+<h4>The six you don't own — and the free path around each</h4>
+<table>
+  <tr><th>Book</th><th>Domain</th><th>Free substitute (verified)</th></tr>
+  <tr><td>Bryant &amp; O'Hallaron — <em>CS:APP</em></td><td>The bridge text: machine code, memory, linking, VM</td><td><a href="https://csapp.cs.cmu.edu/3e/">csapp.cs.cmu.edu</a> — free chapters + all labs</td></tr>
+  <tr><td>Kernighan &amp; Ritchie — <em>The C Programming Language</em></td><td>The language itself</td><td><a href="https://gustedt.gitlabpages.inria.fr/modern-c/">Modern C</a> + <a href="https://beej.us/guide/bgc/">Beej's C</a>; K&amp;R is cheap used</td></tr>
+  <tr><td>Kleppmann — <em>Designing Data-Intensive Applications</em></td><td>Storage, replication, consensus, streams</td><td>No legal free copy — <strong>buy this one</strong>. Subs: <a href="https://ocw.mit.edu/courses/6-824-distributed-computer-systems-engineering-spring-2006/">6.824</a> notes + <a href="https://raft.github.io/raft.pdf">Raft paper</a></td></tr>
+  <tr><td>Silberschatz et al. — <em>Database System Concepts</em></td><td>B+trees, planners, transactions, recovery</td><td><a href="https://www.db-book.com/">db-book.com</a> free slides; or Pavlo 15-445 lectures outright</td></tr>
+  <tr><td>Kurose &amp; Ross — <em>Computer Networking</em></td><td>TCP/IP, congestion, routing, DNS</td><td><a href="https://cs144.stanford.edu/">CS144</a> + its TCP project beats reading it; <a href="https://beej.us/guide/bgnet/">Beej's bgnet</a> for sockets</td></tr>
+  <tr><td>Kirk &amp; Hwu — <em>Programming Massively Parallel Processors</em></td><td>GPU architecture, CUDA, tiling</td><td><a href="https://www.nvidia.com/en-us/training/">NVIDIA DLI</a> free CUDA courses + <a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html">CUDA guide</a> + <a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/">6.172</a></td></tr>
+</table>
+<p class="note">Compilers is not in the six because <a href="https://craftinginterpreters.com/">Crafting Interpreters</a> is free in full — bookmark it and it is effectively owned. Runners-up: Gregg <em>Systems Performance</em> (his <a href="https://www.brendangregg.com/">site</a> is free), Kerrisk <em>TLPI</em> (<a href="https://man7.org/tlpi/code/">code</a> + man pages free). Bottom line: buy at most two books.</p>
+
+<h2 id="sources">Appendix G — Sources &amp; Verification</h2>
+<ul>
+  <li>MIT course URLs derived from the official <a href="https://ocw.mit.edu/">OCW</a> sitemap (2,586 course slugs), not guessed.</li>
+  <li>NPTEL's full catalogue (3,582 courses) was checked: <strong>zero</strong> CUDA/GPU/parallel/cloud/distributed-systems courses in EE/ECE — which is why this track's spine is MIT + CMU + Stanford + Berkeley, not NPTEL.</li>
+  <li>Every external link on this page was fetched on <strong>18 Dec 2026</strong> and checked for HTTP 200 + page title. Exceptions are flagged <span class="tag f">verify in browser</span>: Wikipedia (rate-limited from the build machine) and the CMU 15-445 course-site host (DNS-blocked here; reachable via Pavlo's homepage).</li>
+  <li>When a link breaks, search the course code on the institution's site — courses survive under newer URLs (6.828 → 6.1810, 6.830 → 6.5830).</li>
+</ul>
+
+<p class="foot">
+  Third sibling of the <a href="Associate_Degree_free.html">CS</a> and <a href="EE_Curriculum_free.html">EE</a> pages in this repo.
+  All resource links verified 18 Dec 2026. Progress checkboxes are saved in this browser only (localStorage).
+</p>
+
+<script>
+/* ---- systems readiness gate ---- */
+const GATE_KEY = {q1:'a',q2:'c',q3:'b',q4:'c',q5:'a',q6:'b',q7:'c',q8:'b'};
+const GATE_TOPICS = {
+  q1:"pointer size", q2:"dangling pointers / undefined behaviour", q3:"stack vs heap",
+  q4:"two's complement", q5:"processes vs threads", q6:"tree complexity",
+  q7:"allocation failure", q8:"race conditions"
+};
+const GATE_FIX = {
+  "pointer size":["Beej's Guide to C","https://beej.us/guide/bgc/"],
+  "dangling pointers / undefined behaviour":["Beej's Guide to C + valgrind drills","https://beej.us/guide/bgc/"],
+  "stack vs heap":["Modern C (free) + CS:APP ch.3","https://gustedt.gitlabpages.inria.fr/modern-c/"],
+  "two's complement":["CS:APP ch.2 (free chapter)","https://csapp.cs.cmu.edu/3e/"],
+  "processes vs threads":["OSTEP concurrency (you own it) + CS162","https://cs162.org/"],
+  "tree complexity":["MIT 6.006 BST/hash lectures","https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"],
+  "allocation failure":["Beej's Guide to C (memory chapters)","https://beej.us/guide/bgc/"],
+  "race conditions":["OSTEP concurrency + CS162","https://cs162.org/"]
+};
+function scoreGate(){
+  let score=0, missed=[], skipped=0, answered=0;
+  for(const k in GATE_KEY){
+    const v=document.querySelector('input[name='+k+']:checked');
+    if(!v){skipped++;continue;}
+    answered++;
+    if(v.value===GATE_KEY[k]) score++; else missed.push(GATE_TOPICS[k]);
+  }
+  const out=document.getElementById('gateResult');
+  out.style.display='block';
+  let verdict;
+  if(score>=7) verdict="<strong>Ready.</strong> Start Stage 1 (Toolchain) now — compress it to a week if it feels easy.";
+  else if(score>=4) verdict="<strong>Almost.</strong> Do the <a href='#track2'>2-week warm-up track</a> above, then Stage 1.";
+  else verdict="<strong>Not yet.</strong> Return to the <a href='Associate_Degree_free.html'>CS curriculum</a> Year 1–2 C/Unix and DS&amp;A blocks first — this is a Year-3 track.";
+  let fix="";
+  if(missed.length){
+    fix="<p><strong>Missed topics and where to fix them:</strong></p><ul>"+
+      missed.map(t=>"<li>"+t+" — <a href='"+GATE_FIX[t][1]+"'>"+GATE_FIX[t][0]+"</a></li>").join("")+"</ul>";
+    if(score>=4&&score<=6) fix+="<p><em>Your track: the <a href='#track2'>2-week warm-up</a> (just above).</em></p>";
+  }
+  out.innerHTML="<p>Score: <strong>"+score+"/8</strong> (answered "+answered+", skipped "+skipped+"). "+verdict+"</p>"+fix;
+}
+function resetGate(){
+  document.getElementById('gateForm').reset();
+  const out=document.getElementById('gateResult');
+  out.style.display='none';
+  out.innerHTML="";
+}
+
+/* ---- progress tracking (localStorage) ---- */
+const KEY='systems-curriculum-progress-v1';
+let done={};
+try{ done=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ done={}; }
+function makeCheck(){
+  const h=document.createElement('h4');
+  h.textContent="Track this block";
+  const l=document.createElement('label');
+  const c=document.createElement('input');
+  c.type='checkbox';
+  const id='blk-'+Math.random().toString(36).slice(2,9);
+  c.id=id;
+  const t=document.createElement('span');
+  t.textContent=" Mark block complete";
+  l.appendChild(c); l.appendChild(t);
+  h.appendChild(l);
+  return {h:h, cb:c};
+}
+document.querySelectorAll('.course').forEach((blk,i)=>{
+  const {h,cb}=makeCheck();
+  const key='b'+i;
+  cb.checked=!!done[key];
+  cb.addEventListener('change',()=>{
+    done[key]=cb.checked;
+    try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}
+    renderProgress();
+  });
+  blk.appendChild(h);
+});
+function renderProgress(){
+  const total=document.querySelectorAll('.course').length;
+  let n=0;
+  document.querySelectorAll('.course input[type=checkbox]').forEach(c=>{ if(c.checked) n++; });
+  const el=document.getElementById('progress');
+  el.innerHTML="<strong>Progress:</strong> "+n+" of "+total+" blocks marked complete (saved in this browser). "+
+    (n===total?"<span class='done'>Track complete — go defend the capstone report.</span>":"");
+}
+renderProgress();
+</script>
+
+</body>
+</html>
