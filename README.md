@@ -10,7 +10,7 @@ they are single self-contained files with no build step and they work offline).
 | --- | --- | --- |
 | Computer Science (2-year associate level) | [`Associate_Degree_free.html`](Associate_Degree_free.html) | Year 0 pre-calculus placement diagnostic → Year 1 → Year 2 → optional AI/ML add-on electives. Per block: free courses, books, YouTube lecture series, suggested projects. |
 | Electrical Engineering | [`EE_Curriculum_free.html`](EE_Curriculum_free.html) | Year 0 gates (pre-calculus + circuits readiness) → Year 1 → Year 2 → electives, plus appendices: 10-stage lab ladder, tools table, two-tier parts list, 8 h/15 h schedules, pitfalls, free-access status, and a map of which books you already own. |
-| Systems Programming & AI Infrastructure | [`Systems_Programming_free.html`](Systems_Programming_free.html) | A Year-3 track after the CS foundations: readiness gate → toolchain → OS & kernels (xv6 labs) → compilers & runtimes → databases & storage → networking, distributed systems & cloud → performance engineering → GPU (CUDA/Triton) → AI infrastructure & inference. Ten-rung project ladder, schedules, free-access status, and the six core texts you don't own with free substitutes. |
+| Systems Programming & AI Infrastructure | [`Systems_Programming_free.html`](Systems_Programming_free.html) | A Year-3 track after the CS foundations: readiness gate → toolchain → OS & kernels (xv6 labs) → compilers & runtimes → databases & storage → networking, distributed systems & cloud → performance engineering → GPU (CUDA/Triton) → AI infrastructure & inference. Ten-rung project ladder, schedules, free-access status, and a library map — five of the six core systems texts now owned (Dec 2026), with free paths for the rest. |
 
 ## Layout
 
