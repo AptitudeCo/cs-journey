@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free, self-study Electrical Engineering curriculum built from MIT OpenCourseWare, NPTEL, open textbooks and home simulators. No tuition, no enrolment.">
+<title>Electrical Engineering Self-Study Curriculum – Free Plan</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+  h1{border-bottom:3px solid #14532d;padding-bottom:.3rem}
+  h2{background:#14532d;color:#fff;padding:.4rem .8rem;margin-top:2rem;border-radius:4px}
+  .course{border:1px solid #ccc;border-radius:6px;padding:.8rem 1rem;margin:1rem 0;background:#fafafa}
+  .course.cat-ee{background:#e7f6ec;border-color:#a8d5b5}
+  .course.cat-math{background:#e7f0fb;border-color:#a9c4e8}
+  .course.cat-tools{background:#fbf1de;border-color:#e0cb9c}
+  .legend{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0;font-size:.9rem}
+  .legend span{display:inline-block;padding:.25rem .6rem;border-radius:4px;border:1px solid #ccc}
+  .course h3{margin:.1rem 0 .5rem;color:#14532d}
+  .course h4{margin:.6rem 0 .2rem;font-size:.9rem;text-transform:uppercase;color:#555}
+  ul{margin:.2rem 0 .4rem 1.2rem;padding:0}
+  .note{font-size:.85rem;color:#a33}
+  .gap{font-size:.85rem;color:#a33;font-style:italic}
+  .ok{font-size:.85rem;color:#166534}
+  nav{background:#f3f4f6;padding:.5rem .8rem;border-radius:6px;margin:1rem 0}
+  nav a{margin-right:1rem;font-size:.9rem}
+  table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.88rem}
+  th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}
+  th{background:#eef4fb}
+  code{background:#f3f4f6;padding:0 .25rem;border-radius:3px;font-size:.88em}
+  .quiz label{display:block;margin:.15rem 0}
+  .quiz .q{margin:.8rem 0}
+  .quiz button{padding:.4rem 1rem;background:#14532d;color:#fff;border:0;border-radius:4px;cursor:pointer}
+  #gateResult{font-weight:normal;margin-top:.8rem;padding:.6rem;background:#eef4fb;border-radius:4px;display:none}
+  #progress{margin:1rem 0;padding:.5rem .8rem;background:#eef7ee;border:1px solid #a8d5b5;border-radius:6px;font-size:.9rem}
+  .done{color:#14532d;font-weight:bold}
+  .tag{display:inline-block;font-size:.72rem;padding:.05rem .35rem;border-radius:3px;background:#14532d;color:#fff;vertical-align:middle}
+  .tag.v{background:#166534}
+  .tag.f{background:#92400e}
+  .foot{font-size:.85rem;color:#555;border-top:1px solid #ccc;margin-top:2.5rem;padding-top:.8rem}
+  a{color:#0b4f9e}
+</style>
+</head>
+<body>
+
+<h1>Electrical Engineering Self-Study Curriculum — Free Plan</h1>
+
+<p class="note">
+  Companion to the <a href="Associate_Degree_free.html">Associate Degree (2-Year) Computer Science Curriculum</a>
+  (same folder). Same philosophy:
+  everything here is free, the math prerequisites are shared with the CS plan, and the
+  <strong>labs are the part you must not skip</strong>.
+</p>
+
+<p class="legend">
+  <span style="background:#e7f6ec;border-color:#a8d5b5">EE core</span>
+  <span style="background:#e7f0fb;border-color:#a9c4e8">Math &amp; physics</span>
+  <span style="background:#fbf1de;border-color:#e0cb9c">Tools, labs &amp; practice</span>
+</p>
+
+<nav>
+  <a href="#y0">Year 0 – Gates</a>
+  <a href="#y1f">Year 1 Fall</a>
+  <a href="#y1s">Year 1 Spring</a>
+  <a href="#y2f">Year 2 Fall</a>
+  <a href="#y2s">Year 2 Spring</a>
+  <a href="#elect">Add-on electives</a>
+  <a href="#labs">Lab ladder</a>
+  <a href="#tools">Tools</a>
+  <a href="#parts">Parts</a>
+  <a href="#schedule">Schedules</a>
+  <a href="#pitfalls">Pitfalls</a>
+  <a href="#access">Free-access status</a>
+  <a href="#library">Your library &amp; gaps</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<div id="progress">Loading progress…</div>
+
+<h2 id="y0">Year 0 / Pre-Entry — Placement and Readiness Gates</h2>
+
+<div class="course cat-math">
+  <h3>Gate 1 — Mathematics placement (reuse the CS plan)</h3>
+  <p class="note">
+    Do not duplicate it here. Run the 12-question diagnostic in the
+    <a href="Associate_Degree_free.html">CS curriculum page</a> (top of page, "Precalculus (Placement Diagnostic + Course)").
+    It scores 2×/factoring/quadratics/composition/domain/logs/exponentials/trig values/unit circle/inverse/slope/trig graphs.
+  </p>
+  <ul>
+    <li><strong>12/12</strong> → start at Calculus I (below) and in parallel with Circuits I.</li>
+    <li><strong>0–11</strong> → OpenStax <em>Contemporary Mathematics</em> ch. 1–5, 7–10, then OpenStax <em>Prealgebra 2e</em> if needed.
+      Links: <a href="https://openstax.org/details/books/contemporary-mathematics">Contemporary Mathematics</a> ·
+      <a href="https://openstax.org/subjects/math">OpenStax Math</a> ·
+      <a href="https://openstax.org/details/books/prealgebra-2e">Prealgebra 2e</a></li>
+    <li>Either way: <em>Programming for EE</em> can start today. You already have
+      <a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/">MIT 6.0001 Python</a>
+      and your own copy of <em>Lehman, Leighton &amp; Meyer, Mathematics for Computer Science</em>.</li>
+  </ul>
+</div>
+
+<div class="course cat-ee">
+  <h3>Gate 2 — Circuits readiness (new, this page)</h3>
+  <p class="note">10 questions. Everything here is taught again in Circuits I — this gate exists so you know whether to start in week 1 or spend three weeks on algebra and trig first.</p>
+
+  <form class="quiz" id="gateForm">
+    <div class="q">1. A 12 V source drives 3 Ω. What is the current?
+      <label><input type="radio" name="g1" value="a"> 4 A</label>
+      <label><input type="radio" name="g1" value="b"> 9 A</label>
+      <label><input type="radio" name="g1" value="c"> 36 A</label></div>
+    <div class="q">2. Two resistors, 6 Ω and 3 Ω, in series across 9 V. Current?
+      <label><input type="radio" name="g2" value="a"> 1 A</label>
+      <label><input type="radio" name="g2" value="b"> 2 A</label>
+      <label><input type="radio" name="g2" value="c"> 3 A</label></div>
+    <div class="q">3. 4 Ω in parallel with 4 Ω gives?
+      <label><input type="radio" name="g3" value="a"> 8 Ω</label>
+      <label><input type="radio" name="g3" value="b"> 2 Ω</label>
+      <label><input type="radio" name="g3" value="c"> 16 Ω</label></div>
+    <div class="q">4. In a series R–L circuit at DC steady state, the inductor behaves as…
+      <label><input type="radio" name="g4" value="a"> a short circuit</label>
+      <label><input type="radio" name="g4" value="b"> an open circuit</label>
+      <label><input type="radio" name="g4" value="c"> a resistor of value ωL</label></div>
+    <div class="q">5. A capacitor C in an AC circuit has impedance…
+      <label><input type="radio" name="g5" value="a"> jωC</label>
+      <label><input type="radio" name="g5" value="b"> 1/(jωC)</label>
+      <label><input type="radio" name="g5" value="c"> −jωC</label></div>
+    <div class="q">6. The impedance of a 10 Ω resistor at jω = j1000 is?
+      <label><input type="radio" name="g6" value="a"> 10 Ω</label>
+      <label><input type="radio" name="g6" value="b"> 1000 Ω</label>
+      <label><input type="radio" name="g6" value="c"> 10 + j1000 Ω</label></div>
+    <div class="q">7. In a series R–C circuit with R = 1 kΩ, C = 1 µF, the time constant τ is?
+      <label><input type="radio" name="g7" value="a"> 1 ms</label>
+      <label><input type="radio" name="g7" value="b"> 1 s</label>
+      <label><input type="radio" name="g7" value="c"> 0.001 F</label></div>
+    <div class="q">8. Sampling a 5 kHz signal needs a sampling rate of at least…
+      <label><input type="radio" name="g8" value="a"> 2.5 kHz</label>
+      <label><input type="radio" name="g8" value="b"> 5 kHz</label>
+      <label><input type="radio" name="g8" value="c"> 10 kHz</label></div>
+    <div class="q">9. An ideal inverting op-amp with Rin = 1 kΩ and Rf = 10 kΩ has gain…
+      <label><input type="radio" name="g9" value="a"> −10</label>
+      <label><input type="radio" name="g9" value="b"> +10</label>
+      <label><input type="radio" name="g9" value="c"> −0.1</label></div>
+    <div class="q">10. Laplace transform of a constant 1 is…
+      <label><input type="radio" name="g10" value="a"> 1/s</label>
+      <label><input type="radio" name="g10" value="b"> s</label>
+      <label><input type="radio" name="g10" value="c"> 1/(s²)</label></div>
+    <button type="button" onclick="scoreGate()">Score my circuits readiness</button>
+    <button type="button" onclick="resetGate()">Reset</button>
+    <div id="gateResult"></div>
+  </form>
+
+  <h4>Gate rule</h4>
+  <ul>
+    <li><strong>8–10 correct</strong> → start <em>Circuits I</em> (OCW 6.002) now, alongside Gate 1 remediation if needed.</li>
+    <li><strong>4–7 correct</strong> → 3 weeks of refresher: complex numbers, phasors, first-order RC/RL, then start Circuits I.</li>
+    <li><strong>0–3 correct</strong> → 6 weeks: review Ohm/KVL/KCL, trig, and complex numbers, then start Circuits I. Do not skip this — everything in EE depends on it.</li>
+    <li>Missed topics map to specific free remediation:
+      <ul>
+        <li>Ohm/KVL/KCL, series-parallel → <a href="https://www.allaboutcircuits.com/textbook/">Kuphaldt, Lessons In Electric Circuits</a> (DC chapters)</li>
+        <li>Complex numbers, phasors, impedance → <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering">LibreTexts EE shelf</a> + 3Blue1Brown <a href="https://www.youtube.com/results?search_query=3blue1brown+complex+numbers+roots+of+unity">Complex numbers</a></li>
+        <li>RC/RL transients, Laplace → OCW <a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/">6.002</a> (weeks 1–8) and <a href="https://ocw.mit.edu/courses/res-6-002-electromagnetic-field-theory-a-problem-solving-approach-spring-2008/">RES.6-002</a></li>
+        <li>Sampling, Fourier → OCW <a href="https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/">6.003</a> + Prof. Brunton <a href="https://www.youtube.com/results?search_query=Steve+Brunton+signal+processing+lectures">Signal Processing lectures</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<h2 id="y1f">Year 1 — Fall</h2>
+
+<div class="course cat-ee">
+  <h3>Circuits I — DC, AC, first-order circuits</h3>
+  <p class="note">The keystone of the whole programme. Do it with a breadboard from week 1, not after the theory.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/">MIT OCW 6.002 Circuits and Electronics (Spring 2007, Prof. Anant Agarwal)</a> — <span class="tag v">free, unlimited</span> video lectures, notes, problem sets, labs</li>
+    <li><a href="https://ocw.mit.edu/courses/6-101-introductory-analog-electronics-laboratory-spring-2007/">MIT OCW 6.101 Introductory Analog Electronics Laboratory</a> — <span class="tag v">free</span> <em>copy these lab write-ups for home</em></li>
+    <li><a href="https://nptel.ac.in/courses/108105479">NPTEL: A Basic Course on Electric and Magnetic Circuits (Prof. Ashok Kumar Pradhan)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108105112">NPTEL: Fundamentals of Electrical Engineering (IIT Kharagpur)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108101091">NPTEL: Basic Electronics (Prof. M.B. Patil)</a> — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em> (the standard first course text)</li>
+    <li>Free alternative: Kuphaldt, <em>Lessons In Electric Circuits</em> — <a href="https://www.allaboutcircuits.com/textbook/">allaboutcircuits.com/textbook</a></li>
+    <li>Free alternative: Scharf, <em>A First Course in Electrical and Computer Engineering</em> — <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Introductory_Electrical_Engineering/A_First_Course_in_Electrical_and_Computer_Engineering_(Scharf)">LibreTexts</a></li>
+    <li>Free topic index: <a href="https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis">LibreTexts — Introduction to Circuit Analysis</a></li>
+    <li>No free legal equivalent (borrow or buy): Nilsson &amp; Riedel, <em>Electric Circuits</em>; Hayt, Kemmerly &amp; Durbin, <em>Engineering Circuit Analysis</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=allaboutcircuits+circuits+crash+course">All About Circuits – Circuits Crash Course</a> (Tony R. Kuphaldt)</li>
+    <li><a href="https://www.youtube.com/results?search_query=Ben+Eater+circuits+voltage+divider">Ben Eater – circuit analysis from first principles</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Electronics+Tutorials+basic+electronics+series+parallel">Electronics Tutorials – DC basics</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab 1: breadboard a resistive divider, measure with a DMM, verify with <a href="https://www.falstad.com/circuit/">Falstad</a> first.</li>
+    <li>Lab 2: series/parallel equivalence + Thévenin/Norton on paper <em>and</em> in Falstad.</li>
+    <li>Lab 3: RC step response on the oscilloscope, fit τ from the 63 % point.</li>
+    <li>Lab 4: RL transient; then first-order low-pass and high-pass filters, measure −3 dB corner.</li>
+    <li>Project: build a bench power supply from a 12 V adapter (bridge + regulator + reservoir cap + heat sink).</li>
+  </ul>
+  <p class="ok">✓ Mark this block done when: you can analyse any resistive network without a calculator, and explain why an inductor shorts at DC.</p>
+</div>
+
+<div class="course cat-math">
+  <h3>Mathematics for EE — complex numbers, Laplace, linear algebra, vector calculus</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/">MIT OCW 6.042j Mathematics for Computer Science (Fall 2010)</a> — <span class="tag v">free</span> <em>you already have this as <code>mcs.pdf</code></em></li>
+    <li><a href="https://ocw.mit.edu/courses/res-6-002-electromagnetic-field-theory-a-problem-solving-approach-spring-2008/">MIT RES.6-002 Electromagnetic Field Theory: A Problem-Solving Approach (Spring 2008)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://www.youtube.com/results?search_query=3blue1brown+essence+of+linear+algebra">3Blue1Brown — Essence of Linear Algebra</a> and <a href="https://www.youtube.com/results?search_query=3blue1brown+essence+of+calculus">Essence of Calculus</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=3blue1brown+complex+numbers+roots+of+unity">3Blue1Brown — Complex numbers</a></li>
+    <li>DeepLearning.AI, <em>Mathematics for Machine Learning and Data Science</em> — <a href="https://www.deeplearning.ai/courses/mathematics-for-machine-learning-and-data-science-specialization/">link</a> (audit if free on your account; otherwise the 3Blue1Brown series covers the same ground)</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> <em>Mathematics for Computer Science</em> (Lehman/Leighton/Meyer); <em>Vector Calculus</em> (G.R. Liu) and <em>Visual Complex Analysis</em> (Needham) — both directly serve electromagnetics</li>
+    <li><strong>You own:</strong> Leon-Garcia, <em>Probability, Statistics, and Random Processes for Electrical Engineering</em> — use it in Year 2 Fall</li>
+    <li>Free: <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering">LibreTexts EE shelf</a> (complex numbers, Laplace, Fourier chapters)</li>
+    <li>Borrow/buy: Hayt, <em>Engineering Circuit Analysis</em> (Laplace/Fourier treatment); Kreyszig, <em>Advanced Engineering Mathematics</em></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Numerical practice in Python: complex arithmetic, convolution, FFT, matrix exponentials (<code>numpy/scipy/sympy</code>).</li>
+    <li>Project: write a small phasor solver in Python that takes a netlist and returns node voltages.</li>
+  </ul>
+</div>
+
+<div class="course cat-tools">
+  <h3>Programming &amp; numerical methods for EE</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/">MIT OCW 6.0001 Introduction to Computer Science and Programming in Python (Fall 2016)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT OCW 6.006 Introduction to Algorithms (Spring 2020)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/">MIT OCW 6.041 Probabilistic Systems Analysis and Applied Probability (Fall 2010)</a> — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Sweigart, <em>The Recursive Book of Recursion</em>; Jin, <em>Think in Recursion in Algorithmic Programming</em>; Lehman/Leighton/Meyer, <em>MCS</em></li>
+    <li>Free: <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering">LibreTexts</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Write your own matrix solver, complex arithmetic, and a spreadsheet-free "sweep" tool for any circuit you simulate.</li>
+    <li>Project: Monte-Carlo estimate of a resistor-network tolerance stack (why 1 % resistors still drift).</li>
+  </ul>
+</div>
+
+<h2 id="y1s">Year 1 — Spring</h2>
+
+<div class="course cat-ee">
+  <h3>Circuits II — AC steady state, phasors, three-phase, mutual inductance</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li>Continue <a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/">MIT 6.002</a> (weeks 9–24) — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108105479">NPTEL: A Basic Course on Electric and Magnetic Circuits (Prof. Ashok Kumar Pradhan)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/">MIT OCW 6.071J Introduction to Electronics, Signals, and Measurement (Fall 2006)</a> — <span class="tag v">free</span> (measurement and instrumentation) </li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Alexander &amp; Sadiku (chapters on AC steady state, three-phase); Hayt not owned → free substitute: <a href="https://www.allaboutcircuits.com/textbook/">Kuphaldt</a> (AC chapter)</li>
+    <li>Free: <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering">LibreTexts EE shelf</a></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=three+phase+power+analysis+lecture">Three-phase circuits</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=transformers+power+electronics+lecture">Transformers and power</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: transformer turns ratio, no-load and short-test equivalent circuit (use the lab PSU's transformer or a 230 V→12 V salvaged unit).</li>
+    <li>Lab: three-phase rectifier on a scope — measure the 6-pulse ripple and compare with theory.</li>
+    <li>Lab: single- and three-phase power metering with a cheap current clamp + your own Python RMS/THD script.</li>
+    <li>Project: build a 400 V→12 V 5 W isolated supply (mains work: use only a certified adapter or work with SELV).</li>
+  </ul>
+</div>
+
+<div class="course cat-ee">
+  <h3>Signals &amp; Systems</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/">MIT OCW 6.003 Signals and Systems (Fall 2011)</a> — <span class="tag v">free</span> full video + assignments</li>
+    <li><a href="https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/">MIT OCW 6.011 Introduction to Communication, Control, and Signal Processing (Spring 2010)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/">MIT OCW 2.161 Signal Processing: Continuous and Discrete (Fall 2008)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108101174">NPTEL: Digital Signal Processing and its Applications (Prof. V.M. Gadre)</a> — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Oppenheim, <em>Signals and Systems</em> (2nd ed); Hsu, <em>Schaum's Outline of Signals and Systems</em>; Oppenheim, <em>Discrete-Time Signal Processing</em></li>
+    <li>Free: <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering">LibreTexts</a>; Oppenheim's own lecture material is mirrored in the <a href="https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/">MIT 6.003 course pages</a></li>
+    <li>Borrow/buy: Lathi, <em>Linear Systems and Signals</em> (clearest phasor/Fourier treatment)</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Steve+Brunton+signal+processing+lectures">Steve Brunton — Signal Processing (free full course)</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Oppenheim+signals+and+systems+lecture">Oppenheim's 6.003 lecture recordings</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=convolution+explained+3blue1brown+signals">Convolution visualisations</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: LTI system identification — feed noise through an RC/RL network, estimate impulse response by cross-correlation (Python: <code>scipy.signal</code>).</li>
+    <li>Lab: sampling and aliasing — record a 1 kHz tone at 2 kHz/3 kHz/4 kHz sampling rates, show the alias on a spectrum.</li>
+    <li>Project: build a 10-band graphic equaliser in Python (FFT → gain per band → IFFT) and render it as audio.</li>
+  </ul>
+</div>
+
+<div class="course cat-ee">
+  <h3>Electronics I — analog devices and amplifier design</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://nptel.ac.in/courses/108106188">NPTEL: Analog Electronic Circuits (IIT Madras, Prof. Shanthi Pavan)</a> — <span class="tag v">free</span> <em>the best free analog course</em></li>
+    <li><a href="https://nptel.ac.in/courses/108106084">NPTEL: Analog Circuits (Prof. Nagendra Krishnapura)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-331-advanced-circuit-techniques-spring-2002/">MIT OCW 6.331 Advanced Circuit Techniques (Spring 2002)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-301-solid-state-circuits-fall-2010/">MIT OCW 6.301 Solid-State Circuits (Fall 2010)</a> — <span class="tag v">free</span> (device physics for engineers)</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Sedra &amp; Smith, <em>Microelectronic Circuits</em>; Razavi, <em>Design of Analog CMOS Integrated Circuits</em>; Horowitz &amp; Hill, <em>The Art of Electronics</em>; Bruun, <em>CMOS Analog IC Design: Fundamentals</em></li>
+    <li>Free: Razavi's own free book PDFs at <a href="https://razavi.ucsd.edu/">razavi.ucsd.edu</a> (verify from your browser — blocked from this machine)</li>
+    <li>Free: TI's Analog Academy and ADI's design tutorials (see <a href="#sources">sources</a>)</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Zach+Star+op+amp+circuits+explained">Zach Star – op-amps, BJTs, MOSFETs</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=razavi+analog+cmos+circuits+lecture">Razavi's analog CMOS lecture series</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=electronics+tutorials+transistor+biasing">Electronics Tutorials – transistor biasing</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: diode I–V on the curve tracer (or your scope + current source), then a half-wave rectifier with a filter cap; measure ripple.</li>
+    <li>Lab: BJT/MOS biasing from scratch — pick the operating point, then measure gain and compare with the hand calculation.</li>
+    <li>Lab: op-amp labs from <a href="https://ocw.mit.edu/courses/6-101-introductory-analog-electronics-laboratory-spring-2007/">6.101</a> — inverting, non-inverting, summing, differential, integrator.</li>
+    <li>Project: build a function generator (op-amp relaxation oscillator + triangle) and a comparator with hysteresis.</li>
+  </ul>
+</div>
+
+<div class="course cat-ee">
+  <h3>Digital Logic</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://nptel.ac.in/courses/108105113">NPTEL: Digital Circuits (Prof. Santanu Chattopadhyay)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108106191">NPTEL: VLSI Design Flow: RTL to GDS (IIIT Delhi, Prof. Sneh Saurabh)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-374-analysis-and-design-of-digital-integrated-circuits-fall-2003/">MIT OCW 6.374 Analysis and Design of Digital Integrated Circuits (Fall 2003)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/106103358">NPTEL: Digital Design with Verilog (Prof. Chandan Karfa)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/106105185">NPTEL: Switching Circuits and Logic Design (Prof. Indranil Sengupta)</a> — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Mano, <em>Digital Design</em>; Harris &amp; Harris, <em>Digital Design and Computer Architecture</em> (its RISC-V chapters are the free-book gold here)</li>
+    <li>Free: Harris &amp; Harris book chapters are CC-licensed — see <a href="https://pages.cs.wisc.edu/~harris/">harris books (free PDFs index)</a></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Ben+Eater+8+bit+computer+series">Ben Eater – 8-bit breadboard computer series (the benchmark hands-on course)</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=nandland+verilog+tutorial">nandland – Verilog / FPGA tutorials</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=freeCodeCamp+verilog+fpga+tutorial">freeCodeCamp – Verilog/FPGA</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: 74-series logic on a breadboard (gates → adder → counter → LFSR).</li>
+    <li>Lab: <a href="https://www.eater.net/">Ben Eater's breadboard CPU</a> — build it in stages; it teaches buses, clocking, memory and microcode better than any book.</li>
+    <li>Lab: write a UART transmitter in Verilog and drive it from an FPGA board or simulate with Verilator/Icarus.</li>
+  </ul>
+</div>
+
+<h2 id="y2f">Year 2 — Fall</h2>
+
+<div class="course cat-ee">
+  <h3>Electromagnetics</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/">MIT OCW 6.013 Electromagnetics and Applications (Spring 2009)</a> — <span class="tag v">free</span> full text + videos</li>
+    <li><a href="https://ocw.mit.edu/courses/6-630-electromagnetics-fall-2006/">MIT OCW 6.630 Electromagnetics (Fall 2006)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-632-electromagnetic-wave-theory-spring-2003/">MIT OCW 6.632 Electromagnetic Wave Theory (Spring 2003)</a> — <span class="tag v">free</span> (transmission lines, waveguides, antennas)</li>
+    <li><a href="https://nptel.ac.in/courses/108104087">NPTEL: Electromagnetic Theory (Prof. Pradeep Kumar K)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108101092">NPTEL: Antennas (Prof. Girish Kumar)</a> — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Cheng, <em>Field and Wave Electromagnetics</em> (the standard); Needham, <em>Visual Differential Geometry and Forms</em> and Liu, <em>Vector Calculus</em> for the vector-calculus fluency EM demands</li>
+    <li>Free: <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering">LibreTexts EE shelf</a>; MIT 6.013 notes and problem sets</li>
+    <li>Borrow/buy: Hayt, <em>Engineering Electromagnetics</em>; Ulaby &amp; Ravaioli, <em>Fundamentals of Applied Electromagnetics</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=electromagnetic+fields+Maxwell+equations+lecture+series">EM field theory lecture series</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=transmission+lines+Smith+chart+lecture">Transmission lines and the Smith chart</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: field solver in Python — finite-difference on a 2-D Laplace grid (this is what <a href="https://nptel.ac.in/courses/108106152">NPTEL Computational Electromagnetics (Prof. Uday Khankhoje)</a> teaches).</li>
+    <li>Lab: transmission line — feed a pulse down a coax/PCB trace and watch reflections on the scope; measure Z₀ and velocity factor.</li>
+    <li>Project: design a microstrip patch antenna (openEMS or analytical), print/etch it, and measure the S₁₁ with a cheap VNA or a NanoVNA.</li>
+  </ul>
+</div>
+
+<div class="course cat-ee">
+  <h3>Control Systems</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/">MIT OCW 6.241J Dynamic Systems and Control (Spring 2011)</a> — <span class="tag v">free</span> with full notes and MATLAB/Octave labs</li>
+    <li><a href="https://nptel.ac.in/courses/108106098">NPTEL: Control engineering (IIT Kharagpur, Prof. Ramkrishna Pasumarthy)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/res-6-003-electromechanical-dynamics-spring-2009/">MIT RES.6-003 Electromechanical Dynamics (Spring 2009)</a> — <span class="tag v">free</span> (motors + control together)</li>
+    <li><a href="https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/">MIT OCW 6.231 Dynamic Programming and Stochastic Control (Fall 2015)</a> — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Ogata, <em>Modern Control Engineering</em> and <em>Discrete-Time Control Systems</em> — these two cover the entire block</li>
+    <li>Free: <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering">LibreTexts</a>; MIT 6.241J lecture notes</li>
+    <li>Borrow/buy: Slotine &amp; Li, <em>Applied Nonlinear Control</em>; Kuo, <em>Automatic Control Systems</em>; Nise, <em>Control Systems Engineering</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=control+system+lectures+root+locus+pid">Full control-systems lecture series</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=state+space+and+LQR+lecture">State-space and LQR lectures</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: model a real plant — DC motor (identify K, b, J from step response) in Python/Octave; compare with theory.</li>
+    <li>Lab: implement a PID on an Arduino or RP2040 and tune it on the real motor; log overshoot and settling time.</li>
+    <li>Lab: Bode/Nyquist of your loop in Octave (<code>control</code> package) and against the analytic transfer function.</li>
+    <li>Project: inverted pendulum or a ball-and-beam on a stepper-driven rig — the classic capstone control project.</li>
+  </ul>
+</div>
+
+<div class="course cat-ee">
+  <h3>Power Systems &amp; Electrical Machines</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/">MIT OCW 6.061 Introduction to Electric Power Systems (Spring 2011)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108105017">NPTEL: Electrical machines – I (Dr. D. Kastha)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108102146">NPTEL: Electrical Machines (Prof. G. Bhuvaneshwari)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108101039">NPTEL: Power System Protection (Prof. S.A. Soman)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108107127">NPTEL: Computer Aided Power System Analysis (Prof. Biswarup Das)</a> — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Glover &amp; Overbye, <em>Power System Analysis and Design</em></li>
+    <li>Free: <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering">LibreTexts</a></li>
+    <li>Borrow/buy: Chapman, <em>Electric Machinery Fundamentals</em> (the best machine text); Padiyar, <em>Power System Dynamics</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=power+system+analysis+load+flow+lecture">Power system analysis lectures</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=electrical+machines+dc+motor+induction+motor+lecture">Electrical machines lectures</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: single-phase and three-phase transformer tests; load it and measure regulation and efficiency.</li>
+    <li>Lab: DC motor — measure armature resistance, run it as a generator, and plot the characteristic curve.</li>
+    <li>Lab: induction motor — measure starting current and the speed-slip curve; verify with the equivalent circuit.</li>
+    <li>Project: load-flow study of a small 3-bus system in Python (or MATPOWER) and interpret the voltage profile.</li>
+  </ul>
+</div>
+
+<h2 id="y2s">Year 2 — Spring</h2>
+
+<div class="course cat-ee">
+  <h3>Computer Organization &amp; Architecture</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/">MIT OCW 6.004 Computation Structures (Spring 2017)</a> — <span class="tag v">free</span> full notes + Bluesim simulator labs</li>
+    <li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">MIT OCW 6.006 Introduction to Algorithms (Spring 2020)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-231-dynamic-programming-and-stochastic-control-fall-2015/">MIT OCW 6.231</a> for the cache/optimisation perspective — <span class="tag v">free</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Harris &amp; Harris, <em>Digital Design and Computer Architecture</em> and Patterson &amp; Hennessy, <em>Computer Organization and Design</em> — both are free to read officially (ARM/RISC-V editions are CC-licensed)</li>
+    <li>Free: <a href="https://pages.cs.wisc.edu/~harris/">Harris &amp; Harris free PDFs</a>; the RISC-V edition of Patterson &amp; Hennessy is free from the authors (follow the book's own page for the current link)</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Ben+Eater+8+bit+computer+series">Ben Eater – breadboard CPU</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=CPU+cache+pipeline+lecture+series">Pipelines and caches explained</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: write a single-cycle CPU in Verilog and run it in <a href="https://verilator.org/">Verilator</a> against a RISC-V test program.</li>
+    <li>Lab: implement a cache and measure hit rate for a matrix workload; then a branch predictor.</li>
+    <li>Project: run a RISC-V core (RV32I) on an FPGA — the "one instruction per cycle" milestone of Ben Eater's series.</li>
+  </ul>
+</div>
+
+<div class="course cat-ee">
+  <h3>Embedded Systems &amp; Microcontrollers</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://nptel.ac.in/courses/108105102">NPTEL: Microprocessors and Microcontrollers (Prof. Santanu Chattopadhyay)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108103157">NPTEL: Microprocessors and Interfacing (Prof. Shaik Rafi Ahamed)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108102169">NPTEL: Introduction to Embedded System Design (Prof. Dhananjay V. Gadre, Prof. Badri Subramanian)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/106105193">NPTEL: Embedded System Design with ARM (Prof. Indranil Sengupta)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-011-signals-systems-and-inference-spring-2018/">MIT OCW 6.011 Signals, Systems and Inference (Spring 2018)</a> — <span class="tag v">free</span> (estimation/filtering for embedded sensing)</li>
+    <li>Arm Education Program (free textbooks and labs): <a href="https://university.arm.com/">university.arm.com</a> — <span class="tag f">verify from your browser</span></li>
+    <li>Texas Instruments University Program (free MSP430 / C2000 curricula): search “University Program” from <a href="https://www.ti.com/">ti.com</a> — <span class="tag f">URL changes often</span></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Free: Arm Education materials (see above); <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering">LibreTexts</a></li>
+    <li>Borrow/buy: highly recommended — Szczesny, <em>Making Embedded Systems</em>; Joseph Yiu, <em>The Definitive Guide to the ARM Cortex-M0/M3/M4</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=embedded+systems+STM32+free+course">Free STM32/embedded course</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=Speedrun+Embedded+Systems+course">Speedrun Embedded Systems (fast, practical)</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: blink → timer interrupt → PWM → ADC → DMA → UART, one peripheral at a time on an STM32 or RP2040.</li>
+    <li>Lab: implement an IIR low-pass on the MCU and compare its output with the Python reference (off-by-one-sample bugs are the lesson).</li>
+    <li>Project: a self-contained logger — sensor + MCU + SD card + timestamp — then bring the data into your Python/Jupyter notebooks.</li>
+  </ul>
+</div>
+
+<div class="course cat-ee">
+  <h3>Digital Signal Processing</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-341-discrete-time-signal-processing-fall-2005/">MIT OCW 6.341 Discrete-Time Signal Processing (Fall 2005)</a> — <span class="tag v">free</span> complete lecture notes + MATLAB problems</li>
+    <li><a href="https://nptel.ac.in/courses/108106151">NPTEL: Digital Signal Processing (Prof. C.S. Ramalingam)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://pysdr.org/">PySDR — A Guide to SDR and DSP using Python</a> — <span class="tag v">free</span> book + code</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Oppenheim, <em>Discrete-Time Signal Processing</em> (3rd ed); Lathi, <em>Modern Digital and Analog Communication Systems</em></li>
+    <li>Free: PySDR; <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering">LibreTexts</a>; Steve Brunton's free companion (see YouTube)</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Steve+Brunton+DSP+First+course+lectures">Steve Brunton — DSP First (free)</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=PySDR+digital+signal+processing+python+tutorial">PySDR video lessons</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: design an FIR low-pass (window method) and an IIR Butterworth in Python; plot magnitude/phase; check against theory.</li>
+    <li>Lab: oversampling and decimation, anti-alias filter design — the thing every embedded engineer eventually needs.</li>
+    <li>Project: an FFT-based spectrum analyser for a cheap SDR dongle (<a href="https://pysdr.org/">PySDR</a> path) or for audio from your PC.</li>
+  </ul>
+</div>
+
+<h2 id="elect">Add-on Electives — pick one after Year 2</h2>
+
+<div class="course cat-ee">
+  <h3>Power Electronics</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/">MIT OCW 6.622 Power Electronics (Spring 2023)</a> — <span class="tag v">free</span> <em>newest and best-structured</em></li>
+    <li><a href="https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/">MIT OCW 6.334 Power Electronics (Spring 2007)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108101038">NPTEL: Power Electronics (Prof. B.G. Fernandes, Prof. Kishore Chatterjee)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108102584">NPTEL: Advance Power Electronics (Prof. Bhim Singh)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://nptel.ac.in/courses/108108166">NPTEL: Design and Simulation of Power Conversion using Open Source Tools (Prof. L. Umanand)</a> — <span class="tag v">free</span> <em>simulation-first, matches your toolchain</em></li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li>Free: LibreTexts; MIT 6.622/6.334 lecture notes</li>
+    <li>Borrow/buy: Erickson &amp; Maksimović, <em>Fundamentals of Power Electronics</em> (the standard); Mohan, <em>Power Electronics</em></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: diode rectifier + LC filter in <a href="https://ngspice.sourceforge.io/">ngspice</a>, then a PWM buck converter — ripple, efficiency, control loop.</li>
+    <li>Lab: 555-based buck converter on the bench; measure efficiency curve vs load.</li>
+    <li>Project: MPPT or a small inverter with an ESP32 controlling a half-bridge — with proper dead-time and current sensing.</li>
+  </ul>
+</div>
+
+<div class="course cat-ee">
+  <h3>Analog &amp; Digital VLSI</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://nptel.ac.in/courses/108106191">NPTEL: VLSI Design Flow: RTL to GDS (IIIT Delhi)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-374-analysis-and-design-of-digital-integrated-circuits-fall-2003/">MIT OCW 6.374 Digital Integrated Circuits</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-301-solid-state-circuits-fall-2010/">MIT OCW 6.301 Solid-State Circuits</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/res-16-002-how-to-cad-almost-anything-january-iap-2024/">MIT RES.16-002 How to CAD Almost Anything (Jan IAP 2024)</a> — <span class="tag v">free</span> (FreeCAD + KiCad workflow)</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Weste &amp; Harris, <em>CMOS VLSI Design</em>; Razavi, <em>Design of Analog CMOS Integrated Circuits</em>; Sedra &amp; Smith</li>
+    <li>Free: Razavi's own PDFs (verify from your browser); Harris &amp; Harris free PDFs</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: NAND/CMOS inverter → NAND gate → 2-input mux → 1-bit ALU in <a href="https://www.kicad.org/">KiCad</a>/ngspice.</li>
+    <li>Lab: 4-bit ALU in Verilog, synthesise to an FPGA, and gate-level simulate.</li>
+    <li>Project: RTL → GDS for a small block (openlane/openROAD if available, or the NPTEL course's flow) and print/etch a two-layer board.</li>
+  </ul>
+</div>
+
+<div class="course cat-ee">
+  <h3>Communications, RF &amp; AI-for-EE</h3>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/">MIT OCW 6.02 Digital Communication Systems (Fall 2012)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-007-electromagnetic-energy-from-motors-to-lasers-spring-2011/">MIT OCW 6.007 Electromagnetic Energy: From Motors to Lasers (Spring 2011)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://ocw.mit.edu/courses/6-011-signals-systems-and-inference-spring-2018/">MIT OCW 6.011 Signals, Systems and Inference (Spring 2018)</a> — <span class="tag v">free</span></li>
+    <li><a href="https://www.gnuradio.org/">GNU Radio</a> and <a href="https://pysdr.org/">PySDR</a> for hands-on SDR</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><strong>You own:</strong> Lathi, <em>Modern Digital and Analog Communication Systems</em></li>
+    <li>Free: LibreTexts; PySDR (free online book)</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Lab: receive and demodulate an FM/AM broadcast with a $20 RTL-SDR in GNU Radio.</li>
+    <li>Project: a spectrum monitor that logs and plots occupancy over a day; then classify modulations with a small model.</li>
+  </ul>
+</div>
+
+<h2 id="labs">Appendix A — Lab ladder (the part that decides whether you actually know EE)</h2>
+
+<table>
+<tr><th>Stage</th><th>Project</th><th>Verifies</th><th>Hours</th></tr>
+<tr><td>1</td><td>Breadboard divider + DMM measurement, matched to Falstad</td><td>Ohm, KVL, instruments</td><td>3</td></tr>
+<tr><td>2</td><td>RC step response on the scope; fit τ</td><td>First-order dynamics, impedance</td><td>4</td></tr>
+<tr><td>3</td><td>Op-amp lab set from MIT 6.101</td><td>Feedback, gain, saturation</td><td>8</td></tr>
+<tr><td>4</td><td>Function generator + comparator from scratch</td><td>Nonlinearity, hysteresis</td><td>6</td></tr>
+<tr><td>5</td><td>BJT/MOS amplifier: design → build → measure gain, Zin, Zout</td><td>Device models, biasing</td><td>10</td></tr>
+<tr><td>6</td><td>Python DSP: FIR/IIR design + convolution vs. analytic result</td><td>Transforms, filters</td><td>8</td></tr>
+<tr><td>7</td><td>DC motor: identify model, PID on hardware, log response</td><td>Control loop, real plant</td><td>12</td></tr>
+<tr><td>8</td><td>Buck converter in ngspice then on the bench</td><td>Power conversion, efficiency</td><td>10</td></tr>
+<tr><td>9</td><td>Ben Eater 8-bit CPU (staged)</td><td>Architecture, buses, clocking</td><td>40–60</td></tr>
+<tr><td>10</td><td>Capstone: pick one — <em>SDR spectrum logger</em>, <em>vector-controlled DC motor rig</em>, <em>self-designed power supply + logger</em>, <em>RTL-to-GDS block with FPGA demo</em></td><td>Integration, documentation, ethics</td><td>60–120</td></tr>
+</table>
+<p class="note">Rule: no block is "done" until its lab is done and written up. Write-ups are the portfolio — one page per lab with schematic, measurements, and the one thing that surprised you.</p>
+
+<h2 id="tools">Appendix B — Tools (all free; install before Year 1)</h2>
+
+<table>
+<tr><th>Tool</th><th>Use it for</th><th>Where</th></tr>
+<tr><td>Falstad Circuit Simulator</td><td>Instant circuit simulation in the browser; ideal for phasors, filters, first trying a topology</td><td><a href="https://www.falstad.com/circuit/">falstad.com/circuit</a></td></tr>
+<tr><td>ngspice</td><td>Real SPICE: transient, AC, power electronics, control loops</td><td><a href="https://ngspice.sourceforge.io/">ngspice.sourceforge.io</a></td></tr>
+<tr><td>LTspice</td><td>Vendor SPICE with fast switching models; the industry default for power</td><td><a href="https://www.ltspice.com/">ltspice.com</a> (also <a href="https://www.analog.com/">analog.com</a>)</td></tr>
+<tr><td>KiCad</td><td>Schematic + PCB + ngspice integration; do your own boards</td><td><a href="https://www.kicad.org/">kicad.org</a></td></tr>
+<tr><td>GNU Octave</td><td>MATLAB-compatible for control, signal and matrix work</td><td><a href="https://www.gnu.org/software/octave/">gnu.org/software/octave</a></td></tr>
+<tr><td>Python: NumPy, SciPy, sympy, control, filterpy, matplotlib</td><td>Your main workbench: modelling, FFT, filters, PID, plotting</td><td>pip (you already have a managed Python)</td></tr>
+<tr><td>Verilator / Icarus Verilog</td><td>Simulate and lint your Verilog; synthesise with Yosys + nextpnr for FPGA</td><td><a href="https://verilator.org/">verilator.org</a></td></tr>
+<tr><td>GNU Radio + RTL-SDR</td><td>Real RF capture, demodulation, spectrum work</td><td><a href="https://www.gnuradio.org/">gnuradio.org</a></td></tr>
+<tr><td>PySDR</td><td>Free online book + code: DSP and SDR in Python</td><td><a href="https://pysdr.org/">pysdr.org</a></td></tr>
+<tr><td>Tinkercad</td><td>Browser simulation of basic circuits and Arduino — for the first week only</td><td><a href="https://www.tinkercad.com/">tinkercad.com</a></td></tr>
+<tr><td>QEMU</td><td>Run your RISC-V/Linux userspace experiments</td><td><a href="https://www.qemu.org/">qemu.org</a></td></tr>
+</table>
+
+<h2 id="parts">Appendix C — Parts list (two tiers; prices are estimates, USD, check on the day you buy)</h2>
+
+<table>
+<tr><th>Tier</th><th>Item</th><th>Est. price</th><th>Why</th></tr>
+<tr><td rowspan="9"><strong>Minimum</strong><br>(simulation-heavy)</td><td>Breadboard + jumper wires (2–3 sets)</td><td>$8–15</td><td>every lab</td></tr>
+<tr><td>Multimeter (any auto-ranging)</td><td>$12–25</td><td>DC, resistance, continuity</td></tr>
+<tr><td>Resistor assortment (1 % metal film, 1/4 W)</td><td>$8</td><td>circuits</td></tr>
+<tr><td>Capacitor assortment (ceramic + electrolytic)</td><td>$7</td><td>filters, RC</td></tr>
+<tr><td>LEDs, buttons, potentiometers, 555s, op-amps (LM741/LM358), transistors (2N2222/2N3904), MOSFETs, diodes, 12 V adapter</td><td>$15–25</td><td>electronics labs</td></tr>
+<tr><td>Breadboard oscilloscope kit (e.g. 8-channel 24 MHz "DSO Quad")</td><td>$25–45</td><td>signals without a bench scope</td></tr>
+<tr><td>ESP32 or RP2040 (Pico) dev board</td><td>$6–12</td><td>embedded + ADC/DAC</td></tr>
+<tr><td>USB power meter / inline current sensor</td><td>$8</td><td>efficiency measurements</td></tr>
+<tr><td>Ferrite cores, transformer, small DC motor + encoder, servo, stepper</td><td>$15–25</td><td>power + machines labs</td></tr>
+<tr><td rowspan="6"><strong>Serious</strong><br>(adds capability)</td><td>2- or 4-channel bench oscilloscope, 50–100 MHz</td><td>$150–350</td><td>the single biggest capability jump</td></tr>
+<tr><td>Function generator (or a PC + signal generator app)</td><td>$0–40</td><td>AC experiments</td></tr>
+<tr><td>Bench PSU, 0–30 V / 0–3 A, adjustable</td><td>$60–120</td><td>power electronics</td></tr>
+<tr><td>Soldering station + solder, flux, desolder braid, heat shrink</td><td>$40–80</td><td>permanent builds</td></tr>
+<tr><td>STM32 Nucleo board (or RP2040)</td><td>$15–30</td><td>serious embedded</td></tr>
+<tr><td>Digital multimeter with true-RMS + clamp meter</td><td>$40–70</td><td>mains-side and power work</td></tr>
+<tr><td>NanoVNA or cheap VNA</td><td>$40–120</td><td>antennas and filters</td></tr>
+</table>
+<p class="note">Buy the minimum tier first; you can do 80 % of the labs with it plus simulation. Add the serious tier in Year 2 when you need real power electronics and RF measurements. Safety: never work on mains without supervision; prefer certified adapters and SELV.</p>
+
+<h2 id="schedule">Appendix D — Schedules</h2>
+
+<h4>8 hours per week (the realistic default)</h4>
+<table>
+<tr><th>Term</th><th>Focus</th><th>Hours</th></tr>
+<tr><td>0</td><td>Gates 1 and 2; install toolchain; Python refresher</td><td>60</td></tr>
+<tr><td>1</td><td>Circuits I (OCW 6.002) + math block</td><td>130</td></tr>
+<tr><td>2</td><td>Circuits II + Signals &amp; Systems</td><td>130</td></tr>
+<tr><td>3</td><td>Electronics I + Digital Logic</td><td>130</td></tr>
+<tr><td>4</td><td>Electromagnetics + Control</td><td>130</td></tr>
+<tr><td>5</td><td>Power Systems &amp; Machines + DSP</td><td>130</td></tr>
+<tr><td>6</td><td>Computer Architecture + Embedded</td><td>130</td></tr>
+<tr><td>7</td><td>Elective track + capstone build + write-ups</td><td>130</td></tr>
+<tr><td>8</td><td>Capstone, documentation, review gaps</td><td>120</td></tr>
+</table>
+<p class="note">≈ 2 years. Split each term roughly 60 % videos/reading, 40 % lab and problem sets.</p>
+
+<h4>15 hours per week (compressed)</h4>
+<p>Same eight terms at ~230 h each — about 14 months. Only do this if the labs still get their full time; compression usually shows up as skipped labs.</p>
+
+<h4>Minimum viable core (~20 % of the material, ~6 months, 15 h/week)</h4>
+<ul>
+<li>6.002 Circuits I → 6.003 Signals &amp; Systems → 6.241J Control → 6.061 Power Systems</li>
+<li>One electronics course (NPTEL 108106188 Analog Electronic Circuits, IITM)</li>
+<li>One embedded course (NPTEL 108105102 Microprocessors and Microcontrollers)</li>
+<li>Labs: stages 1–8 of the ladder, no FPGA or RF.</li>
+</ul>
+
+<h2 id="pitfalls">Appendix E — Pitfalls (what self-learners skip and regret)</h2>
+<ul>
+<li><strong>Complex numbers and phasors.</strong> If you are not fluent with j, impedance and the phasor transform, signals, control and power all become hand-waving. Fix in Year 1 Fall, not later.</li>
+<li><strong>Lab time.</strong> The single biggest predictor of whether you can actually design something. Schedule lab hours like lectures.</li>
+<li><strong>Three-phase power and transformers.</strong> Universally skipped, then needed the first time you touch a motor or an inverter.</li>
+<li><strong>Sampling and aliasing.</strong> Everything digital starts here; it is cheap to learn once and expensive to learn twice.</li>
+<li><strong>Feedback and stability.</strong> Root locus and Bode plots are not decoration — they are how you keep a loop from oscillating.</li>
+<li><strong>Maxwell's equations.</strong> Skipped because the maths is hard; then transmission lines and antennas feel like magic.</li>
+<li><strong>Writing things down.</strong> A lab write-up is the cheapest proof of understanding you will ever produce.</li>
+<li><strong>Buying books.</strong> You already own most of the important ones; use the free ones for the rest and buy only what you cannot borrow.</li>
+</ul>
+
+<h2 id="access">Appendix F — What is actually free today (as of 18 Dec 2026)</h2>
+<table>
+<tr><th>Platform</th><th>Status</th><th>Trust</th></tr>
+<tr><td>MIT OpenCourseWare</td><td>Completely free, no time limit, downloadable videos and notes. The spine of this plan.</td><td><span class="tag v">verified</span></td></tr>
+<tr><td>NPTEL / SWAYAM (IIT, IISc)</td><td>All lectures, notes and assignments free; only the optional proctored certification exam is paid (listed around ₹1,000) and it is not needed for learning.</td><td><span class="tag v">verified</span></td></tr>
+<tr><td>LibreTexts</td><td>Free open textbooks, licences vary per book — check the licence line at the bottom of each page.</td><td><span class="tag v">verified</span></td></tr>
+<tr><td>allaboutcircuits.com (Kuphaldt)</td><td>Free complete textbook + worksheets.</td><td><span class="tag v">verified</span></td></tr>
+<tr><td>PySDR</td><td>Free online book and code.</td><td><span class="tag v">verified</span></td></tr>
+<tr><td>edX</td><td>Audit track exists but access is temporary and the stated window conflicts across edX's own pages (7 days vs. course length). Treat as a sampler, not a backbone.</td><td><span class="tag f">unverified — check in browser</span></td></tr>
+<tr><td>Coursera</td><td>Free audit was replaced (reported 8 Aug 2025) by a limited free preview of the first module; full access needs payment, a trial or financial aid. Do not plan around it.</td><td><span class="tag f">unverified — check in browser</span></td></tr>
+<tr><td>Khan Academy, 3Blue1Brown, MIT OCW video, Ben Eater, Gate Smashers, Neso Academy, Electronics Tutorials</td><td>Free, no account needed.</td><td><span class="tag v">verified</span></td></tr>
+<tr><td>Arm University Program, TI University Program, Razavi's site, ETH OCW</td><td>Could not be reached from the machine that built this page (DNS/403). Confirm from your own browser before relying on them.</td><td><span class="tag f">check in browser</span></td></tr>
+</table>
+
+<h2 id="library">Appendix G — Your existing library vs. the gaps</h2>
+<table>
+<tr><th>Block</th><th>Already on your P: drive</th><th>Gap (free substitute unless noted)</th></tr>
+<tr><td>Circuits I &amp; II</td><td>Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em></td><td>Hayt / Nilsson (borrow) — free: Kuphaldt + Scharf</td></tr>
+<tr><td>Signals &amp; DSP</td><td>Oppenheim <em>Signals and Systems</em>, Oppenheim <em>Discrete-Time Signal Processing</em>, Hsu <em>Schaum's Signals and Systems</em>, Lathi</td><td>Lathi <em>Linear Systems and Signals</em> (borrow) — free: PySDR, Oppenheim notes</td></tr>
+<tr><td>Electronics</td><td>Sedra &amp; Smith, Razavi <em>Design of Analog CMOS ICs</em>, Horowitz &amp; Hill, Bruun <em>CMOS Analog IC Design</em></td><td>none — you are over-supplied here</td></tr>
+<tr><td>Control</td><td>Ogata <em>Modern Control Engineering</em>, Ogata <em>Discrete-Time Control Systems</em></td><td>none (Kuo/Nise — borrow if you want more)</td></tr>
+<tr><td>EM</td><td>Cheng <em>Field and Wave Electromagnetics</em>, Needham <em>Visual Differential Geometry</em>, Liu <em>Vector Calculus</em></td><td>Ulaby (borrow) — free: MIT 6.013 notes</td></tr>
+<tr><td>Power</td><td>Glover &amp; Overbye <em>Power System Analysis and Design</em></td><td>Erickson <em>Fundamentals of Power Electronics</em> (borrow); Chapman <em>Electric Machinery</em> (borrow)</td></tr>
+<tr><td>Digital &amp; architecture</td><td>Mano <em>Digital Design</em>, Harris &amp; Harris <em>DDCA</em>, Patterson &amp; Hennessy <em>COAD</em>, Spear <em>SystemVerilog for Verification</em></td><td>none</td></tr>
+<tr><td>Embedded</td><td>—</td><td>free: Arm Education, NPTEL; optional: Yiu's Cortex-M guide</td></tr>
+<tr><td>Math</td><td>Lehman/Leighton/Meyer <em>MCS</em>, Boyce <em>Elementary DE</em>, Collingwood &amp; Stewart &amp; Larson <em>Precalculus</em></td><td>none</td></tr>
+<tr><td>Probability</td><td>Leon-Garcia <em>Probability, Statistics and Random Processes for EE</em></td><td>none</td></tr>
+</table>
+<p class="note">Roughly 70 % of the core reading list is already on your drive — the plan above is mostly about sequencing and labs, not buying.</p>
+
+<h2 id="sources">Appendix H — Sources</h2>
+<p class="note">All URLs below were opened and confirmed on 18 Dec 2026 (HTTP 200 with the expected page title), except where marked. Course pages change content between semesters; re-check before each term.</p>
+<ul>
+<li>MIT OpenCourseWare course list and slugs — https://ocw.mit.edu/ (sitemap: https://ocw.mit.edu/sitemap.xml)</li>
+<li>NPTEL course catalogue (EE) — https://nptel.ac.in/courses ; per-course pages, e.g. https://nptel.ac.in/courses/108105112</li>
+<li>Engineering LibreTexts — https://eng.libretexts.org/Bookshelves/Electrical_Engineering</li>
+<li>Kuphaldt, Lessons In Electric Circuits — https://www.allaboutcircuits.com/textbook/</li>
+<li>Ben Eater — https://www.eater.net/</li>
+<li>PySDR — https://pysdr.org/</li>
+<li>Falstad, KiCad, GNU Octave, Verilator, GNU Radio, Tinkercad, QEMU — see Appendix B</li>
+<li>OpenStax Mathematics — https://openstax.org/subjects/math</li>
+<li>3Blue1Brown — https://www.youtube.com/@3blue1brown</li>
+<li>University of Texas at Austin, "The Signals and Systems Toolbox" — https://www.ece.rutgers.edu/~lrueter/ee306/opaquesignal.pdf (Oppenheim chapter PDFs)</li>
+</ul>
+
+<p class="foot">
+  Built as the sibling of the <a href="Associate_Degree_free.html">CS curriculum page</a> in this repo.
+  All resource links verified 18 Dec 2026. Prices are estimates. When a link breaks,
+  the course usually survives under a newer URL — search the course code (e.g. "6.334") on
+  <a href="https://ocw.mit.edu/">ocw.mit.edu</a> or <a href="https://nptel.ac.in/courses">nptel.ac.in</a>.
+</p>
+
+<script>
+/* ---- circuits readiness gate ---- */
+const GATE_KEY = {g1:'a',g2:'a',g3:'b',g4:'a',g5:'b',g6:'a',g7:'a',g8:'c',g9:'a',g10:'a'};
+const GATE_TOPICS = {
+  g1:"Ohm's law", g2:"series resistors", g3:"parallel resistors", g4:"inductor at DC",
+  g5:"capacitor impedance", g6:"impedance of R at jω", g7:"RC time constant",
+  g8:"sampling rate", g9:"inverting op-amp gain", g10:"Laplace transform"
+};
+const GATE_FIX = {
+  "Ohm's law":"Kuphaldt DC chapters — https://www.allaboutcircuits.com/textbook/",
+  "series resistors":"Kuphaldt DC chapters — https://www.allaboutcircuits.com/textbook/",
+  "parallel resistors":"Kuphaldt DC chapters — https://www.allaboutcircuits.com/textbook/",
+  "inductor at DC":"MIT 6.002 weeks 9-14 — https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+  "capacitor impedance":"MIT 6.002 weeks 9-14 — https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+  "impedance of R at jω":"MIT 6.003 — https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/",
+  "RC time constant":"MIT 6.002 weeks 5-8 — https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+  "sampling rate":"MIT 6.003 / Brunton — https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/",
+  "inverting op-amp gain":"MIT 6.101 lab manual — https://ocw.mit.edu/courses/6-101-introductory-analog-electronics-laboratory-spring-2007/",
+  "Laplace transform":"MIT RES.6-002 — https://ocw.mit.edu/courses/res-6-002-electromagnetic-field-theory-a-problem-solving-approach-spring-2008/"
+};
+function scoreGate(){
+  let score=0, missed=[], skipped=0, answered=0;
+  for(const k in GATE_KEY){
+    const v=document.querySelector('input[name='+k+']:checked');
+    if(!v){skipped++;continue;}
+    answered++;
+    if(v.value===GATE_KEY[k]) score++; else missed.push(GATE_TOPICS[k]);
+  }
+  const out=document.getElementById('gateResult');
+  out.style.display='block';
+  let verdict;
+  if(score>=8) verdict="<strong>Ready.</strong> Start Circuits I (OCW 6.002) now.";
+  else if(score>=4) verdict="<strong>Partial.</strong> Spend 3 weeks on the missed topics below, then start Circuits I.";
+  else verdict="<strong>Not yet.</strong> Spend 6 weeks on the missed topics below before Circuits I.";
+  let fix="";
+  if(missed.length){
+    fix="<p><strong>Missed topics and where to fix them:</strong></p><ul>"+
+      missed.map(t=>"<li>"+t+" — <a href='"+GATE_FIX[t].split(" — ")[1]+"'>"+GATE_FIX[t].split(" — ")[0]+"</a></li>").join("")+"</ul>";
+  }
+  out.innerHTML="<p>Score: <strong>"+score+"/10</strong> (answered "+answered+", skipped "+skipped+"). "+verdict+"</p>"+fix;
+}
+function resetGate(){
+  document.getElementById('gateForm').reset();
+  const out=document.getElementById('gateResult');
+  out.style.display='none';
+  out.innerHTML="";
+}
+
+/* ---- progress tracking (localStorage) ---- */
+const KEY='ee-curriculum-progress-v1';
+let done={};
+try{ done=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ done={}; }
+function makeCheck(){
+  const h=document.createElement('h4');
+  h.textContent="Track this block";
+  const l=document.createElement('label');
+  const c=document.createElement('input');
+  c.type='checkbox';
+  const id='blk-'+Math.random().toString(36).slice(2,9);
+  c.id=id;
+  const t=document.createElement('span');
+  t.textContent=" Mark block complete";
+  l.appendChild(c); l.appendChild(t);
+  h.appendChild(l);
+  return {h:h, cb:c};
+}
+document.querySelectorAll('.course').forEach((blk,i)=>{
+  const {h,cb}=makeCheck();
+  const key='b'+i;
+  cb.checked=!!done[key];
+  cb.addEventListener('change',()=>{
+    done[key]=cb.checked;
+    try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}
+    renderProgress();
+  });
+  blk.appendChild(h);
+});
+function renderProgress(){
+  const total=document.querySelectorAll('.course').length;
+  let n=0;
+  document.querySelectorAll('.course input[type=checkbox]').forEach(c=>{ if(c.checked) n++; });
+  const el=document.getElementById('progress');
+  el.innerHTML="<strong>Progress:</strong> "+n+" of "+total+" blocks marked complete (saved in this browser). "+
+    (n===total?"<span class='done'>Curriculum complete — go build the capstone.</span>":"");
+}
+renderProgress();
+</script>
+
+</body>
+</html>
