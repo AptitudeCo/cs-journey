@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course — The Claude Code Stack, Adapted for Pi</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --text: #e6e8ee;
+      --muted: #9aa3b2;
+      --accent: #7aa2f7;
+      --accent-2: #9ece6a;
+      --border: #262b36;
+      --code-bg: #10131a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+    }
+    h2 {
+      font-size: 1.45rem;
+      margin: 48px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    h3 { font-size: 1.1rem; margin: 28px 0 8px; color: var(--accent); }
+    p { margin: 10px 0; }
+    .muted { color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+    .card.highlight { border-left: 4px solid var(--accent); }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; }
+    code {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.88rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--card); color: var(--accent); }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      border: 1px solid var(--accent-2);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+    .note {
+      background: #1a1f16;
+      border: 1px solid #2c3a22;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+    .note strong { color: var(--accent-2); }
+    .toc { columns: 2; column-gap: 32px; font-size: 0.95rem; }
+    .toc a { color: var(--accent); text-decoration: none; display: block; margin: 4px 0; break-inside: avoid; }
+    .toc a:hover { text-decoration: underline; }
+    .toc .n { color: var(--muted); display: inline-block; min-width: 1.6em; }
+    .totop { position: fixed; right: 18px; bottom: 18px; width: 40px; height: 40px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); color: var(--accent); text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .totop:hover { border-color: var(--accent); }
+    @media (max-width: 640px) { .toc { columns: 1; } }
+  </style>
+</head>
+<body>
+<main>
+
+  <span class="tag">Part One</span>
+  <h1>Get the Basics Right</h1>
+  <p class="subtitle">The Claude Code operating stack — adapted for Pi agent.</p>
+  <p class="subtitle" style="font-size:0.85rem; margin-top:-28px; margin-bottom:32px;">
+    Adapted from <strong>Jason Zhou</strong> <a target="_blank" rel="noopener" href="https://rs.hubspot.com/view/claude-code-playbook?hubs_signup-url=offers.hubspot.com/claude-code-playbook&amp;hubs_signup-cta=submit" style="color:var(--accent);">[AI Jason]</a>
+    — YouTube Creator, Product Designer · AI Builder Club
+  </p>
+
+  <!-- ============ BRIEF INTRODUCTION ============ -->
+  <section>
+    <p>
+      You already use an AI coding agent every day. The problem is almost never the
+      model — it's the <strong>system around it</strong>. Vague prompt, vague result.
+      No deterministic rules, drifting behavior. No cost discipline, a surprise invoice.
+    </p>
+    <p>
+      The organizing idea of this course: <strong>the model is probabilistic, the system
+      around it isn't.</strong> The model handles judgment and does the right thing most of
+      the time — which is fine for naming a variable, and a disaster for
+      "never force-push to main." So you build layers around the model where the things
+      that <em>must</em> happen, happen 100% of the time:
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>What it guarantees</th><th>Pi equivalent</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Config file</td><td>The agent knows your project's rules</td><td><code>AGENTS.md</code> (global + per-project, chained)</td></tr>
+        <tr><td>Prompting patterns</td><td>Specific, codebase-aware instructions</td><td>Skills &amp; prompt templates</td></tr>
+        <tr><td>Hooks</td><td>Critical rules fire every time, no exceptions</td><td>Extensions (<code>tool_call</code> → <code>{ block: true }</code>)</td></tr>
+        <tr><td>Task state</td><td>Long work stays ordered and resumable</td><td>Sessions (<code>/resume</code>, <code>/compact</code>, <code>/tree</code>)</td></tr>
+        <tr><td>Parallel agents</td><td>Work without context bloat or conflicts</td><td>Subagents</td></tr>
+        <tr><td>Cost controls</td><td>The bill matches the value</td><td>Usage tracking &amp; model selection</td></tr>
+      </tbody>
+    </table>
+
+    <p class="muted">
+      This guide is the operating manual for that stack — the version worth having before
+      you waste a month overusing sub-agents or burning your budget in a single month.
+      Real patterns, real numbers, copy-paste ready.
+    </p>
+
+    <div class="card highlight">
+      <p style="margin:0">
+        <strong>The one-sentence version:</strong> the model's job is to guess well; the
+        system's job is to make sure a bad guess doesn't break everything. AGENTS.md asks,
+        extensions enforce, sessions remember, budgets bound.
+      </p>
+    </div>
+
+    <nav class="card" id="toc">
+      <p style="margin-top:0"><strong>Contents</strong></p>
+      <div class="toc">
+        <a href="#agents-md"><span class="n">1</span>Basics: write an AGENTS.md</a>
+        <a href="#karpathy"><span class="n">·</span>Karpathy's four principles</a>
+        <a href="#prompting"><span class="n">2</span>10 prompting patterns</a>
+        <a href="#cheatsheet"><span class="n">·</span>Cheat sheet: which layer when</a>
+        <a href="#hooks"><span class="n">3</span>Hooks (extensions)</a>
+        <a href="#task-state"><span class="n">4</span>Task state</a>
+        <a href="#subagents"><span class="n">5</span>Sub-agents</a>
+        <a href="#teams"><span class="n">6</span>Agent teams</a>
+        <a href="#worktrees"><span class="n">7</span>Worktrees</a>
+        <a href="#workflows"><span class="n">8</span>Dynamic workflows</a>
+        <a href="#skills"><span class="n">9</span>Skills</a>
+        <a href="#cost"><span class="n">10</span>Cost controls</a>
+        <a href="#learning-path"><span class="n">→</span>The learning path</a>
+        <a href="#takeaways"><span class="n">→</span>Seven takeaways</a>
+      </div>
+    </nav>
+  </section>
+
+  <!-- ============ AGENTS.MD SECTION ============ -->
+  <section>
+    <h2 id="agents-md">The first thing to do after install: write an AGENTS.md</h2>
+    <p>
+      It's a plain file the agent reads into context every session — a persistent system
+      prompt for your codebase. Without it, every session starts from zero.
+    </p>
+
+    <h3>Three differences from Claude Code's CLAUDE.md</h3>
+    <ol>
+      <li>
+        <strong>It's layered, not just repo-root.</strong> Pi loads context files from:
+        <ul>
+          <li><code>~/.pi/agent/AGENTS.md</code> — global instructions (all projects)</li>
+          <li><code>AGENTS.md</code> walking <strong>up from cwd</strong> through parent directories</li>
+          <li>the current directory</li>
+        </ul>
+        So you write global rules once, and project files <em>add</em> to them — no need to
+        repeat yourself.
+      </li>
+      <li>
+        <strong><code>CLAUDE.md</code> still works.</strong> Pi reads <code>AGENTS.md</code>
+        <em>or</em> <code>CLAUDE.md</code> per directory (AGENTS.md wins), so existing
+        Claude Code files port over untouched. And <code>AGENTS.override.md</code> lets you
+        locally override without touching the shared file (great for experiments).
+      </li>
+      <li>
+        <strong>Everything else carries over</strong> — the lean template, the max-rule
+        budgets, and especially the cost rule: every line loads every session, so a bloated
+        file is a silent cost leak.
+      </li>
+    </ol>
+
+    <h3>The lean template that earns its keep</h3>
+    <pre><code># AGENTS.md
+
+## Stack
+Next.js 14 App Router, TypeScript strict, Tailwind, Supabase, Stripe.
+
+## Conventions (max ~10 rules)
+- API routes: see app/api/stripe/checkout/route.ts as reference
+- Use server components by default, 'use client' only when needed
+- All prices in cents for Stripe
+
+## Never do (max ~5)
+- Don't install new dependencies without asking
+- Don't modify middleware.ts without explicit approval
+- Don't change Stripe webhook handling without confirmation
+
+## Commands
+Build: npm run build   Test: npm run test   Lint: npm run lint</code></pre>
+
+    <div class="note">
+      <strong>Keep it to 200–400 lines.</strong> Every line loads into every turn, so a
+      bloated AGENTS.md is a silent cost leak.
+    </div>
+
+    <div class="note">
+      <strong>Soft vs. hard enforcement.</strong> This file is the soft layer — rules here
+      work because the model reads them and complies. Any rule in "Never do" that must fire
+      100% of the time graduates to an extension (<code>tool_call</code> →
+      <code>{ block: true }</code>). Same rule, two tiers: AGENTS.md asks, the extension
+      enforces.
+    </div>
+  </section>
+
+  <!-- ============ KARPATHY'S FOUR PRINCIPLES ============ -->
+  <section>
+    <h2 id="karpathy">Karpathy's Four AGENTS.md Principles</h2>
+    <p>
+      Andrej Karpathy went from 80% manual coding to 80% agent-driven in weeks, then named
+      the four failure modes he kept hitting and wrote rules to fix each:
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Failure mode</th><th>The rule that fixes it</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Models make wrong assumptions silently</td><td><strong>Think Before Coding:</strong> state assumptions and surface confusion first</td></tr>
+        <tr><td>They overcomplicate code</td><td><strong>Simplicity First:</strong> no features, abstractions, or configs beyond what was asked</td></tr>
+        <tr><td>They touch unrelated code</td><td><strong>Surgical Changes:</strong> touch only what the request requires, match existing style</td></tr>
+        <tr><td>Weak execution, needs hand-holding</td><td><strong>Goal-Driven Execution:</strong> give success criteria, not step-by-step instructions, so the model can loop independently</td></tr>
+      </tbody>
+    </table>
+
+    <h3>The rules as AGENTS.md blocks</h3>
+    <pre><code>## Think Before Coding
+- State assumptions before writing code. Surface confusion instead of guessing.
+
+## Simplicity First
+- No features, abstractions, or configs beyond what was asked.
+
+## Surgical Changes
+- Touch only what the request requires. Match existing style.
+- Never modify files unrelated to the task.
+
+## Goal-Driven Execution
+- Success criteria, not step-by-step instructions — loop until the goal is met.</code></pre>
+
+    <h3>The difference between a suggestion and a guarantee</h3>
+    <p>
+      AGENTS.md instructions are <em>suggestions</em> the model usually follows. That's the
+      right tool for "prefer English comments." It's the wrong tool for "format every file"
+      (misses 1 in 10) or "never force-push to main" (one miss = disaster). For those, you
+      need extensions.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Tier</th><th>Mechanism</th><th>Example</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Suggestion</strong> (usually followed)</td><td>AGENTS.md text</td><td>"prefer English comments"</td></tr>
+        <tr><td><strong>Guarantee</strong> (100% enforced)</td><td>Extension: <code>pi.on("tool_call")</code> → <code>{ block: true }</code></td><td>"never force-push to main", "format every file"</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>The line to remember:</strong> If a miss costs you real money, real data, or
+      real trust, it does not belong in a prompt. It belongs to machinery — and in pi,
+      "machinery" has a name: <code>~/.pi/agent/extensions/*.ts</code>.
+    </div>
+  </section>
+
+  <!-- ============ PROMPTING PATTERNS ============ -->
+  <section>
+    <span class="tag">Part Two</span>
+    <h2 id="prompting">10 Prompting Patterns</h2>
+    <p>
+      The model does the right thing most of the time — these patterns are how you stack
+      the odds. All of them are <em>suggestion-tier</em> tools: better guessing, not
+      guarantees. The guarantee tier stays extensions (Part 3).
+    </p>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>#1 · Reference existing patterns</strong></p>
+      <p class="muted"><strong>Bad:</strong> "Add an API route for user preferences."</p>
+      <p><strong>Good:</strong> "…Follow the exact patterns in app/api/stripe/checkout/route.ts — same error handling, response format, auth check."</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>#2 · Describe the outcome, not the steps</strong></p>
+      <p class="muted"><strong>Bad:</strong> "Create UserPrefs.tsx. Import useState. Add a form…"</p>
+      <p><strong>Good:</strong> "Users need to set notification preferences. On save, update via our existing API pattern and show a success toast."</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>#3 · The constraint sandwich</strong> <span class="muted">(outcome + constraints + quality bar)</span></p>
+      <p class="muted"><strong>Bad:</strong> "Add dark mode to settings."</p>
+      <p><strong>Good:</strong> "…Use our existing ThemeProvider, keep the same Tailwind classes, don't touch anything outside app/settings/. Should look intentional, not inverted colors."</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>#4 · Read before it writes</strong></p>
+      <p class="muted"><strong>Bad:</strong> "Add a confirmation dialog component."</p>
+      <p><strong>Good:</strong> "Before any changes, read app/components/ui/ and app/lib/utils.ts. Understand what exists. Then add a dialog following the same patterns."</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>#5 · The "senior engineer" frame</strong></p>
+      <p class="muted"><strong>Bad:</strong> "Fix the failing tests."</p>
+      <p><strong>Good:</strong> "For every failing test, fix the underlying code — don't modify the tests. If a test is genuinely wrong, explain why first."</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>#6 · Incremental scope with checkpoints</strong></p>
+      <p class="muted"><strong>Bad:</strong> "Build a dashboard with analytics, billing, settings, and team management."</p>
+      <p><strong>Good:</strong> "Start with just the analytics tab from our /api/analytics endpoint. Commit when it works. I'll review before the next tab."</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>#7 · Give it the "why"</strong></p>
+      <p class="muted"><strong>Bad:</strong> "Add rate limiting to the API."</p>
+      <p><strong>Good:</strong> "Scrapers are hitting /api/public/courses at 10K req/min. Add rate limiting to /api/public/. We're on Vercel edge, no Redis — use in-memory or built-in."</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>#8 · The migration pattern</strong> <span class="muted">(source + target + verify)</span></p>
+      <p class="muted"><strong>Bad:</strong> "Migrate our auth to the app router."</p>
+      <p><strong>Good:</strong> "Rewrite pages/api/auth/[...nextauth].ts as app/api/auth/[...nextauth]/route.ts. Same behavior and providers. Run the existing auth tests after."</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>#9 · Debug with context, not symptoms</strong></p>
+      <p class="muted"><strong>Bad:</strong> "The login page is broken."</p>
+      <p><strong>Good:</strong> "After commit abc123, 'Sign In' shows a blank page, no console errors. /auth/callback returns 200 but the redirect doesn't fire. Check the code exchange and the redirect URL vs NEXT_PUBLIC_SITE_URL."</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>#10 · The refactor with safety net</strong></p>
+      <p class="muted"><strong>Bad:</strong> "Clean up lib/resend.ts, it's messy."</p>
+      <p><strong>Good:</strong> "Split email templates into lib/emails/. Keep the same public API — every exported function still importable from lib/resend.ts. Run build + tests after."</p>
+    </div>
+
+    <h3>The pi ladder: patterns you keep repeating</h3>
+    <p>In pi, a pattern doesn't stay a prompt you retype — it graduates:</p>
+    <table>
+      <thead>
+        <tr><th>You repeat this…</th><th>…it becomes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A task-type prompt (patterns 2, 3, 8) used weekly</td><td>A <strong>skill</strong> (<code>~/.pi/agent/skills/*/SKILL.md</code>) — trigger by phrase, loads only when relevant</td></tr>
+        <tr><td>A fixed boilerplate prompt (pattern 8's migration format)</td><td>A <strong>prompt template</strong> (<code>/template</code>) — one slash command</td></tr>
+        <tr><td>A standing convention (patterns 1, 5)</td><td>A line in <strong>AGENTS.md</strong> — loaded every session, no typing at all</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <strong>Type it → template it → skill it → AGENTS.md it.</strong> Each rung removes
+      typing and moves the pattern closer to the deterministic layer.
+    </div>
+
+    <h3>Notes on individual patterns</h3>
+    <ul>
+      <li><strong>#1 Reference existing patterns</strong> — AGENTS.md's "Conventions" section is where file references live permanently, so you don't retype them per prompt.</li>
+      <li><strong>#4 Read before it writes</strong> — pi does this natively (filesystem + <code>read</code> tool). Still worth saying when the relevant directory isn't obvious.</li>
+      <li><strong>#6 Checkpoints</strong> — "Commit when it works" maps to git; pi additionally gives you <strong>sessions</strong> (<code>/tree</code>, <code>/fork</code>) so you can branch a conversation and roll back <em>the dialog</em>, not just the code.</li>
+      <li><strong>#10 Safety net</strong> — "Run build + tests after" is a prompt-level guarantee; the graduated version is a post-edit extension (<code>tool_result</code> hook or a stop rule that runs <code>npm test</code> before declaring done).</li>
+    </ul>
+
+    <h3>Why these work, in one sentence each</h3>
+    <ul>
+      <li><strong>Specificity</strong> removes guesswork.</li>
+      <li><strong>Outcomes</strong> unlock better implementations than you'd prescribe.</li>
+      <li><strong>Constraints</strong> prevent scope creep.</li>
+      <li><strong>Reading-first</strong> kills duplicate code.</li>
+      <li><strong>The senior frame</strong> sets correct priorities (tests define correctness).</li>
+      <li><strong>Checkpoints</strong> cap the blast radius of a wrong turn.</li>
+      <li><strong>The "why"</strong> feeds decision-making context.</li>
+      <li><strong>The verify step</strong> buys confidence the change didn't break anything silently.</li>
+    </ul>
+
+    <div class="card highlight">
+      <p style="margin-top:0"><strong>The meta-pattern that ties all ten together:</strong></p>
+      <p>
+        Treat your agent like a talented new hire on day one. They can write great code,
+        but they don't know your codebase, your preferences, or the weird legacy thing
+        that breaks if you touch that file. Context, constraints, and verification steps
+        are how you onboard them. The better the onboarding, the better the output.
+      </p>
+      <p style="margin-bottom:0" class="muted">
+        <strong style="color:var(--accent-2);">Pi twist:</strong> in Claude Code you
+        re-onboard every session — the context window forgets. In pi the onboarding
+        <em>accumulates</em>: AGENTS.md is the company handbook (loaded every session),
+        skills are the SOPs (loaded on trigger), extensions are the policy guards
+        (enforced every time). Write the onboarding once; it compounds.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ CHEAT SHEET ============ -->
+  <section>
+    <h2 id="cheatsheet">Cheat Sheet: Which Layer When</h2>
+    <p class="muted" style="font-size:0.9rem">
+      Adapted for pi, current as of the installed version: pi <em>does</em> ship built-in
+      MCP now (<code>pi mcp add</code>, <code>/mcp</code>, <code>pi.registerMcpServer()</code> —
+      see <code>docs/mcp.md</code>). What it still skips: sub-agents, permission popups,
+      plan mode, to-dos and background bash — "you can build or install those workflows
+      as extensions or packages." So those rows are extension territory in pi.
+    </p>
+
+    <table style="font-size:0.85rem">
+      <thead>
+        <tr>
+          <th>LAYER</th>
+          <th>USE IT WHEN</th>
+          <th>DON'T USE WHEN</th>
+          <th>FORMAT</th>
+          <th>KEY COMMAND / CONFIG</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AGENTS.md</strong></td>
+          <td>Always — first thing after install; every project needs one</td>
+          <td>Let it bloat past ~400 lines; include generic best practices</td>
+          <td>File</td>
+          <td><code>~/.pi/agent/AGENTS.md</code> (global) + repo <code>AGENTS.md</code> (CLAUDE.md also read)</td>
+        </tr>
+        <tr>
+          <td><strong>Prompting</strong></td>
+          <td>Every request — reference a real file, state the outcome, give the "why"</td>
+          <td>Dictate steps instead of outcomes; skip the codebase reference</td>
+          <td>Inline</td>
+          <td>Reference a file, give the "why"; graduate repeats to templates/skills</td>
+        </tr>
+        <tr>
+          <td><strong>Extensions</strong> <span class="muted">(was: hooks)</span></td>
+          <td>A miss costs money, data, or trust — formatting, force-push blocks, secrets</td>
+          <td>Make them slow or "smart" — certainty is the whole point</td>
+          <td>TypeScript file</td>
+          <td><code>~/.pi/agent/extensions/*.ts</code> · <code>pi.on("tool_call")</code> → <code>{ block: true }</code></td>
+        </tr>
+        <tr>
+          <td><strong>In-context checklist</strong> <span class="muted">(was: TodoWrite)</span></td>
+          <td>One-shot job under ~10 steps; single session; quick bug fixes</td>
+          <td>Multi-session or resumable work — it vanishes when the session closes</td>
+          <td>In-context</td>
+          <td>"Create a checklist first" (no built-in to-do tool — or build one as an extension)</td>
+        </tr>
+        <tr>
+          <td><strong>Sessions</strong> <span class="muted">(was: Task list)</span></td>
+          <td>Work crosses a session boundary; multi-day features; phase-ordered refactors</td>
+          <td>5-minute jobs — overhead not worth it for trivial work</td>
+          <td>Disk (JSONL)</td>
+          <td><code>/resume</code> · <code>/tree</code> · <code>/fork</code> · <code>pi --session &lt;id&gt;</code></td>
+        </tr>
+        <tr>
+          <td><strong>Sub-agents</strong></td>
+          <td>Parallel exploration or application; 4–6 fan-out; isolate context noise</td>
+          <td>Sequential work — each loses what the previous one found</td>
+          <td>Extension</td>
+          <td>No built-in — spawn via <code>registerTool</code> + <code>exec</code> (see <code>subagent/</code> example extension)</td>
+        </tr>
+        <tr>
+          <td><strong>Agent Teams</strong></td>
+          <td>Workers must talk to each other mid-task; cross-layer feature development</td>
+          <td>Sequential or solo-fast work — teams burn ~4x the tokens</td>
+          <td>Extension + RPC</td>
+          <td>No built-in flag — build via extensions / <code>pi</code> RPC mode</td>
+        </tr>
+        <tr>
+          <td><strong>Worktrees</strong></td>
+          <td>Parallel agents write overlapping files; need file-level isolation</td>
+          <td>One agent, read-only tasks, or tiny jobs — adds disk overhead</td>
+          <td>git + bash</td>
+          <td><code>git worktree add …</code> via bash tool; use <code>/fork</code> for conversation-level isolation</td>
+        </tr>
+        <tr>
+          <td><strong>Dynamic Workflows</strong></td>
+          <td>Fan out wide, same shape, many times — 100-file migrations, 80-combo benchmarks</td>
+          <td>Need mid-run user input — batch runs can't pause for approval</td>
+          <td>Script</td>
+          <td>bash script + <code>pi -p "…"</code> (print mode) or RPC mode</td>
+        </tr>
+        <tr>
+          <td><strong>Skills</strong></td>
+          <td>Reusable domain know-how; gotchas; library-specific patterns</td>
+          <td>Repeat what the model already knows — trigger-only loading, but keep them lean</td>
+          <td>Folder</td>
+          <td><code>~/.pi/agent/skills/*/SKILL.md</code> + gotchas list</td>
+        </tr>
+        <tr>
+          <td><strong>Cost controls</strong></td>
+          <td>The bill outpaces the value; heavy usage; batch</td>
+          <td>Route everything to the cheap model — quality drops, you spend time fixing it</td>
+          <td>Strategy</td>
+          <td>Footer cost display · <code>/session</code> (tokens + cost) · <code>/model</code> per task</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ PART THREE: HOOKS ============ -->
+  <section>
+    <span class="tag">Part Three</span>
+    <h2 id="hooks">Hooks: The Rules Your AI Can't Ignore</h2>
+    <p>
+      A hook is an external handler wired into the agent's execution pipeline that fires
+      automatically at a specific moment, and <strong>the model cannot skip it</strong>.
+    </p>
+    <p>This is the jump from "usually" to "always."</p>
+    <div class="card highlight">
+      <p style="margin:0">
+        One builder ran a force-push blocker for nine months. It fired 8 times. Every one
+        was the model deciding "cleaning up git history seems like a good idea." Eight
+        averted incidents from one tiny script.
+      </p>
+    </div>
+
+    <h3>The pi version: one tiny script</h3>
+<pre><code>// ~/.pi/agent/extensions/force-push-guard.ts
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { isToolCallEventType } from "@earendil-works/pi-coding-agent";
+
+export default function (pi: ExtensionAPI) {
+  pi.on("tool_call", (event) =&gt; {
+    if (isToolCallEventType("bash", event) &amp;&amp;
+        /git\s+push\s+.*(--force|-f)\b/.test(event.input.command)) {
+      return { block: true, reason: "Force-push blocked. Merge or rebase instead." };
+    }
+  });
+}</code></pre>
+    <p class="muted">
+      No config file, no shell round-trip — drop the file in
+      <code>~/.pi/agent/extensions/</code> and it's live (hot-reload with
+      <code>/reload</code>). Keep hooks fast and dumb: certainty is the whole point.
+      Bonus: pi handlers can also <strong>mutate</strong> tool input, so a hook can
+      <em>rewrite</em> a risky command (auto-add <code>--dry-run</code>) instead of
+      refusing it.
+    </p>
+
+    <h3>Lifecycle hooks: Claude Code → pi events</h3>
+    <table>
+      <thead>
+        <tr><th>Claude Code</th><th>When it fires</th><th>Pi event</th><th>What it's for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>PreToolUse</td><td>Before any tool call</td><td><code>tool_call</code></td><td>The only event that can block an action — pi can also mutate input or terminate the run</td></tr>
+        <tr><td>PostToolUse</td><td>After a tool call completes</td><td><code>tool_result</code> / <code>tool_execution_end</code></td><td>Format, lint, test — <code>tool_result</code> can modify the result</td></tr>
+        <tr><td>Stop</td><td>When the agent tries to finish</td><td><code>turn_end</code> / <code>agent_before_settle</code></td><td>Quality gate: don't let it stop with failing tests (re-invoke if the gate fails). <code>agent_settled</code> is notification-only — too late to act</td></tr>
+        <tr><td>Notification</td><td>When the agent needs attention</td><td><code>ctx.ui.notify</code> / <code>setStatus</code></td><td>Forward to desktop/Slack from inside the handler</td></tr>
+        <tr><td>SessionStart</td><td>New session begins</td><td><code>session_start</code> + <code>resources_discover</code></td><td>Inject env vars, check deps, start logging</td></tr>
+        <tr><td>UserPromptSubmit</td><td>You send a message</td><td><code>input</code> / <code>before_agent_start</code></td><td>Attach extra context before the model sees it (<code>before_agent_start</code> can inject a message or rewrite the system prompt)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Three decisions, three verbs</h3>
+    <p>
+      Every hook returns one of three decisions:
+    </p>
+    <table>
+      <thead>
+        <tr><th>Decision</th><th>Claude Code</th><th>Pi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Allow</strong> — let the pipeline continue</td><td>Return nothing</td><td>Return <code>undefined</code></td></tr>
+        <tr><td><strong>Block</strong> — stop the action</td><td>PreToolUse only</td><td><code>{ block: true, reason?, terminate? }</code> on <code>tool_call</code></td></tr>
+        <tr><td><strong>Inject</strong> — add information into the conversation (e.g. feed the linter's 3 warnings back so the agent fixes them)</td><td>Inject decision</td><td><code>{ message }</code> from <code>before_agent_start</code>, or mutate <code>tool_result</code></td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Three verbs, composed across events, cover almost every automation you'll want.</p>
+
+    <h3>Matchers and handler types</h3>
+    <ul>
+      <li><strong>Matchers</strong> scope when a hook fires — Claude Code uses regex over tool names (<code>Bash</code>, <code>Write|Edit</code>, <code>""</code> for everything). In pi you write the condition in TypeScript: <code>event.toolName === "bash"</code> and whatever else you need — no regex syntax limits.</li>
+      <li><strong>Handler types:</strong> Claude Code offers Command (shell script, ~90% of hooks), HTTP, Prompt (a model judges grey areas — costs tokens), and Agent (heavyweight multi-step checks, rare). In pi there's one handler type — a TypeScript function — that composes all of these: shell out via <code>child_process</code>, push to an API via <code>fetch</code>, call a model, spawn a check. Start simple.</li>
+    </ul>
+
+    <h3>Where config lives (three additive levels)</h3>
+    <table>
+      <thead>
+        <tr><th>Claude Code</th><th>Pi</th><th>Scope</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>~/.claude/settings.json</code></td><td><code>~/.pi/agent/extensions/*.ts</code></td><td>Global — all your projects: security, audit, notifications</td></tr>
+        <tr><td><code>.claude/settings.json</code> (committed)</td><td><code>.pi/extensions/*.ts</code> (committed)</td><td>This repo — team-shared rules; loads only after the project is trusted</td></tr>
+        <tr><td><code>.claude/settings.local.json</code> (gitignored)</td><td><code>settings.json</code> <code>"extensions": ["/path"]</code> + <code>.pi/extensions/</code> in gitignore</td><td>Personal / explicit additions — local paths, npm or git packages</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <strong>Soft vs. hard, one last time:</strong> AGENTS.md asks, the extension
+      enforces. Same rule, two files — and the extension is the one that fired 8 times
+      when the model thought otherwise.
+    </div>
+
+    <h3>Seven hooks worth copying</h3>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>Hook #1 · Auto-format after edit</strong></p>
+      <p class="muted"><strong>Claude Code:</strong> PostToolUse / Write|Edit · <strong>Pi:</strong> <code>tool_result</code> where <code>toolName</code> is <code>edit</code> or <code>write</code></p>
+      <p>Pull the file path from the event, run Prettier. You never mention formatting again.</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>Hook #2 · Block force-push to main</strong></p>
+      <p class="muted"><strong>Claude Code:</strong> PreToolUse / Bash · <strong>Pi:</strong> <code>tool_call</code> + <code>isToolCallEventType("bash", …)</code></p>
+      <p>Grep the command for push --force targeting main/master, return <code>{ block: true }</code>. <span class="muted">(Full extension above.)</span></p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>Hook #3 · Protect secret files</strong></p>
+      <p class="muted"><strong>Claude Code:</strong> PreToolUse / Write|Edit · <strong>Pi:</strong> <code>tool_call</code> on <code>write</code>/<code>edit</code></p>
+      <p>Block writes to <code>.env</code>, <code>credentials.json</code>. Secrets get edited by humans. <span class="muted">Path protection is one of pi's documented example extensions.</span></p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>Hook #4 · Quality gate on finish</strong></p>
+      <p class="muted"><strong>Claude Code:</strong> Stop · <strong>Pi:</strong> <code>turn_end</code> / <code>agent_before_settle</code> (not <code>agent_settled</code> — that one is notification-only)</p>
+      <p>Run lint + tests when the agent tries to finish; re-inject failures as a follow-up message (<code>sendUserMessage</code>). Changes the default from "looks done" to "verified done."</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>Hook #5 · Desktop notification</strong></p>
+      <p class="muted"><strong>Claude Code:</strong> Notification · <strong>Pi:</strong> <code>ui_prompt_start</code> / <code>ui_prompt_end</code> + <code>ctx.ui.notify</code></p>
+      <p>Ping when input is needed, so you can walk away during long runs. <code>osascript</code> on macOS — on Windows (Git-Bash or WSL), call <code>powershell.exe</code> directly for a toast.</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>Hook #6 · Full audit log</strong></p>
+      <p class="muted"><strong>Claude Code:</strong> Pre/PostToolUse, no matcher · <strong>Pi:</strong> <code>tool_execution_start</code> / <code>tool_execution_end</code>, no condition</p>
+      <p>Append tool name, input, timestamp to JSONL. Costs nothing until the day you need it.</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>Hook #7 · Migration guard</strong></p>
+      <p class="muted"><strong>Claude Code:</strong> PreToolUse / Bash · <strong>Pi:</strong> <code>tool_call</code> on bash</p>
+      <p>Block <code>supabase db reset</code> or destructive migrations against production.</p>
+    </div>
+
+    <h3>The auto-formatter: five minutes, easiest first win</h3>
+    <p class="muted">Claude Code (settings.json — a shell pipeline that parses the event JSON):</p>
+<pre><code>{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "jq -r '.tool_input.file_path' | xargs npx prettier --write --ignore-unknown" }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+    <p class="muted">Pi — the event is already typed, no <code>jq</code> needed:</p>
+<pre><code>// ~/.pi/agent/extensions/auto-format.ts
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { execFile } from "node:child_process";
+
+export default function (pi: ExtensionAPI) {
+  pi.on("tool_result", (event) =&gt; {
+    if (event.toolName !== "edit" &amp;&amp; event.toolName !== "write") return;
+    const path = (event.input as { path: string }).path;
+    execFile("npx", ["prettier", "--write", "--ignore-unknown", path],
+      () =&gt; {}); // fire-and-forget: formatting never blocks the agent
+  });
+}</code></pre>
+
+    <h3>Practical rules from the field</h3>
+    <ol>
+      <li><strong>Start with three</strong> — one security, one formatter, one notification — and live with them a week. The 95-hook setups on X were accumulated over months of real incidents, not designed upfront.</li>
+      <li><strong>Keep hooks dumb.</strong> A hook's value is certainty; a "smart" hook that calls an LLM gives that back.</li>
+      <li><strong>Watch latency.</strong> The agent makes dozens of tool calls per task — keep synchronous hooks under ~200ms, push slow work async (don't await it — see the fire-and-forget formatter above).</li>
+      <li><strong>Actually test the blocking hooks once.</strong> A formatter that silently fails costs nothing; a force-push blocker that silently fails costs you a main branch. In pi the test is easy: run the dangerous command once and confirm the <code>block</code> reason appears.</li>
+    </ol>
+
+    <h3>Permissions vs. hooks — where the line sits</h3>
+    <div class="card highlight">
+      <p style="margin-top:0">
+        <strong>Permissions are a gate</strong> (pass/fail). <strong>Hooks are programmable
+        machinery</strong> (block, transform, inject, log). Use permissions for coarse
+        access, hooks for anything with logic in it. They stack: permissions filter
+        first, hooks refine.
+      </p>
+    </div>
+    <p class="muted">
+      <strong style="color:var(--accent-2);">Pi twist:</strong> pi runs with your user
+      account's permissions by default — there is no built-in sandbox or allow/deny rule
+      list, and "permission popups" are explicitly one of the things you build as
+      extensions. So the coarse tier in pi is thinner and sits at three places:
+    </p>
+    <ul>
+      <li><strong>Project trust</strong> — folder-level gate: untrusted projects don't load <code>.pi/settings.json</code>, project extensions, or skills (this file you're reading loads regardless).</li>
+      <li><strong>Containerization</strong> — when you need real filesystem scope, run pi inside a container/VM instead of trusting rules.</li>
+      <li><strong>The <code>confirm-destructive.ts</code> pattern</strong> — pi's own example extension (older docs call it <code>permission-gate.ts</code>): <code>on("tool_call")</code> + <code>ctx.ui.confirm</code> before <code>rm -rf</code> or <code>sudo</code>.</li>
+    </ul>
+    <p class="muted">
+      Because gate and hook are the <em>same mechanism</em> in pi, the discipline from the
+      course sharpens: keep coarse gates boolean and dumb (confirm = yes/no), put all
+      logic in its own named extension — don't grow one file into the 95-hook monster.
+    </p>
+  </section>
+
+  <!-- ============ PART FOUR: TASK STATE ============ -->
+  <section>
+    <span class="tag">Part Four</span>
+    <h2 id="task-state">Task State (Why Agents Skip Step 5 of 18)</h2>
+    <p>
+      Ask the agent to run an 18-step workflow and watch it silently skip step 5. No
+      error. Just missing. This is structural: long tasks inflate the context window,
+      early instructions drift to the edges, attention dilutes. Surgeons use checklists
+      for exactly this reason.
+    </p>
+    <p class="muted">
+      Claude Code ships two mechanisms: <strong>TodoWrite</strong> (context — RAM, dies
+      with the session) and <strong>Task</strong> (disk — <code>~/.claude/tasks/</code>,
+      survives restarts, dependencies, multi-session, hierarchy). Pi ships neither
+      built-in — it deliberately leaves to-dos and task boards to extensions — so you
+      pick from three building blocks:
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Mechanism</th><th>Storage</th><th>Survives restart</th><th>Best for</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>In-context checklist</strong><br><span class="muted">(TodoWrite equivalent)</span></td>
+          <td>Context (RAM)</td><td>No</td>
+          <td>One-shot jobs under ~10 steps — "create a checklist first"</td>
+        </tr>
+        <tr>
+          <td><strong>Sessions</strong></td>
+          <td>Disk (JSONL)</td><td>Yes</td>
+          <td>Resuming the <em>conversation</em>: <code>/resume</code>, <code>/tree</code>, <code>/fork</code></td>
+        </tr>
+        <tr>
+          <td><strong>Task file</strong> <span class="muted">(TASKS.md / todo.md)</span></td>
+          <td>Disk (repo)</td><td>Yes</td>
+          <td>Multi-day, resumable, multi-terminal work — one file, any session reads it</td>
+        </tr>
+        <tr>
+          <td><strong>Stateful extension tool</strong><br><span class="muted">(build-your-own Task)</span></td>
+          <td>Disk via <code>pi.appendEntry()</code></td><td>Yes</td>
+          <td>Dependency graphs, shared boards, hierarchy — when TASKS.md isn't enough</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      <strong>The decision rule is one question:</strong> does this work cross a session
+      boundary? No → in-context checklist (bug fixes, one-shot jobs under ~10 steps).
+      Yes → disk: a task file for the work itself, <code>/resume</code> for the
+      conversation around it (multi-day features, phase-ordered refactors, anything
+      you'd abandon Friday and resume Monday).
+    </p>
+
+    <div class="card highlight">
+      <p style="margin-top:0"><strong>The actual power pattern is both.</strong></p>
+      <p style="margin-bottom:0">
+        The task file manages the project level (features, phases, dependencies); within
+        each session, an in-context checklist tracks the step-by-step. Big structure
+        persists on disk, small structure stays cheap in context.
+        <strong>Task file for the map, checklist for the turn-by-turn.</strong>
+      </p>
+    </div>
+
+    <h3>The cheapest possible win: mandatory Step 0</h3>
+    <p>
+      A builder running an 18-step daily-brief command kept losing two steps. The fix
+      was a mandatory <strong>Step 0</strong> — "create a checklist of all 18 steps
+      before starting." Skipped steps after the change: zero. For recurring workflows,
+      bake that Step 0 into the <strong>skill definition</strong> (<code>SKILL.md</code>)
+      or prompt template — don't rely on the model remembering to remember.
+    </p>
+    <p class="muted">
+      None of this makes the model smarter. All of it makes the system around the model
+      harder to derail.
+    </p>
+  </section>
+
+  <!-- ============ PART FIVE: SUB-AGENTS ============ -->
+  <section>
+    <span class="tag">Part Five</span>
+    <h2 id="subagents">Sub-Agents: Context Isolation, Not Role-Play</h2>
+    <p>
+      A sub-agent is a separate session spawned with its own fresh context window. It
+      does focused work in isolation and returns a single summary. Used well, sub-agents
+      cut multi-file work by 50–70%. Used badly, they 3x your token bill for no gain.
+    </p>
+    <p>
+      The real reason to use them is not "make agents act like a team." It's
+      <strong>context isolation</strong>. A sub-agent can read tens of thousands of tokens
+      of files in its own clean window, then hand the parent a 1–2K summary. The parent's
+      context stays lean.
+    </p>
+
+    <div class="note">
+      <strong style="color:var(--accent-2);">Pi reality check:</strong> pi ships
+      <em>without</em> a built-in Task/sub-agent tool — "you can build or install those
+      workflows as extensions or packages." Two ways to get the pattern today:
+      <strong>(1)</strong> the <code>subagent/</code> example extension — a custom tool
+      via <code>registerTool</code> + <code>exec</code> that spawns a fresh agent and
+      returns its summary; <strong>(2)</strong> zero-extension: parallel
+      <code>pi -p "…"</code> print-mode processes in a bash script — each one is a fresh
+      context window that prints its briefing to stdout.
+    </div>
+
+    <h3>Three patterns where they earn their cost</h3>
+    <ol>
+      <li><strong>Parallel exploration.</strong> Unfamiliar codebase? Instead of one agent reading 12 files in sequence, fan out 4 sub-agents (auth, API, DB, tests), each returning a 200-word summary. The parent gets a 4-paragraph briefing instead of 12 file dumps.</li>
+      <li><strong>Parallel application.</strong> Same template, different inputs — adding a test to each of 6 modules. Wallclock drops from ~12 minutes to ~3; total token cost is roughly the same since it's the same work.</li>
+      <li><strong>Specialized personas.</strong> A "ruthless code reviewer" or "security checker" with a tight prompt in a fresh context produces sharper output than the same instruction bolted onto the parent's loaded context.</li>
+    </ol>
+
+    <p class="muted">
+      Three templates worth saving: the <strong>Codebase Explorer</strong> (one sub-agent
+      per directory, synthesize into an architecture brief), the <strong>Test
+      Generator</strong> (one per module, matching existing test patterns), and the
+      <strong>Solution Surveyor</strong> (three approaches to one problem — library,
+      custom, external service — compared and synthesized into a recommendation). In pi,
+      save these as <strong>skills</strong> — they're exactly the reusable, triggered
+      know-how skills were made for.
+    </p>
+
+    <h3>Cost math, because sub-agents bill real money</h3>
+    <table>
+      <thead>
+        <tr><th>Workflow</th><th>Sub-agents</th><th>Cost (Sonnet 4.5)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Single agent baseline</td><td>0</td><td>~$0.45</td></tr>
+        <tr><td>Codebase exploration</td><td>4</td><td>~$1.58</td></tr>
+        <tr><td>Test generation</td><td>6</td><td>~$2.25</td></tr>
+        <tr><td>Bug triage</td><td>7</td><td>~$2.85</td></tr>
+      </tbody>
+    </table>
+    <p>
+      That's roughly 3–6x a single run, in exchange for 50–80% less wallclock. Sweet
+      spot: <strong>4–6 in parallel</strong> (past ~5 on API Tier 1 they queue and the
+      parallelism win evaporates). Default sub-agents to the cheap models, never the
+      flagship — in pi that's <code>/model</code> per session, with the running bill in
+      the footer and <code>/session</code> to check tokens + cost after each fan-out.
+    </p>
+
+    <div class="card highlight">
+      <p style="margin-top:0">
+        <strong>The biggest mistake is using sub-agents for sequential work.</strong>
+        Running 5 agents to "plan, code, test, review, commit" is worse than one agent
+        doing all five — each loses the context the next one needs. Sub-agents are how
+        you trade money for wallclock. When wallclock matters more than cost, fan out;
+        otherwise one agent is fine.
+      </p>
+      <p style="margin-bottom:0" class="muted">
+        <strong style="color:var(--accent-2);">On this box (Windows + Git-Bash):</strong>
+        fan out with background jobs (<code>pi -p "…" &gt; log 2&gt;&amp;1 &amp;</code>, one log
+        per sub-agent) and poll the logs in separate short calls — never hold a foreground
+        shell open waiting on a long run. Keep logs and scratch work on the local disk,
+        not on the flash drive or pCloud.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ PART SIX: AGENT TEAMS ============ -->
+  <section>
+    <span class="tag">Part Six</span>
+    <h2 id="teams">Agent Teams: When Workers Need to Talk</h2>
+    <p>
+      Sub-agents have a ceiling: they can't talk to each other. A sub-agent runs, returns
+      a summary, and dies. If your frontend agent changes an API shape, your backend
+      agent finds out <em>never</em>.
+    </p>
+    <p>
+      Teams fix that. Multiple full agent instances, a shared task board, and direct
+      messaging between teammates. One real run: a 3-agent team shipped a feature in
+      19 minutes that takes 45 minutes solo — including the time one agent spent telling
+      another "the API contract changed, here's the new shape."
+    </p>
+    <p>
+      The differentiator is the <strong>mailbox</strong>. Sub-agents are star-topology
+      (everything routes through the parent). Teams are mesh — the backend agent messages
+      the frontend agent directly. No human relay.
+    </p>
+
+    <div class="note">
+      <strong style="color:var(--accent-2);">Pi reality check:</strong> there is no
+      <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS</code> flag — pi's docs are explicit
+      that agent teams are a build-it-yourself workflow. The documented plumbing:
+      <strong>RPC mode</strong>. A Node/TypeScript extension can
+      <code>spawn("pi", ["--mode", "rpc"])</code> — each subprocess is a full teammate
+      with its own context, tools, and session, driven over JSONL on stdin/stdout. The
+      extension is your Team Lead's mailbox: it routes messages between instances and
+      tracks the board. (For in-process teams, the SDK exposes <code>AgentSession</code>
+      directly — no subprocess needed.)
+    </div>
+
+    <h3>The four pieces, mapped</h3>
+    <table>
+      <thead>
+        <tr><th>Piece</th><th>Claude Code</th><th>Pi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Team Lead</strong> — the session you talk to; splits work, spawns teammates, merges results</td><td>Your interactive session</td><td>Your interactive session + the orchestrating extension</td></tr>
+        <tr><td><strong>Teammates</strong> — full instances with their own context, tools, terminal</td><td>Claude Code instances</td><td><code>pi --mode rpc</code> subprocesses (or <code>AgentSession</code> in-process)</td></tr>
+        <tr><td><strong>Shared Task List</strong> — a board with states and dependencies teammates claim from</td><td>Built-in task board</td><td><strong>TASKS.md</strong> from Part Four — same file, now claimed by multiple agents</td></tr>
+        <tr><td><strong>Mailbox</strong> — direct messages between teammates</td><td>Built-in messaging</td><td>The extension routing messages between RPC instances</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">
+      The zero-build fallback: tmux panes, one teammate per pane, and you become the
+      mailbox — which defeats the point, but it's how the cross-layer scenario runs
+      today without writing code.
+    </p>
+
+    <h3>Three scenarios where teams beat a solo agent</h3>
+    <ol>
+      <li><strong>Multi-perspective code review</strong> — security, performance, tests in isolated contexts to avoid anchoring. Once one agent finds a security bug, its attention stays in security-land.</li>
+      <li><strong>Competing-hypothesis debugging</strong> — five theories, adversarial, instructed to attack each other's conclusions.</li>
+      <li><strong>Cross-layer feature development</strong> — backend, frontend, tests in parallel.</li>
+    </ol>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>The management rules that keep it from burning tokens for nothing</strong> <span class="muted">(your role shifts from chatting with an AI to running a small team):</span></p>
+      <ol style="margin-bottom:0">
+        <li><strong>Brief teammates like new hires.</strong> They don't inherit the lead's conversation, only AGENTS.md and your description. "Handle the backend" produces garbage; a scoped spec produces work.</li>
+        <li><strong>Draw file boundaries.</strong> Two teammates editing one file is a conflict. Partition ownership upfront (frontend owns src/pages/, backend owns src/api/) — in pi, write the boundaries into AGENTS.md so every spawn inherits them.</li>
+        <li><strong>Cap the team at 3–5.</strong> Past five, coordination overhead grows faster than output — and teams burn ~4x the tokens of solo work.</li>
+        <li><strong>Check in every few minutes.</strong> A teammate drifting off-spec for 20 unsupervised minutes is tokens you don't get back.</li>
+        <li><strong>Plan first for high-stakes work.</strong> Have teammates draft an approach in read-only mode; lead approves before any code is written.</li>
+      </ol>
+    </div>
+
+    <p class="muted">
+      <strong>Current limits:</strong> in Claude Code it's experimental — no session
+      resume, one team at a time, no nesting, split-pane needs tmux or iTerm2. In pi
+      there's no vendor cap at all, but the limits become <em>your</em> design decisions:
+      your extension decides how many RPC instances it spawns, whether they resume, and
+      how the mailbox routes. Start at three.
+    </p>
+
+    <h3>From the official docs</h3>
+    <p class="muted" style="font-size:0.9rem">
+      Source: <code>https://code.claude.com/docs/en/agent-teams</code> — details the
+      course compresses, verified against Anthropic's own page.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th></th><th>Subagents</th><th>Agent teams</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Context</strong></td><td>Own window; results return to the caller</td><td>Own window; fully independent</td></tr>
+        <tr><td><strong>Communication</strong></td><td>Return a result to the caller — <em>named</em> subagents can also message each other</td><td>Teammates message each other directly</td></tr>
+        <tr><td><strong>Coordination</strong></td><td>Main agent manages all work</td><td>Self-coordination via messages + shared task list</td></tr>
+        <tr><td><strong>Best for</strong></td><td>Focused tasks where only the result matters</td><td>Complex work requiring discussion and collaboration</td></tr>
+        <tr><td><strong>Token cost</strong></td><td>Lower — results summarized back to main context</td><td>Higher — each teammate is a separate instance</td></tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li><strong>There's a middle option the course skips:</strong> <em>cross-session messaging</em> — sessions you run yourself passing findings between each other, and subagents the lead <em>named</em> at spawn can message each other. Sub-agents → cross-session messaging → teams is a ladder; climb only as far as the task needs.</li>
+      <li><strong>Enabling teams changes ordinary delegation.</strong> While the flag is on, a subagent Claude named on its own launches as a teammate — teams can form when you didn't ask for one. And with the <code>-p</code> flag (non-interactive), teammates never spawn: teams are an interactive-session feature.</li>
+      <li><strong>Teammates inherit plan mode.</strong> Start the lead with <code>--permission-mode plan</code>, spawn an architect teammate, and it plans before implementing — the course's "plan first" rule, enforced by the pipeline instead of by prompt.</li>
+      <li><strong>Display modes:</strong> in-process (agent panel in your terminal, works anywhere) or split panes (tmux / iTerm2 — on Windows, run it inside WSL). The pi analog of split panes: tmux panes with one <code>pi</code> per pane.</li>
+      <li><strong>Per-teammate models:</strong> the spawn prompt names the model → subagent definition → <code>CLAUDE_CODE_SUBAGENT_MODEL</code> → the lead's model. In pi: whatever <code>/model</code> each RPC instance was started with — cheap models for teammates, always.</li>
+      <li><strong>Official limitations:</strong> experimental and disabled by default, with known gaps around <em>session resumption, task coordination, and shutdown behavior</em> (orphaned tmux sessions are a documented troubleshooting item). The DIY pi path inherits none of these caps — but it inherits none of the polish either.</li>
+    </ul>
+  </section>
+
+  <!-- ============ PART SEVEN: WORKTREES ============ -->
+  <section>
+    <span class="tag">Part Seven</span>
+    <h2 id="worktrees">Worktrees: File Isolation for Parallel Agents</h2>
+    <p>
+      Two agents, one package.json, zero survivors. Run parallel agents in the same
+      directory and one will clobber another's half-written file, or an
+      <code>npm install</code> from Agent A will break Agent B's build.
+    </p>
+    <p>
+      Messaging doesn't fix this. Physical separation does. <code>git worktree</code>
+      gives every agent its own complete working directory backed by the same repo. Work
+      in parallel, merge at the end, let git referee.
+    </p>
+
+    <h3>This completes a three-layer isolation model</h3>
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>Isolates</th><th>Question it answers</th><th>In pi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sub-agent</td><td>Context</td><td>"How do I keep exploration noise out of the main conversation?"</td><td>Parallel <code>pi -p</code> processes / <code>subagent/</code> extension</td></tr>
+        <tr><td>Agent Teams</td><td>Roles</td><td>"How do specialized agents coordinate?"</td><td>RPC teammates + mailbox extension</td></tr>
+        <tr><td>Worktree</td><td>Files</td><td>"How do parallel agents not trash each other's work?"</td><td><code>git worktree add</code> via the bash tool</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Compose the three layers based on what the work needs: agents only read code →
+      sub-agents alone; agents write with clean file ownership → messaging covers it;
+      agents write with overlapping ownership → add worktrees and stop worrying.
+    </p>
+
+    <div class="note">
+      <strong>The gotcha that bites everyone:</strong> worktrees only copy
+      <em>git-tracked</em> files. Your <code>.env</code>, <code>node_modules</code>, and
+      local config are missing by default — the agent starts, can't find env vars, and
+      fails confusingly. Claude Code solves this with a <code>.worktreeinclude</code>
+      file and a <code>WorktreeCreate</code> hook; pi has neither, so you bake the same
+      logic into a <strong>spin-up script</strong> (or an extension command):
+    </div>
+<pre><code># .worktreeinclude — the list you'd hand Claude Code becomes a script in pi
+cp .env .env.local "$WT"/ 2&gt;/dev/null
+cd "$WT" &amp;&amp; npm install --silent
+# baseRef "fresh" → git worktree add -b "$WT" origin/main
+# baseRef "head"  → git worktree add "$WT" HEAD   (build on WIP)</code></pre>
+    <p class="muted">
+      Skip node_modules in the copy — let the agent run the install. And since setup is
+      deterministic, it belongs in machinery: a <code>/spin</code> command or extension,
+      not in a prompt you retype.
+    </p>
+
+    <h3>What worktrees don't solve</h3>
+    <ul>
+      <li><strong>Merge conflicts</strong> — isolation defers them, doesn't delete them. But a reviewable git conflict beats silent data loss.</li>
+      <li><strong>Semantic conflicts</strong> — Agent A changes a return type, Agent B writes callers against the old one; only inter-agent messaging catches this. <span class="muted">(Part Six's mailbox, not Part Seven's wall.)</span></li>
+      <li><strong>Disk</strong> — each worktree is a near-full copy; five worktrees of a 2GB repo is 10GB+.</li>
+    </ul>
+    <p>
+      Without worktrees you ration parallelism out of fear of collisions. With them,
+      "don't touch each other's files" stops being your problem and becomes git's.
+    </p>
+    <div class="note">
+      <strong style="color:var(--accent-2);">On this box (Windows + Git-Bash):</strong> keep
+      worktrees on the fast local disk (<code>C:\…</code>), never on the flash drive
+      (<code>D:</code>, exFAT) or pCloud (<code>P:</code>, cloud-synced) — node_modules churn
+      plus cloud sync is a miserable mix, and exFAT lacks the permissions git expects.
+      And pi's conversation-level counterpart: <code>/fork</code> isolates the
+      <em>dialog</em>, so two sessions on the same worktree don't share context either.
+    </div>
+  </section>
+
+  <!-- ============ PART EIGHT: DYNAMIC WORKFLOWS ============ -->
+  <section>
+    <span class="tag">Part Eight</span>
+    <h2 id="workflows">Dynamic Workflows: Orchestrate 1,000 Agents</h2>
+    <p>
+      Spawn ten sub-agents by hand and your lead agent drowns. Every result lands back
+      in the lead's context — ten summaries, ten tool dumps. By agent six the
+      orchestrator is reasoning through a swamp of its own making.
+    </p>
+    <p>
+      Dynamic Workflows fix this by changing <strong>who holds the loop</strong>. The
+      agent writes a JavaScript script that runs the workers, holds the loop, and keeps
+      the intermediate results. The lead's context only ever sees the final answer. Same
+      workers, none of the context tax — and the ceiling jumps to 1,000 agents per run
+      (16 concurrent).
+    </p>
+
+    <table>
+      <thead>
+        <tr><th></th><th>Who decides the next step</th><th>Where results land</th><th>Best for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Sub-agents</strong></td><td>The agent, turn by turn</td><td>The agent's context</td><td>A handful of parallel tasks</td></tr>
+        <tr><td><strong>Skills</strong></td><td>The agent (follows SKILL.md)</td><td>The agent's context</td><td>Reusable know-how</td></tr>
+        <tr><td><strong>Workflows</strong></td><td>The script</td><td>The script's runtime</td><td>Tens to hundreds of agents, repeatable</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong style="color:var(--accent-2);">Pi reality check:</strong> there is no
+      <code>/config</code> toggle, no <code>ultracode</code> keyword, no bundled
+      <code>/deep-research</code>. But the idea is <em>native</em> to pi, because pi has a
+      headless mode: <code>pi -p "…"</code> runs one agent turn and prints the answer.
+      Wrap that in a script and <strong>you already have Dynamic Workflows</strong> —
+      the script decides the loop, workers hold their own contexts, results land in
+      files or stdout, your interactive session never sees the swamp:
+    </div>
+<pre><code>#!/usr/bin/env bash
+# workflow.sh — "the script holds the loop", the pi way
+# 10 workers, same shape, results to files — lead reads only the synthesis
+for d in auth api db tests docs infra config utils ci i18n; do
+  pi -p "Summarize the architecture of src/$d in 200 words" \
+    --model your-cheap-model &gt; "out/$d.md" &amp;
+  [ $((++n % 16)) -eq 0 ] &amp;&amp; wait   # 16 concurrent, like the original
+done
+wait
+pi -p "Synthesize these briefings into one architecture doc: $(cat out/*.md)"</code></pre>
+    <p class="muted">
+      Concurrency is <code>xargs -P</code> or background jobs — <em>you</em> set the 16,
+      not a vendor flag. And on this box (Windows + Git-Bash): launch long fan-outs as
+      background jobs (one log per worker) and poll — never hold a foreground shell on a
+      100-agent run, and keep the scratch directory on the local disk.
+    </p>
+
+    <h3>The payoff is reuse — pi's /workflows equivalent</h3>
+    <p>
+      After a run does what you wanted, save it three ways, cheapest first:
+      <strong>(1)</strong> drop the script in <code>scripts/</code> and reference it from
+      AGENTS.md's Commands section; <strong>(2)</strong> wrap it in a
+      <strong>skill</strong> so it triggers by phrase ("architecture audit", "test
+      fan-out") with the gotchas in the SKILL.md; <strong>(3)</strong> register a
+      slash command via <code>pi.registerCommand()</code> so it shows up in
+      <code>/</code> autocomplete like a built-in. Parameterize with script arguments —
+      the <code>args</code> global maps to <code>"$1"</code>.
+    </p>
+
+    <h3>The limits that bite</h3>
+    <ul>
+      <li><strong>No user input mid-run</strong> — need sign-off between stages? Split them into separate workflows (separate script calls). Same in pi.</li>
+      <li><strong>Claude Code's script can't touch files or shell</strong> — workers do that (a safety property). <em>In pi this limit does not transfer:</em> your script is bash with full system access. More power, so the guardrails are yours — the Part Three extension layer now covers the script too, or keep workflows inside a container.</li>
+      <li><strong>Model routing</strong> — every worker using the flagship model means you pay flagship rates for grep-tier work. In pi: <code>--model</code> per <code>pi -p</code> call, explicitly, stage by stage. Cheap models for extraction, strong models only for synthesis.</li>
+    </ul>
+
+    <div class="card highlight">
+      <p style="margin:0">
+        <strong>One question settles it:</strong> does this fan out wide and run the same
+        shape many times? Yes → workflow (a 200-file migration, an 80-combo benchmark).
+        No → a sub-agent or a team.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section>
+    <span class="tag">Part Nine</span>
+    <h2 id="skills">Skills: The Most Flexible Extension Point</h2>
+    <p>
+      A Skill is a folder, not a Markdown file. That distinction is everything. It
+      contains a <code>SKILL.md</code> entry point plus scripts, reference docs,
+      templates — the whole folder is a context-engineering surface.
+    </p>
+    <p>
+      The agent discovers Skills at session start, scans their descriptions to decide
+      relevance, and reads the full <code>SKILL.md</code> only when a Skill matches the
+      task. Anthropic runs several hundred internally and cataloged them into 9 types.
+      A good Skill fits exactly one — Skills that try to do everything confuse the agent.
+    </p>
+
+    <div class="note">
+      <strong style="color:var(--accent-2);">Pi reality check:</strong> this is the
+      rare section that ports <em>whole</em>. pi implements the
+      <a href="https://agentskills.io/specification" style="color:var(--accent)">Agent
+      Skills standard</a> — same folder shape, same progressive disclosure, and it can
+      even load <strong>Claude Code's skills directly</strong>: point
+      <code>"skills": ["~/.claude/skills"]</code> in settings and they're yours. Skills
+      you write for this course work in both tools.
+    </div>
+
+    <h3>How skills work (same mechanics, both tools)</h3>
+    <ol>
+      <li>At startup, pi scans skill locations and extracts names + descriptions.</li>
+      <li>The system prompt lists every skill (XML, per spec) — <em>only descriptions</em> stay in context.</li>
+      <li>When a task matches, the agent reads the full <code>SKILL.md</code> on demand and follows it, using relative paths into the folder.</li>
+      <li>Load and execute explicitly with <code>/skill:name args</code> — args append to the skill as <code>User: &lt;args&gt;</code>.</li>
+    </ol>
+    <p class="muted">
+      Honest caveat from the pi docs: <em>"models don't always do this"</em> — if a
+      skill should load but doesn't, prompt for it or force it with
+      <code>/skill:name</code>. Progressive disclosure depends on the model honoring the
+      description match.
+    </p>
+
+    <h3>The folder, in pi</h3>
+<pre><code>my-skill/
+├── SKILL.md              # Required: frontmatter + instructions
+├── scripts/              # Helper scripts
+│   └── process.sh
+├── references/           # Detailed docs loaded on-demand
+│   └── api-reference.md
+└── assets/
+    └── template.json</code></pre>
+<pre><code>---
+name: my-skill            # 1-64 chars, lowercase + hyphens
+description: What this skill does and when to use it. Be specific.
+---
+
+# My Skill
+## Usage
+./scripts/process.sh &lt;input&gt;</code></pre>
+
+    <ul>
+      <li><strong>The description IS the trigger.</strong> Good: <em>"Extracts text and tables from PDF files… Use when working with PDF documents."</em> Poor: <em>"Helps with PDFs."</em> Every word here decides whether the skill ever loads.</li>
+      <li><strong>Where they live:</strong> <code>~/.pi/agent/skills/</code> (global), <code>.pi/skills/</code> or <code>.agents/skills/</code> (project — loaded only after trust), packages, or <code>--skill &lt;path&gt;</code> on the CLI.</li>
+      <li><strong>Hidden skills:</strong> frontmatter <code>disable-model-invocation: true</code> keeps a skill out of the prompt entirely — it exists only behind <code>/skill:name</code>. Use for heavy or niche workflows whose description would be pure context cost.</li>
+      <li><strong>Safety:</strong> skills can instruct the agent to run code — review before installing, same trust posture as extensions. Project skills need a trusted project.</li>
+      <li><strong>Reuse:</strong> the course's "three templates worth saving" (Codebase Explorer, Test Generator, Solution Surveyor) and the Step-0 checklist from Part Four are exactly folder-shaped: SKILL.md + a script.</li>
+    </ul>
+    <div class="card highlight">
+      <p style="margin:0">
+        <strong>One skill, one job.</strong> If you're writing a description that starts
+        with "and also", that's two skills. And pi can build them for you — ask the
+        agent: <em>"make a skill out of what we just did."</em>
+      </p>
+    </div>
+
+    <h3>The 9 types Anthropic cataloged</h3>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Type</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Library/API Reference</strong></td><td>How to correctly use a specific library, CLI, or SDK</td></tr>
+        <tr><td>2</td><td><strong>Product Verification</strong></td><td>How to test or validate code works <span class="muted">(Anthropic says this delivers the biggest quality gain)</span></td></tr>
+        <tr><td>3</td><td><strong>Data Fetching &amp; Analysis</strong></td><td>Connect to data and monitoring systems</td></tr>
+        <tr><td>4</td><td><strong>Business Process Automation</strong></td><td>One-click repeatable workflows</td></tr>
+        <tr><td>5</td><td><strong>Code Scaffolding and Templates</strong></td><td>Generate framework templates <span class="muted">(easiest to start with)</span></td></tr>
+        <tr><td>6</td><td><strong>Code Quality and Review</strong></td><td>Enforce standards, assist reviews</td></tr>
+        <tr><td>7</td><td><strong>CI/CD and Deploy</strong></td><td>Pull, push, deploy code</td></tr>
+        <tr><td>8</td><td><strong>Runbooks</strong></td><td>Symptom in, structured investigation report out</td></tr>
+        <tr><td>9</td><td><strong>Infrastructure Ops</strong></td><td>Day-to-day maintenance with guardrails</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <strong style="color:var(--accent-2);">This box already runs four of the nine</strong>
+      — proof the catalog is practical, not theoretical: <em>pcloud-drive</em> (type 1 —
+      path syntax, timeouts and the PDF identify/rename workflow for the P: drive),
+      <em>mcfedries-excel-book</em> (type 3 — exact-page lookup over a cached PDF text layer),
+      <em>api-consultation</em> (type 4 — repeatable one-question frontier-model consults),
+      and <em>Namratahir123_website</em> (type 7 — the git/gh publish workflow for the
+      GitHub Pages site). When you write your next skill, name its type
+      first: if it doesn't fit one cleanly, it's probably two skills.
+    </div>
+
+    <h3>The patterns that make Skills work</h3>
+    <ol>
+      <li><strong>The description is a trigger signal, not a summary.</strong> Load it with the exact phrases users type. "Use when the user wants to…" is the most important sentence. A vague three-word description ("Creates SEO pages") never fires; nine explicit trigger phrases do. <span class="muted">In pi this matters even more — the description is the <em>only</em> thing in the system prompt; if it never matches, the skill never exists as far as the model is concerned.</span></li>
+      <li><strong>Progressive disclosure through the file system.</strong> Decisions in SKILL.md, detail in references/ — the single most underused pattern. <span class="muted">In pi it's actually <em>three</em> tiers: description (always in context) → SKILL.md (read on trigger) → <code>references/*.md</code> (read only when the skill's own instructions say so). Each tier down costs context only when earned.</span></li>
+      <li><strong>The gotchas list is the highest-value section.</strong> Capture what the model gets wrong in your domain (<em>"the subscriptions table is append-only — take the highest version, not the latest created_at"</em>). Skip everything the model already knows. <span class="muted">This is exactly what AGENTS.md's "Never do" list is for code — gotchas are the same list scoped to one skill.</span></li>
+      <li><strong>Don't over-constrain.</strong> Write rules and principles, not rigid step-by-step scripts. A 15-line skill that says "resolve merge conflicts preserving intent on both branches" beats one that scripts every edge case. <span class="muted">Same lesson as Karpathy's Goal-Driven Execution: criteria, not choreography.</span></li>
+    </ol>
+
+    <h3>The ecosystem: 1,400+ curated skills</h3>
+    <p>
+      Ready to install for sales (HubSpot publishes official CRM skills), data science,
+      marketing, DevOps, and document processing. Three install paths in the course —
+      adapted for pi:
+    </p>
+    <table>
+      <thead>
+        <tr><th>Course path</th><th>In pi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Manual drop into <code>~/.claude/skills/</code> (or <code>~/.cursor/skills/</code>)</td><td>Drops in exactly there — then add <code>"skills": ["~/.claude/skills"]</code> to pi's settings and they load. No copying.</td></tr>
+        <tr><td>The skills.sh CLI (<code>npx skills add owner/repo</code>)</td><td>Runs the same — it installs into the Claude Code directory pi already knows how to read.</td></tr>
+        <tr><td><code>asm</code> (universal manager across 18 agents)</td><td>Any target dir pi supports works: <code>~/.pi/agent/skills/</code>, <code>~/.agents/skills/</code>, project <code>.pi/skills/</code>.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">
+      Two curated sources that matter for pi specifically:
+      <a href="https://github.com/anthropics/skills" style="color:var(--accent)">github.com/anthropics/skills</a>
+      (Anthropic's official document-processing + web-dev skills) and
+      <a href="https://github.com/badlogic/pi-skills" style="color:var(--accent)">github.com/badlogic/pi-skills</a>
+      (pi-native: web search, browser automation, Google APIs, transcription). Or just
+      ask: <em>"turn this workflow into a skill"</em> — pi writes the folder, the
+      frontmatter, and the trigger phrases for you.
+    </p>
+  </section>
+
+  <!-- ============ PART TEN: COST CONTROLS ============ -->
+  <section>
+    <span class="tag">Part Ten</span>
+    <h2 id="cost">Cut Your API Bill 73% Without Losing Quality</h2>
+    <p class="muted">
+      Don't tell the model what it already knows. Every line that repeats default
+      behavior is wasted context and diluted signal.
+    </p>
+    <p>
+      Heavy agent use runs $250–500/month on the API. The course's heaviest internal
+      user hit <strong>$498/month</strong> before optimization. Seven strategies cut it
+      to <strong>$128</strong> — a 73% reduction, with no quality drop and 0 internal
+      quality complaints.
+    </p>
+
+    <h3>The cost anatomy</h3>
+    <p>
+      Every turn has three components: <strong>input tokens</strong> (your prompt +
+      system prompt + AGENTS.md + tool definitions + prior turns + tool results;
+      $3/M uncached, $0.30/M cached), <strong>output tokens</strong> ($15/M, no cache
+      discount), and <strong>tool execution</strong> (free — but it produces more input
+      tokens next turn). A heavy session before optimization was ~200K input / 15K
+      output = ~$0.83. After: ~$0.21. At 600 sessions/month, that math compounds hard.
+    </p>
+    <p class="muted">
+      <strong style="color:var(--accent-2);">Pi note:</strong> those dollar figures
+      are Anthropic-specific — but pi is multi-provider, so your anatomy is whatever
+      your models' <code>cost</code> fields say (pi's <code>models.json</code> carries
+      per-million-token rates for every model, including cache read/write). The ratios
+      below transfer to any provider; the absolute numbers don't.
+    </p>
+
+    <h3>The seven strategies, ranked by ROI</h3>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Strategy</th><th>The move — in pi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Prompt Caching</strong><br><span class="muted">Saves 60–85% input</span></td><td>90% discount on cached prefix tokens, auto-applied to system prompt, tool defs, AGENTS.md. <strong>Keep the prefix stable</strong> — editing AGENTS.md mid-session blows the cache. Prefer one long session over many short ones (pi's auto-compaction keeps long sessions alive instead of forcing restarts).</td></tr>
+        <tr><td>2</td><td><strong>Model routing</strong></td><td><code>claude --model haiku</code> per session → <code>pi --model …</code>, or switch mid-session with <code>/model</code>. Keep the cheap model for read-and-summarize passes, escalate only when the strong model visibly stalls. In pi: scope sessions with <code>enabledModels</code> so the wrong model isn't even pickable, and pin thinking levels per model.</td></tr>
+        <tr><td>3</td><td><strong>Lean AGENTS.md</strong></td><td>The 200–400 line rule from Part One — every line loads every turn. Cuts both direct tokens <em>and</em> the cache prefix you pay to re-read.</td></tr>
+        <tr><td>4</td><td><strong>Context pruning</strong></td><td><code>/compact</code> summarizes older turns (auto-compaction fires at thresholds); <code>/tree</code> drops abandoned branches entirely. Power move: an extension on the <code>context</code> event prunes stale messages before every LLM call — deterministic, per-turn, free.</td></tr>
+        <tr><td>5</td><td><strong>Sub-agent discipline</strong></td><td>Part Five's rule with a price tag: default every worker to the cheap model. The fan-out bills 3–6x in <em>count</em>, not in <em>rate</em>.</td></tr>
+        <tr><td>6</td><td><strong>Batch mode</strong></td><td>Headless <code>pi -p</code> runs (Part Eight's workflows) do migrations and bulk work without burning your interactive session's context — and with <code>--model</code> set per stage, at the cheapest applicable rate.</td></tr>
+        <tr><td>7</td><td><strong>Hybrid sub + API</strong></td><td>The course's Pro+API hybrid becomes pi's per-session choice: subscription-backed provider for daily interactive work, metered API-key provider (or a free local model via <code>models.json</code>) for batch jobs. Pick per session, not per machine.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>The before/after, tracked over four weeks</h3>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Avg input tokens / session</td><td>200K</td><td>80K (50K cached)</td><td>−60%</td></tr>
+        <tr><td>Avg session cost</td><td>$0.83</td><td>$0.21</td><td>−75%</td></tr>
+        <tr><td>Monthly bill</td><td>$498</td><td>$128</td><td>−73%</td></tr>
+        <tr><td>Quality complaints</td><td>baseline</td><td>unchanged</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">
+      <strong style="color:var(--accent-2);">Run the same experiment:</strong> pi's
+      footer shows live token/cache usage, cost, and context usage for the session;
+      <code>/session</code> prints totals (messages, tokens, cost) on demand. Four weeks
+      of <code>/session</code> snapshots is your own before/after table.
+    </p>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>What doesn't save money:</strong></p>
+      <ul style="margin-bottom:0">
+        <li>Switching everything to the cheap model — quality drops, you spend 30 min fixing what the strong model got right.</li>
+        <li>Aggressively short prompts — the model needs context.</li>
+        <li>Running open-source models locally (~3x slower, weaker tool use, net productivity loss). <span class="muted">pi supports Ollama etc. in <code>models.json</code> — the capability exists; the economics still mostly don't.</span></li>
+      </ul>
+    </div>
+
+    <div class="card highlight">
+      <p style="margin:0">
+        <strong>Cost is an engineering problem, not a pricing problem.</strong> The
+        biggest single mistake is letting context bloat — after two hours a session can
+        hit 150K+ tokens and every new turn pays for all of it. Most builders confuse
+        Pro vs API and optimize neither. In pi: watch the footer's context-usage meter,
+        compact before the bloat, route by task.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ LEARNING PATH ============ -->
+  <section>
+    <h2 id="learning-path">The Learning Path: The Order That Actually Works</h2>
+    <p>
+      The ten systems in this guide aren't parallel — they have dependencies. Learn
+      them in this order:
+    </p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>The learning path that works</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Basics + AGENTS.md</strong> — the agent knows your project</td></tr>
+        <tr><td>2</td><td><strong>Prompting patterns</strong> — you get specific, codebase-aware output</td></tr>
+        <tr><td>3</td><td><strong>Hooks (extensions)</strong> — the must-happen things happen 100% of the time</td></tr>
+        <tr><td>4</td><td><strong>Task state (sessions)</strong> — long work stays ordered and resumable</td></tr>
+        <tr><td>5</td><td><strong>Sub-agents</strong> — parallel work without context bloat</td></tr>
+        <tr><td>6</td><td><strong>Agent Teams</strong> — coordination when workers must talk</td></tr>
+        <tr><td>7</td><td><strong>Worktrees</strong> — file safety for parallel writes</td></tr>
+        <tr><td>8</td><td><strong>Dynamic Workflows</strong> — orchestration at scale</td></tr>
+        <tr><td>9</td><td><strong>Skills</strong> — reusable know-how the agent auto-loads</td></tr>
+        <tr><td>10</td><td><strong>Cost controls</strong> — the bill matches the value</td></tr>
+      </tbody>
+    </table>
+    <p>
+      You can't appreciate why sub-agents matter until you've watched a single context
+      window fill up and the output degrade. You can't appreciate worktrees until two
+      agents have clobbered the same file. Skip ahead and you memorize patterns. Follow
+      the path and you understand the physics.
+    </p>
+    <div class="note">
+      <strong style="color:var(--accent-2);">The pi stack, in one line each:</strong>
+      AGENTS.md asks → extensions enforce → sessions remember → sub-agents/teams fan out
+      → worktrees wall off files → scripts hold the loop → skills compound → the footer
+      keeps the score.
+    </div>
+  </section>
+
+  <!-- ============ SEVEN TAKEAWAYS ============ -->
+  <section>
+    <h2 id="takeaways">Seven Takeaways to Keep</h2>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>1 · Start every long recurring prompt with "create a checklist first."</strong></p>
+      <p style="margin-bottom:0">One line. It's the difference between hoping 18 steps happen and watching them get checked off.</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>2 · Keep hooks dumb.</strong></p>
+      <p style="margin-bottom:0">A hook's value is certainty. Check a path, match a regex, read an exit code. A "smart" hook that calls an LLM gives that certainty back.</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>3 · Watch hook latency.</strong></p>
+      <p style="margin-bottom:0">A 3-second <code>tool_call</code> hook means every tool call waits 3 seconds, and the agent makes dozens per task. Keep synchronous hooks under ~200ms; push slow work async.</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>4 · Most parallel work is sub-agents, not teams.</strong></p>
+      <p style="margin-bottom:0">Teams cover the ~10% where workers must coordinate mid-task. Defaulting to teams is how you burn 4x the tokens for a 2-minute gain.</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>5 · Brief teammates like new hires.</strong></p>
+      <p style="margin-bottom:0">They don't inherit the lead's conversation — only AGENTS.md, your config, and your description. "Handle the backend" produces garbage. A scoped spec produces work.</p>
+    </div>
+
+    <div class="card">
+      <p style="margin-top:0"><strong>6 · The agent gets dramatically better when it can verify its own work.</strong></p>
+      <p style="margin-bottom:0">Wire a quality gate on finish (<code>turn_end</code> / <code>agent_before_settle</code>) so it doesn't hand you broken code. This single change moves the default from "looks done" to "verified done."</p>
+    </div>
+
+    <div class="card highlight">
+      <p style="margin-top:0"><strong>7 · The job that's at risk is "translate spec to code."</strong></p>
+      <p style="margin-bottom:0">The job that's growing is "decide what to build and verify the AI built it right." Everything in this guide is training for the second job.</p>
+    </div>
+  </section>
+
+<a class="totop" href="#toc" title="Back to contents">↑</a>
+</main>
+<footer style="max-width:820px; margin:0 auto; padding:24px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:0.85rem;">
+  Course adapted from <strong>Jason Zhou [AI Jason]</strong> — YouTube Creator, Product Designer, AI Builder Club.
+  <br>
+  <a target="_blank" rel="noopener" href="https://rs.hubspot.com/view/claude-code-playbook?hubs_signup-url=offers.hubspot.com/claude-code-playbook&amp;hubs_signup-cta=submit" style="color:var(--accent);">Original Claude Code Playbook →</a>
+  (HubSpot signup-gated)
+  <br>
+  <a href="index.html" style="color:var(--accent);">← cs-journey home</a> ·
+  <a href="Associate_Degree_free.html" style="color:var(--accent);">CS curriculum</a> ·
+  <a href="EE_Curriculum_free.html" style="color:var(--accent);">EE curriculum</a> ·
+  <a href="Systems_Programming_free.html" style="color:var(--accent);">Systems track</a>
+</footer>
+</body>
+</html>

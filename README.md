@@ -11,6 +11,7 @@ they are single self-contained files with no build step and they work offline).
 | Computer Science (2-year associate level) | [`Associate_Degree_free.html`](Associate_Degree_free.html) | Year 0 pre-calculus placement diagnostic → Year 1 → Year 2 → optional AI/ML add-on electives. Per block: free courses, books, YouTube lecture series, suggested projects. |
 | Electrical Engineering | [`EE_Curriculum_free.html`](EE_Curriculum_free.html) | Year 0 gates (pre-calculus + circuits readiness) → Year 1 → Year 2 → electives, plus appendices: 10-stage lab ladder, tools table, two-tier parts list, 8 h/15 h schedules, pitfalls, free-access status, and a map of which books you already own. |
 | Systems Programming & AI Infrastructure | [`Systems_Programming_free.html`](Systems_Programming_free.html) | A Year-3 track after the CS foundations: readiness gate → toolchain → OS & kernels (xv6 labs) → compilers & runtimes → databases & storage → networking, distributed systems & cloud → performance engineering → GPU (CUDA/Triton) → AI infrastructure & inference. Ten-rung project ladder, schedules, free-access status, and a library map — five of the six core systems texts now owned (Dec 2026), with free paths for the rest. |
+| The Claude Code Stack, Adapted for Pi | [`Pi_Operating_Stack.html`](Pi_Operating_Stack.html) | Operating course for the agent itself (not a curriculum): AGENTS.md, prompting patterns, extensions as hooks, task state, sub-agents, teams, worktrees, dynamic workflows, skills, cost control. Adapted from Jason Zhou's Claude Code playbook; fact-checked against the installed pi docs. |
 
 ## Layout
 
@@ -19,6 +20,7 @@ index.html                 landing page for all three curricula
 Associate_Degree_free.html CS curriculum
 EE_Curriculum_free.html    EE curriculum
 Systems_Programming_free.html  Systems / AI-infrastructure track (after CS Year 2)
+Pi_Operating_Stack.html    the pi operating course (agent tooling, not a curriculum)
 log.md                     weekly learning journal (what I studied / built / got confused by)
 DAY1-STATUS.md             where you stopped and how to pick it up
 day01/ day02/              daily lessons and exercises
