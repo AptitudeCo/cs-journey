@@ -189,7 +189,7 @@
     <li>Free: <a href="https://beej.us/guide/bgc/">Beej's Guide to C Programming</a> · <strong>you own:</strong> Gustedt, <em>Modern C</em> (3rd ed., Oct 2024, C23) — also <a href="https://gustedt.gitlabpages.inria.fr/modern-c/">free from the author</a></li>
     <li>Free: <a href="https://doc.rust-lang.org/book/">The Rust Programming Language</a> — read ch. 4 (ownership) even if you never write Rust; it is the best explanation of memory lifetime anywhere</li>
     <li>Free reference: <a href="https://man7.org/linux/man-pages/">Linux man pages</a> · <a href="https://man7.org/tlpi/code/">TLPI example code</a> (all free from the author)</li>
-    <li>The one core text still missing: Kernighan &amp; Ritchie, <em>The C Programming Language, 2e</em> — cheap used; your <em>Modern C</em> + Beej's already cover the ground</li>
+    <li><strong>You own:</strong> Kernighan &amp; Ritchie, <em>The C Programming Language, 2e</em> — the classic, now in your library alongside Modern C</li>
   </ul>
   <h4>YouTube</h4>
   <ul>
@@ -482,7 +482,7 @@
   <li><strong>Reading without labs.</strong> OSTEP read cover-to-cover with zero xv6 labs = you have not learned OS. The pass criteria exist to stop this.</li>
   <li><strong>Jumping to GPU/AI infra first.</strong> Without Stage 2 (memory) and Stage 6 (measurement), CUDA is cargo-culting. The order is the curriculum.</li>
   <li><strong>Windows-native-only.</strong> Every lab assumes Linux. Install <a href="https://learn.microsoft.com/en-us/windows/wsl/">WSL2</a> in hour one; do not fight the tooling for a year.</li>
-  <li><strong>Buying books you don't need.</strong> Five of the six core texts are already in your library (acquired Dec 2026); only K&amp;R is missing and Modern C covers it. See <a href="#library">the library table</a>.</li>
+  <li><strong>Buying books you don't need.</strong> All six core texts are in your library (acquired Dec 2026). Nothing on this track requires a purchase. See <a href="#library">the library table</a>.</li>
   <li><strong>Cloud certifications instead of building.</strong> A $0 kind cluster you have broken and repaired teaches more than any paid cloud course. Free-tier billing traps are real — set a budget alarm if you ever touch a real cloud.</li>
   <li><strong>Benchmarking without method.</strong> Warm up, pin frequency/cores where possible, repeat ≥5 runs, report variance. A number without method is a rumour.</li>
   <li><strong>Old OCW versions.</strong> 6.824 (2006) predates Raft; pair it with the <a href="https://raft.github.io/raft.pdf">Raft paper</a> and CS244b. Prefer the newest edition listed in each block.</li>
@@ -504,14 +504,14 @@
   <tr><td>CUDA toolkit/docs · Nsight · Triton · vLLM · llama.cpp · IREE</td><td><span class="tag v">free</span></td><td>Open source / free download. GPU or Colab T4 required for the GPU labs.</td></tr>
   <tr><td>Google Colab free tier</td><td><span class="tag f">free, quota-limited</span></td><td>T4 availability varies; every GPU lab here fits a T4.</td></tr>
   <tr><td>CS:APP site</td><td><span class="tag v">chapters + labs free</span></td><td>You own the book (3rd, Global Ed.); the labs — the real value — are free anyway.</td></tr>
-  <tr><td>K&amp;R · Gregg</td><td><span class="tag f">paid, not in library</span></td><td>Free substitutes listed per stage. DDIA, PMPP, Kurose&amp;Ross and Silberschatz are now owned.</td></tr>
+  <tr><td>Gregg</td><td><span class="tag f">paid, not in library</span></td><td>Free substitute: his <a href="https://www.brendangregg.com/">site</a>. All six core texts — including K&amp;R — are now owned.</td></tr>
   <tr><td>Wikipedia Roofline model</td><td><span class="tag f">verify in browser</span></td><td>Rate-limited (429) from the build machine; fine in a normal browser.</td></tr>
   <tr><td>OSTEP (Arpaci)</td><td><span class="tag v">you own the PDF</span></td><td>The old wisc.edu host is dead/moved — your copy is the reliable one.</td></tr>
   <tr><td>Coursera / edX</td><td><span class="tag f">not load-bearing</span></td><td>Nothing in this track requires them. Audit policies change; same caveat as the EE page. [unverified]</td></tr>
 </table>
 
 <h2 id="library">Appendix F — Your Library vs the Gaps</h2>
-<p>Checked against <code>P:\pCloud Save</code> (102 PDFs; re-checked 18 Dec 2026 after the day's acquisitions).</p>
+<p>Checked against <code>P:\pCloud Save</code> (109 PDFs; re-checked 18 Dec 2026 after the day's acquisitions and downloads).</p>
 <h4>You already own (use them here)</h4>
 <table>
   <tr><th>Book</th><th>Used in</th></tr>
@@ -526,15 +526,12 @@
   <tr><td>Silberschatz, Korth &amp; Sudarshan — <em>Database System Concepts</em> (7th)</td><td>Stage 4</td></tr>
   <tr><td>Hwu, Kirk &amp; El Hajj — <em>Programming Massively Parallel Processors</em> (5th, 2026)</td><td>Stage 7 primary text</td></tr>
   <tr><td>Gustedt — <em>Modern C</em> (3rd, C23)</td><td>Stage 1 / warm-up track</td></tr>
+  <tr><td>Kernighan &amp; Ritchie — <em>The C Programming Language, 2e</em></td><td>Stage 1 — the classic</td></tr>
   <tr><td>Spear — <em>SystemVerilog for Verification</em></td><td>EE-side hardware verification (not needed here)</td></tr>
   <tr><td>Two O'Reilly <em>Vector Databases</em> books</td><td>Stage 4 end / Stage 8 retrieval</td></tr>
 </table>
-<h4>The one still missing — and why it barely matters</h4>
-<table>
-  <tr><th>Book</th><th>Domain</th><th>Free substitute (verified)</th></tr>
-  <tr><td>Kernighan &amp; Ritchie — <em>The C Programming Language, 2e</em></td><td>The language itself</td><td><strong>You own Modern C (C23)</strong> + <a href="https://beej.us/guide/bgc/">Beej's C</a> covers it; K&amp;R is cheap used if you want the classic</td></tr>
-</table>
-<p class="note">Acquired 18 Dec 2026: CS:APP (3rd Global Ed.), DDIA, Kurose &amp; Ross (8th), Silberschatz (7th), PMPP (5th, 2026), plus Modern C (3rd, C23). Compilers needs no purchase: <a href="https://craftinginterpreters.com/contents.html">Crafting Interpreters</a> is free in full, beautifully rendered HTML. Runners-up: Gregg <em>Systems Performance</em> (his <a href="https://www.brendangregg.com/">site</a> is free), Kerrisk <em>TLPI</em> (<a href="https://man7.org/tlpi/code/">code</a> + man pages free). Bottom line: buy at most one book, and it is optional.</p>
+<h4>All six core texts: owned</h4>
+<p class="note">Acquired 18 Dec 2026: CS:APP (3rd Global Ed.), DDIA, Kurose &amp; Ross (8th), Silberschatz (7th), PMPP (5th, 2026), K&amp;R (2nd), plus Modern C (3rd, C23). Compilers needs no purchase: <a href="https://craftinginterpreters.com/contents.html">Crafting Interpreters</a> is free in full, beautifully rendered HTML. Runners-up: Gregg <em>Systems Performance</em> (his <a href="https://www.brendangregg.com/">site</a> is free), Kerrisk <em>TLPI</em> (<a href="https://man7.org/tlpi/code/">code</a> + man pages free). Bottom line: <strong>buy nothing</strong>.</p>
 
 <h2 id="sources">Appendix G — Sources &amp; Verification</h2>
 <ul>
