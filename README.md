@@ -23,7 +23,8 @@ EE_Curriculum_free.html    EE curriculum
 Systems_Programming_free.html  Systems / AI-infrastructure track (after CS Year 2)
 Four_Year_CS_EE.html       Years 3-4 upper division of the integrated CS/EE program
 Pi_Operating_Stack.html    the pi operating course (agent tooling, not a curriculum)
-log.md                     weekly learning journal (what I studied / built / got confused by)
+log.md                     weekly learning journal + weekly review ritual (retrieval test, ledger,
+                           decision rules, spacing queue — the feedback loop that sets next week's work)
 DAY1-STATUS.md             where you stopped and how to pick it up
 day01/ day02/              daily lessons and exercises
 ```
@@ -38,6 +39,9 @@ day01/ day02/              daily lessons and exercises
 - Platform access policies change — Coursera and edX in particular. Appendix F of the EE page
   records what was true on 18 Dec 2026.
 - The labs are the part that decides whether this actually works. Do not skip them.
+- `log.md` is not a diary: the weekly review ritual (closed-page retrieval, a one-row ledger,
+  decision rules, +1/+7/+30-day spacing queue) is what turns the journal into a decision about
+  what to study next. Do the review before opening the next block.
 - Mains-voltage work needs supervision; prefer certified adapters and SELV.
 
 ## Tools used to build the pages
