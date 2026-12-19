@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Year Cryptography Curriculum</title>
+<style>
+  :root { --head: #1f3b57; --accent: #0f766e; --stripe: #f4f7fa; --border: #d5dde5; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    margin: 2rem auto; max-width: 74rem; padding: 0 1rem;
+    color: #1c1c1c; line-height: 1.45;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; color: var(--head); }
+  h2 { font-size: 1.25rem; color: var(--head); margin-top: 2.2rem;
+       padding-bottom: .2rem; border-bottom: 2px solid var(--head); }
+  h3 { font-size: 1.05rem; color: var(--accent); margin: 1.7rem 0 .35rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: .92rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .65rem; text-align: left; vertical-align: top; }
+  thead th { background: var(--head); color: #fff; font-weight: 600; }
+  tbody tr:nth-child(even) { background: var(--stripe); }
+  td:first-child { white-space: nowrap; }
+  code { font-family: ui-monospace, Consolas, "Courier New", monospace;
+         background: #eef2f6; padding: 0 .25rem; border-radius: 3px; font-size: .9em; }
+  a { color: #1a5c8a; }
+  .tw { overflow-x: auto; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+  ul, ol { margin-top: .3rem; }
+  li { margin-bottom: .3rem; }
+  .lede { background: #eef4f8; border-left: 4px solid var(--head); padding: .7rem 1rem; border-radius: 0 4px 4px 0; }
+  .month { border: 1px solid var(--border); border-left: 4px solid var(--accent);
+           border-radius: 0 4px 4px 0; padding: .6rem 1rem 1rem; margin: 1.2rem 0; background: #fbfcfd; }
+  .month h3 { margin-top: .2rem; }
+  .month p { margin: .4rem 0; }
+  .label { font-weight: 600; color: var(--head); }
+  .check { background: #eefaf6; padding: .5rem .75rem; border-radius: 3px; margin-top: .6rem; }
+  .warn { background: #fff7ed; border-left: 4px solid #c2410c; padding: .6rem 1rem; border-radius: 0 4px 4px 0; }
+  .small { font-size: .87rem; color: #444; }
+  input[type=checkbox] { margin-right: .35rem; }
+  button { font: inherit; font-size: .85rem; padding: .25rem .6rem; cursor: pointer; }
+  @media print { .month { break-inside: avoid; } button { display: none; } }
+</style>
+</head>
+<body>
+<h1>One-Year Cryptography Curriculum</h1>
+<p class="small">Compiled 19 Dec 2026 from <a href="assets/INDEX.html">INDEX.html</a> in this folder. Built only from the
+materials that index documents: the PQCrypto 2008 proceedings (12 full-text PDFs + 9 slide decks), eight reference
+books, and the listed links. All external links in the source index were checked on 19 Dec 2026: 18 returned 200;
+the OAPEN page returned 403 to this machine (bot protection — verify in a browser). The four new NIST links in
+Month 12 were also checked 200 on the same date.</p>
+
+<div class="lede">
+<p><strong>Outcome by month 12:</strong> you can explain why quantum computers break RSA/ECC, navigate the four
+post-quantum families, read a PQCrypto paper without help, reproduce one published attack or build a working toy
+scheme, and say honestly what the 2008 literature does and does not tell you about deployed cryptography today.</p>
+<p><strong>Time:</strong> 8–10 h/week ≈ 420–500 h for the year. At 4–6 h/week, stretch each month to six weeks and
+call it 18 months. Three sessions per week: one theory, one lab, one closed-book recall. No session passes without
+writing something down.</p>
+</div>
+
+<h2 id="week0">Week 0 — Both tools, on day one</h2>
+<p>Do this before Month 1. Two free tools, two short sessions, about 90 minutes total. Everything later in the year
+assumes they are already open and familiar; you learn the math <em>with</em> them, not after them.</p>
+
+<div class="month">
+<h3 id="w0-cryptool">CrypTool — see the cipher instead of the formula</h3>
+<p><span class="label">What it is.</span> A free crypto e-learning suite with visual, clickable demonstrations.
+Three doors, all checked 19 Dec 2026:
+<a href="https://crypto.online/">CrypTool-Online</a> (browser, nothing to install — use this today),
+<a href="https://www.cryptool.org/en/ct1/downloads/">CrypTool 1</a> (Windows GUI, classical methods), and
+<a href="https://www.cryptool.org/en/ct2/downloads/">CrypTool 2</a> (workflow-based, modern primitives). Esslinger's
+book in Month 4 is written around these tools.</p>
+<p><span class="label">First 20 minutes.</span> In CrypTool-Online: encrypt <code>ATTACK AT DAWN</code> with a Caesar
+shift of 3, decrypt it by hand, then confirm the tool agrees. Feed a 200-character English passage into the
+frequency-analysis tool and compare its answer with your own guess. Hash the strings <code>cat</code> and
+<code>cats</code> and watch the output change completely.</p>
+<p class="small">Returns in Month 1 (classical ciphers), Month 2 (ECB vs CBC), Month 4 (Esslinger's exercises).</p>
+</div>
+
+<div class="month">
+<h3 id="w0-sage">SageMath — do the algebra by machine</h3>
+<p><span class="label">What it is.</span> A free open-source mathematics system with built-in number theory,
+finite fields, and lattices. Start in <a href="https://sagecell.sagemath.org/">SageCell</a> (browser, no install);
+when you want it permanently, use the <a href="https://www.sagemath.org/download.html">download page</a> and the
+<a href="https://doc.sagemath.org/html/en/tutorial/">tutorial</a>. All checked 19 Dec 2026.</p>
+<p><span class="label">First 20 minutes.</span> Paste these four lines into a SageCell, one at a time, and write down
+what each printed:</p>
+<pre><code>print(pow(7, -1, 26))               # inverse of 7 mod 26
+print(factor(2^32 + 1))             # 641 * 6700417
+R = GF(2^8); a = R.random_element(); print(a, a^-1)
+M = Matrix([[1,1],[0,1]]); print(M*M)</code></pre>
+<p class="small">Returns in Month 4 (the algebra toolkit), Months 8–11 (toy schemes and lattice work), Month 12
+(capstone code).</p>
+</div>
+
+<p><span class="label">The 90 minutes, end to end:</span> 10 min open both tools → 20 min CrypTool → 20 min Sage →
+15 min redo one task without looking → 25 min write down three things you can now do and one thing that still looks
+like magic. That page becomes the first entry in your year's notebook.</p>
+<p class="check"><label><input type="checkbox" class="prog" data-key="w0">Week 0 complete — both tools opened and used</label></p>
+
+<h2 id="map">Map of the year</h2>
+<div class="tw"><table>
+<thead><tr><th>Quarter</th><th>Months</th><th>Theme</th><th>Spine in INDEX.html</th><th>Exit artifact</th></tr></thead>
+<tbody>
+<tr><td>I</td><td>1–3</td><td>Foundations &amp; symmetric crypto</td><td>Singh, Katz–Lindell (opening parts), Aumasson, CrypTool, SageMath</td><td>Working toy cipher + hash/MAC lab notes</td></tr>
+<tr><td>II</td><td>4–6</td><td>Algebra, public key, protocols</td><td>Zheng Vol. 2, Esslinger, Wong, Katz–Lindell, CrowdStrike / CIRG</td><td>SageMath toolkit + "break textbook RSA" write-up + protocol map</td></tr>
+<tr><td>III</td><td>7–9</td><td>Post-quantum landscape &amp; first families</td><td>Bernstein 2009, Duan–Li, PQCrypto papers 1, 3, 6, 8 (slides), 10</td><td>Family comparison table + two-page threat explanation</td></tr>
+<tr><td>IV</td><td>10–12</td><td>Proceedings deep read &amp; capstone</td><td>Papers 2, 4, 5, 7, 9, 11–15; NIST bridge</td><td>15-minute paper talk + capstone report with code</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="rhythm">How to run a month</h2>
+<ol>
+<li><strong>Read with a question.</strong> Write down the question before opening the book or PDF (e.g. "what exactly is
+  the public key here?"). If you cannot answer it afterwards, re-read the relevant section.</li>
+<li><strong>One tool session per week.</strong> CrypTool for visual/classical work (Months 1–3), SageMath for algebra
+  and toy schemes (Months 4–11), Python for the capstone (Month 12). Both tools are linked in the source index.</li>
+<li><strong>End-of-month recall, closed book:</strong> 3 ideas, 1 new ability, 1 mistake you made, and one thing you
+  still cannot explain. Keep these five lines; they are the only progress metric that matters.</li>
+<li><strong>Papers are read twice.</strong> First pass: abstract, intro, and conclusion only — state the claim in one
+  sentence. Second pass: the construction and the attack, with the slide deck open beside the PDF.</li>
+<li><strong>Tick the boxes.</strong> Checkboxes are saved in this browser under
+  <code>crypto-pedagogy-progress-v2</code>; there is a reset button at the bottom.</li>
+</ol>
+
+<h2 id="q1">Quarter I — Foundations and the symmetric core</h2>
+
+<div class="month">
+<h3 id="m1">Month 1 — What cryptography is for</h3>
+<p><span class="label">Goal.</span> Understand the threat model, Kerckhoffs's principle, and the shape of the field
+before touching a formula.</p>
+<p><span class="label">Read.</span> Singh, <em>The Code Book</em> — the historical narrative, from substitution ciphers
+to the modern era. Katz–Lindell, opening chapters on classical ciphers and the definition of a secure scheme.
+Aumasson, <em>Serious Cryptography</em> 2e — the introduction and the "what problem does this solve" framing.</p>
+<p><span class="label">Do.</span> With the Week 0 tools already open: in CrypTool, break a Caesar and a Vigenère
+cipher by frequency analysis; try an Enigma-style machine and note why key space alone is not security. In Sage,
+evaluate a few modular expressions. Write a one-page threat model for a messaging app: who is the adversary, what can they see, what are
+they trying to do?</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 1 complete</label> — deliverable: threat model sheet + five-line recall.</p>
+</div>
+
+<div class="month">
+<h3 id="m2">Month 2 — Symmetric encryption</h3>
+<p><span class="label">Goal.</span> Know what a block cipher gives you and what a mode of operation adds.</p>
+<p><span class="label">Read.</span> Aumasson, sections on block ciphers and modes of operation. Katz–Lindell, the
+private-key encryption / pseudorandomness portion. Wong, <em>Real-World Cryptography</em>, the symmetric chapters —
+read this one for engineering judgment, not proofs.</p>
+<p><span class="label">Do.</span> Implement a small Feistel network in Python (8-bit blocks) and show how rounds change
+the diffusion. Produce ECB vs CBC ciphertext images in CrypTool and explain the penguin effect in your own words.</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 2 complete</label> — deliverable: toy cipher code + one-page comparison of modes.</p>
+</div>
+
+<div class="month">
+<h3 id="m3">Month 3 — Hashes, MACs, and randomness</h3>
+<p><span class="label">Goal.</span> See how integrity and randomness differ from confidentiality — and why bad
+randomness breaks everything downstream.</p>
+<p><span class="label">Read.</span> Aumasson, hash functions, MACs, and random number generation. Katz–Lindell,
+hash-function and message-authentication chapters. Preview <a href="assets/PQCrypto%202008/13_secure_prngs.pdf">paper 13</a>
+(abstract + intro only) to see where PRNGs reappear in post-quantum work.</p>
+<p><span class="label">Do.</span> Run a birthday-collision experiment on a truncated hash. Implement HMAC from a hash
+function. Write a short note on what a PRNG failure did to a real system (Wong has examples; CIRG is linked below
+for incident reports).</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 3 complete</label> — deliverable: lab notebook + 10-question self-quiz answered closed-book.</p>
+</div>
+
+<h2 id="q2">Quarter II — Algebra, public key, and protocols</h2>
+
+<div class="month">
+<h3 id="m4">Month 4 — The math you will need later</h3>
+<p><span class="label">Goal.</span> Modular arithmetic, groups, rings, finite fields, and the beginnings of lattice
+thinking. This month is the bridge into post-quantum; do not skip it.</p>
+<p><span class="label">Read.</span> Zheng, Tian &amp; Liu, <em>Modern Cryptography Volume 2</em>, the mathematical
+foundations sections (<a href="https://library.oapen.org/handle/20.500.12657/60195">free OA copy</a> — 403 from
+this machine, verify in browser). Esslinger, <em>Learning and Experiencing Cryptography with CrypTool and SageMath</em>,
+the SageMath exercises. Katz–Lindell's math background appendix.</p>
+<p><span class="label">Do.</span> SageMath scripts for: modular inverse, CRT, arithmetic in GF(2<sup>8</sup>), a toy
+discrete log, and a two-dimensional lattice with a short vector. Label each script with the crypto primitive that
+uses it.</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 4 complete</label> — deliverable: annotated SageMath notebook.</p>
+</div>
+
+<div class="month">
+<h3 id="m5">Month 5 — Public-key encryption and signatures</h3>
+<p><span class="label">Goal.</span> Understand RSA, Diffie–Hellman, and ECC well enough to say precisely what breaks
+under Shor's algorithm.</p>
+<p><span class="label">Read.</span> Katz–Lindell, public-key chapters (hardness assumptions through signatures).
+Aumasson, RSA / elliptic-curve sections. Wong for how these appear in real protocols.</p>
+<p><span class="label">Do.</span> Implement textbook RSA, then break it two ways (no padding: small message and
+chosen-ciphertext malleability). Implement a toy Diffie–Hellman and an ECDSA-style signature over a tiny curve; do
+not use either for anything real.</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 5 complete</label> — deliverable: code + "why textbook RSA is not RSA" write-up.</p>
+</div>
+
+<div class="month">
+<h3 id="m6">Month 6 — Protocols and deployment</h3>
+<p><span class="label">Goal.</span> Move from primitives to systems: key exchange, certificates, and the gap between
+a secure primitive and a secure product.</p>
+<p><span class="label">Read.</span> Wong, protocol / TLS / real-world-failure chapters. Aumasson, protocol and key
+management sections. <a href="https://www.crowdstrike.com/">CrowdStrike's PQC preparation material</a> and the
+<a href="https://cirg.org/">Cryptography Incident Review Group</a> (both dated 19 Dec 2026 in the source index).</p>
+<p><span class="label">Do.</span> Capture a TLS 1.3 handshake and annotate every message with what secret it
+establishes. Read one CIRG incident report and write down which layer failed — math, implementation, or process.</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 6 complete</label> — deliverable: annotated handshake diagram + incident note.</p>
+</div>
+
+<h2 id="q3">Quarter III — The post-quantum landscape</h2>
+
+<div class="month">
+<h3 id="m7">Month 7 — Why post-quantum, and the four families</h3>
+<p><span class="label">Goal.</span> Explain the threat, then place every later paper into one of four families:
+code-based, lattice-based, multivariate, hash-based (plus quantum-key tricks).</p>
+<p><span class="label">Read.</span> Bernstein (ed., with Buchmann &amp; Dahmen), <em>Post-Quantum Cryptography</em>
+(Springer 2009) — introductory chapters. Note this is <em>not</em> the 2008 proceedings in this folder. Duan &amp;
+Li, <a href="https://appliedpqc.io/">Applied Post-Quantum Cryptography</a> — opening chapters (HTML + PDF, free).
+Aumasson's post-quantum section for a fast overview.</p>
+<p><span class="label">Do.</span> Build a one-page table: family / hard problem / key size / signature size / status.
+Leave the status column blank for now — fill it in Month 12. Write two paragraphs on what Shor's algorithm does and
+what Grover's does, and why only one of them is existential for public key.</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 7 complete</label> — deliverable: family table + two-page "why RSA/ECC fail" explanation.</p>
+</div>
+
+<div class="month">
+<h3 id="m8">Month 8 — Code-based cryptography</h3>
+<p><span class="label">Goal.</span> Follow the McEliece story from construction to attacks to side channels.</p>
+<p><span class="label">Read.</span> In order:
+<a href="assets/PQCrypto%202008/01_threshold_ring_sig.pdf">paper 1</a> (threshold ring signatures, with
+<a href="assets/PQCrypto%202008/slides/01_threshold_ring_sig.pdf">slides</a>),
+<a href="assets/PQCrypto%202008/03_mceliece_attack_defend.pdf">paper 3</a> (attacking and defending McEliece, with
+<a href="assets/PQCrypto%202008/slides/03_mceliece_attack_defend.pdf">slides</a>, also ePrint 2008/318),
+<a href="assets/PQCrypto%202008/10_syndrome_hashing.pdf">paper 10</a> (syndrome-based hashing, with
+<a href="assets/PQCrypto%202008/slides/10_syndrome_hashing.pdf">slides</a>). Bernstein 2009's code-based chapter as the
+textbook companion.</p>
+<p><span class="label">Do.</span> Implement syndrome decoding for tiny parameters in SageMath. Tabulate the attack
+costs quoted in paper 3 against the parameter sets it recommends.</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 8 complete</label> — deliverable: one page answering "what did paper 3 actually defend against?"</p>
+</div>
+
+<div class="month">
+<h3 id="m9">Month 9 — Lattice and hash-based signatures</h3>
+<p><span class="label">Goal.</span> Read the hard-instance paper and the hash-signature slides; connect them to the
+SVP script from Month 4.</p>
+<p><span class="label">Read.</span>
+<a href="assets/PQCrypto%202008/06_shortest_vector.pdf">Paper 6</a>, explicit hard SVP instances (with
+<a href="assets/PQCrypto%202008/slides/06_shortest_vector.pdf">slides</a>; ePrint 2008/333).
+<a href="assets/PQCrypto%202008/slides/08_second_preimage_sigs.pdf">Paper 8 slides only</a> — the full text is paywalled
+in the source index. Duan &amp; Li's lattice and hash-based chapters.</p>
+<p><span class="label">Do.</span> Revisit the Month 4 lattice: try a lattice-reduction toy and watch the short vector
+appear. Sketch a Merkle-tree signature on paper: one-time keys, tree, authentication path, state.</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 9 complete</label> — deliverable: family comparison table, now with lattice and hash rows filled in.</p>
+</div>
+
+<h2 id="q4">Quarter IV — Proceedings deep read and capstone</h2>
+
+<div class="month">
+<h3 id="m10">Month 10 — Multivariate cryptography and polynomial systems</h3>
+<p><span class="label">Goal.</span> Work through the largest cluster in the 2008 proceedings: six papers on
+multivariate maps, attacks, and PRNGs.</p>
+<p><span class="label">Read.</span>
+<a href="assets/PQCrypto%202008/02_square_vinegar.pdf">2</a> (Square-Vinegar),
+<a href="assets/PQCrypto%202008/07_multivariate_pkcs.pdf">7</a> (Rainbow, TTS, IC),
+<a href="assets/PQCrypto%202008/09_rational_mv_cryptanalysis.pdf">9</a> (rational MPKC cryptanalysis),
+<a href="assets/PQCrypto%202008/11_nonlinear_pih.pdf">11</a> (piece-in-hand, with
+<a href="assets/PQCrypto%202008/slides/11_nonlinear_pih.pdf">slides</a>),
+<a href="assets/PQCrypto%202008/13_secure_prngs.pdf">13</a> (PRNGs from polynomial maps),
+<a href="assets/PQCrypto%202008/14_mxl2.pdf">14</a> (MXL2, with
+<a href="assets/PQCrypto%202008/slides/14_mxl2.pdf">slides</a>). Second pass on the slide decks for 11 and 14.</p>
+<p><span class="label">Do.</span> Solve a small system of quadratic equations over GF(2) with a brute-force/XL-style
+script. Write a paper map: for each of the six, "construction" or "attack", and the one assumption it leans on.</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 10 complete</label> — deliverable: paper map + solver code.</p>
+</div>
+
+<div class="month">
+<h3 id="m11">Month 11 — Cross-cutting: side channels and quantum keys</h3>
+<p><span class="label">Goal.</span> Finish the proceedings and learn that security is not only the algebra.</p>
+<p><span class="label">Read.</span>
+<a href="assets/PQCrypto%202008/12_quantum_enc_keys.pdf">Paper 12</a>, quantum encryption keys (with
+<a href="assets/PQCrypto%202008/slides/12_quantum_enc_keys.pdf">slides</a>; arXiv:0808.2869).
+<a href="assets/PQCrypto%202008/15_side_channels_mceliece.pdf">Paper 15</a>, side channels in McEliece (with
+<a href="assets/PQCrypto%202008/slides/15_side_channels_mceliece.pdf">slides</a>).
+Re-read <a href="assets/PQCrypto%202008/03_mceliece_attack_defend.pdf">paper 3</a>. Note the three full texts that do not
+exist free in this index: #4 (Biswas–Sendrier implementation), #5 (Merkle tree traversal), and #8 (Second-Preimage
+Signatures — slides only, read in Month 9) — treat their absence as a gap, not as a topic to skip conceptually; the
+Duan &amp; Li book covers these areas.</p>
+<p><span class="label">Do.</span> Add a deliberate timing leak to your toy decryption and recover the secret from the
+timing differences. Rebuild your Month 7 family table from memory.</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 11 complete</label> — deliverable: 15-minute talk to an imaginary colleague summarising one paper, out loud, no notes.</p>
+</div>
+
+<div class="month">
+<h3 id="m12">Month 12 — Capstone and the 2024 bridge</h3>
+<p><span class="label">Goal.</span> Make the 2008 material connect to the present, and produce one thing you can show.</p>
+<p><span class="label">Read.</span> Duan &amp; Li's implementation / migration chapters.
+The <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203 (ML-KEM)</a>,
+<a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204 (ML-DSA)</a>, and
+<a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205 (SLH-DSA)</a> final standards — verified 200 on
+19 Dec 2026, outside the source index on purpose; the 2008 proceedings predate them by 16 years.
+The <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST PQC project page</a> for status.
+The <a href="https://resources.fortanix.com/post-quantum-cryptography-pqc-readiness-paid">Fortanix readiness guide</a>
+is gated — skim only if you have access.</p>
+<p><span class="label">Do — pick one.</span>
+(a) Implement a toy KEM or signature from papers 6 or 2 and document it;
+(b) reproduce an attack from papers 3, 9, or 14 with small parameters;
+(c) write a migration plan for a small system, using the CIRG / CrowdStrike material and the FIPS names above.</p>
+<p class="check"><label><input type="checkbox" class="prog">Month 12 complete</label> — deliverable: 5–8 page report + code or plan, plus a final closed-book 5-item recall of the whole year.</p>
+</div>
+
+<h2 id="ledger">Resource ledger</h2>
+<div class="tw"><table>
+<thead><tr><th>Resource</th><th>Where</th><th>Used in</th><th>Access note</th></tr></thead>
+<tbody>
+<tr><td>Papers 1, 2, 3, 6, 7, 9–15 (12 PDFs)</td><td><code>PQCrypto 2008/</code> in this folder</td><td>M3, M8–M11</td><td>Local, clickable from the month sections above.</td></tr>
+<tr><td>9 slide decks</td><td><code>PQCrypto 2008/slides/</code></td><td>M8–M11</td><td>Local. Includes slides for paper 8 even though its full text is paywalled.</td></tr>
+<tr><td>Papers 4, 5, 8 full text</td><td>—</td><td>M9–M11 (named as gaps)</td><td>Marked "not found free" in INDEX.html. Slides exist for 8 only.</td></tr>
+<tr><td>Singh, <em>The Code Book</em></td><td><code>P:\pCloud Save</code></td><td>M1</td><td>PDF in library.</td></tr>
+<tr><td>Katz–Lindell, <em>Introduction to Modern Cryptography</em> 2e</td><td><code>P:\pCloud Save</code></td><td>M1–M5</td><td>PDF in library; the proof-heavy spine.</td></tr>
+<tr><td>Aumasson, <em>Serious Cryptography</em> 2e</td><td><code>P:\pCloud Save</code></td><td>M1–M3, M5–M7</td><td>PDF + EPUB in library.</td></tr>
+<tr><td>Wong, <em>Real-World Cryptography</em></td><td><code>P:\pCloud Save</code></td><td>M2, M5, M6</td><td>PDF + EPUB in library.</td></tr>
+<tr><td>Esslinger, <em>CrypTool &amp; SageMath</em></td><td><code>P:\pCloud Save</code></td><td>M1, M4</td><td>PDF in library; pair with the free tools linked below.</td></tr>
+<tr><td>Zheng et al., <em>Modern Cryptography Vol. 2</em></td><td><code>P:\pCloud Save</code></td><td>M4</td><td>PDF in library; free OA copy also listed.</td></tr>
+<tr><td>Bernstein (ed.) et al., <em>Post-Quantum Cryptography</em> 2009</td><td><code>P:\pCloud Save</code></td><td>M7–M8</td><td>Different book from the 2008 proceedings — do not confuse them.</td></tr>
+<tr><td>Duan &amp; Li, <em>Applied Post-Quantum Cryptography</em></td><td><code>P:\pCloud Save</code> + <a href="https://appliedpqc.io/">appliedpqc.io</a></td><td>M7, M9, M11, M12</td><td>Free HTML + PDF online.</td></tr>
+<tr><td>CrypTool / SageMath</td><td><a href="https://www.cryptool.org/en/">cryptool.org</a> / <a href="https://www.sagemath.org/">sagemath.org</a></td><td>M1–M4</td><td>Free, both checked 200.</td></tr>
+<tr><td>CrowdStrike / CIRG / veorq / Fortanix</td><td>Links in INDEX.html</td><td>M6, M12</td><td>Dated 19 Dec 2026; Fortanix is gated.</td></tr>
+<tr><td>NIST FIPS 203/204/205</td><td>csrc.nist.gov</td><td>M12</td><td>Added here to bridge the 16-year gap; checked 200.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="scope">Honest scope</h2>
+<div class="warn">
+<ul>
+<li>This is a self-study reading and practice plan, not a credential or a licence. It gives no accreditation.</li>
+<li>The 2008 proceedings are a historical snapshot. They are excellent for understanding attacks, parameter choices,
+and how the field argues — but they are not the current standard. Month 12 exists for that reason.</li>
+<li>Three full texts (#4, #5, #8) were not found free when INDEX.html was compiled. The plan names them as gaps and
+routes the same concepts through the owned books instead of pretending the papers are available.</li>
+<li>Quantum algorithms appear at the level needed to understand the threat, not as a course in quantum computing.</li>
+<li>Constant-time implementation, side-channel-resistant engineering, and formal proofs are touched in Months 6 and 11
+only. Treat them as the next year's work.</li>
+</ul>
+</div>
+
+<hr>
+<p class="small">Built from <a href="assets/INDEX.html">INDEX.html</a> (same folder). Local PDF links assume this file stays
+beside the <code>PQCrypto 2008</code> folder. External links were checked on 19 Dec 2026; re-check them later.
+<button id="reset" type="button">Reset progress</button></p>
+<script>
+(function () {
+  var key = "crypto-pedagogy-progress-v2";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("input.prog"));
+  function idOf(b) {
+    if (b.getAttribute("data-key")) return b.getAttribute("data-key");
+    var box = b.closest(".month");
+    var h = box && box.querySelector("h3");
+    return h ? h.id : "unknown";
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(key) || "{}");
+    boxes.forEach(function (b) { b.checked = !!saved[idOf(b)]; });
+  } catch (e) {}
+  function save() {
+    var state = {};
+    boxes.forEach(function (b) { state[idOf(b)] = b.checked; });
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+  }
+  boxes.forEach(function (b) { b.addEventListener("change", save); });
+  document.getElementById("reset").addEventListener("click", function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    save();
+  });
+}());
+</script>
+</body>
+</html>

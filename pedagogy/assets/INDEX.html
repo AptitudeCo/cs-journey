@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptography</title>
+<style>
+  :root { --head: #1f3b57; --stripe: #f4f7fa; --border: #d5dde5; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    margin: 2rem auto; max-width: 74rem; padding: 0 1rem;
+    color: #1c1c1c; line-height: 1.45;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; color: var(--head); }
+  h2 { font-size: 1.25rem; color: var(--head); margin-top: 2.2rem;
+       padding-bottom: .2rem; border-bottom: 2px solid var(--head); }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: .92rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .65rem; text-align: left; vertical-align: top; }
+  thead th { background: var(--head); color: #fff; font-weight: 600; }
+  tbody tr:nth-child(even) { background: var(--stripe); }
+  td:first-child { white-space: nowrap; }
+  code { font-family: ui-monospace, Consolas, "Courier New", monospace;
+         background: #eef2f6; padding: 0 .25rem; border-radius: 3px; font-size: .9em; }
+  a { color: #1a5c8a; }
+  .tw { overflow-x: auto; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+  ul { margin-top: .3rem; }
+</style>
+</head>
+<body>
+<h1>Cryptography</h1>
+<h2>PQCrypto 2008</h2>
+<p><strong>Post-Quantum Cryptography — Second International Workshop, PQCrypto 2008</strong>
+Cincinnati, OH, USA, October 17–19, 2008
+Editors: Johannes Buchmann, Jintai Ding
+Proceedings: Springer LNCS 5299 — DOI 10.1007/978-3-540-88403-3
+Springer page: <a href="https://link.springer.com/book/10.1007/978-3-540-88403-3">https://link.springer.com/book/10.1007/978-3-540-88403-3</a></p>
+<p>Files are freely available author preprints / open-access copies (IACR ePrint,
+arXiv, institutional archives, author homepages) plus the workshop's publicly
+archived slide decks. Published LNCS versions may differ slightly.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Title</th>
+<th>Authors</th>
+<th>Pages</th>
+<th>Full text</th>
+<th>Slides</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A New Efficient Threshold Ring Signature Scheme Based on Coding Theory</td>
+<td>C. Aguilar Melchor, P.-L. Cayrel, P. Gaborit</td>
+<td>1–16</td>
+<td>PQCrypto 2008/01_threshold_ring_sig.pdf</td>
+<td>PQCrypto 2008/slides/01_threshold_ring_sig.pdf</td>
+<td><a href="https://www.lirmm.fr/~laguillaum/CBTRS.pdf">https://www.lirmm.fr/~laguillaum/CBTRS.pdf</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Square-Vinegar Signature Scheme</td>
+<td>J. Baena, C. Clough, J. Ding</td>
+<td>17–30</td>
+<td>PQCrypto 2008/02_square_vinegar.pdf</td>
+<td>—</td>
+<td><a href="https://archive.ymsc.tsinghua.edu.cn/pacm_download/672/12611-dingjt-c18.pdf">https://archive.ymsc.tsinghua.edu.cn/pacm_download/672/12611-dingjt-c18.pdf</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Attacking and Defending the McEliece Cryptosystem</td>
+<td>D. J. Bernstein, T. Lange, C. Peters</td>
+<td>31–46</td>
+<td>PQCrypto 2008/03_mceliece_attack_defend.pdf</td>
+<td>PQCrypto 2008/slides/03_mceliece_attack_defend.pdf</td>
+<td><a href="https://cr.yp.to/codes/mceliece-20080807.pdf">https://cr.yp.to/codes/mceliece-20080807.pdf</a> (also ePrint 2008/318)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>McEliece Cryptosystem Implementation: Theory and Practice</td>
+<td>B. Biswas, N. Sendrier</td>
+<td>47–62</td>
+<td><strong>not found free</strong></td>
+<td>—</td>
+<td>paywalled (Springer)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Merkle Tree Traversal Revisited</td>
+<td>J. Buchmann, E. Dahmen, M. Schneider</td>
+<td>63–78</td>
+<td><strong>not found free</strong></td>
+<td>—</td>
+<td>paywalled (Springer)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Explicit Hard Instances of the Shortest Vector Problem</td>
+<td>J. Buchmann, R. Lindner, M. Rückert</td>
+<td>79–94</td>
+<td>PQCrypto 2008/06_shortest_vector.pdf</td>
+<td>PQCrypto 2008/slides/06_shortest_vector.pdf</td>
+<td>ePrint 2008/333</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Practical-Sized Instances of Multivariate PKCs: Rainbow, TTS, and ℓIC-Derivatives</td>
+<td>A. I.-T. Chen, C.-H. O. Chen, M.-S. Chen, C.-M. Cheng, B.-Y. Yang</td>
+<td>95–108</td>
+<td>PQCrypto 2008/07_multivariate_pkcs.pdf</td>
+<td>—</td>
+<td><a href="https://troll.iis.sinica.edu.tw/by-publ/recent/mpkc-impl.pdf">https://troll.iis.sinica.edu.tw/by-publ/recent/mpkc-impl.pdf</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Digital Signatures Out of Second-Preimage Resistant Hash Functions</td>
+<td>E. Dahmen, K. Okeya, T. Takagi, C. Vuillaume</td>
+<td>109–123</td>
+<td><strong>not found free</strong></td>
+<td>PQCrypto 2008/slides/08_second_preimage_sigs.pdf</td>
+<td>paywalled (Springer)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Cryptanalysis of Rational Multivariate Public Key Cryptosystems</td>
+<td>J. Ding, J. Wagner</td>
+<td>124–136</td>
+<td>PQCrypto 2008/09_rational_mv_cryptanalysis.pdf</td>
+<td>—</td>
+<td><a href="https://archive.ymsc.tsinghua.edu.cn/pacm_download/672/12610-dingjt-c17.pdf">https://archive.ymsc.tsinghua.edu.cn/pacm_download/672/12610-dingjt-c17.pdf</a> (also ePrint 2007/367)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Syndrome Based Collision Resistant Hashing</td>
+<td>M. Finiasz</td>
+<td>137–147</td>
+<td>PQCrypto 2008/10_syndrome_hashing.pdf</td>
+<td>PQCrypto 2008/slides/10_syndrome_hashing.pdf</td>
+<td><a href="https://finiasz.net/research/2008/finiasz-pqcrypto08.pdf">https://finiasz.net/research/2008/finiasz-pqcrypto08.pdf</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Nonlinear Piece In Hand Perturbation Vector Method for Enhancing Security of Multivariate Public Key Cryptosystems</td>
+<td>R. Fujita, K. Tadaki, S. Tsujii</td>
+<td>148–164</td>
+<td>PQCrypto 2008/11_nonlinear_pih.pdf</td>
+<td>PQCrypto 2008/slides/11_nonlinear_pih.pdf</td>
+<td>ePrint 2008/298</td>
+</tr>
+<tr>
+<td>12</td>
+<td>On the Power of Quantum Encryption Keys</td>
+<td>A. Kawachi, C. Portmann</td>
+<td>165–180</td>
+<td>PQCrypto 2008/12_quantum_enc_keys.pdf</td>
+<td>PQCrypto 2008/slides/12_quantum_enc_keys.pdf</td>
+<td>arXiv:0808.2869</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Secure PRNGs from Specialized Polynomial Maps over Any F_q</td>
+<td>F.-H. Liu, C.-J. Lu, B.-Y. Yang</td>
+<td>181–202</td>
+<td>PQCrypto 2008/13_secure_prngs.pdf</td>
+<td>—</td>
+<td><a href="https://troll.iis.sinica.edu.tw/by-publ/recent/sps-revise.pdf">https://troll.iis.sinica.edu.tw/by-publ/recent/sps-revise.pdf</a> (also ePrint 2007/405)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>MXL2: Solving Polynomial Equations over GF(2) Using an Improved Mutant Strategy</td>
+<td>M. S. E. Mohamed, W. S. A. E. Mohamed, J. Ding, J. Buchmann</td>
+<td>203–215</td>
+<td>PQCrypto 2008/14_mxl2.pdf</td>
+<td>PQCrypto 2008/slides/14_mxl2.pdf</td>
+<td><a href="https://download.mmag.hrz.tu-darmstadt.de/media/FB20/Dekanat/Publikationen/CDC/MXL2.pdf">https://download.mmag.hrz.tu-darmstadt.de/media/FB20/Dekanat/Publikationen/CDC/MXL2.pdf</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Side Channels in the McEliece PKC</td>
+<td>F. Strenzke, E. Tews, H. G. Molter, R. Overbeck, A. Shoufan</td>
+<td>216–229</td>
+<td>PQCrypto 2008/15_side_channels_mceliece.pdf</td>
+<td>PQCrypto 2008/slides/15_side_channels_mceliece.pdf</td>
+<td>author copy (Strenzke) — <a href="https://www.datenzone.de/blog/wp-content/uploads/2016/06/Side-Channels-in-the-McEliece-PKC.pdf">https://www.datenzone.de/blog/wp-content/uploads/2016/06/Side-Channels-in-the-McEliece-PKC.pdf</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Folder: PQCrypto 2008/slides/` (9 slide decks).</p>
+<p>Notes:</p>
+<ul>
+<li>12 full-text PDFs, 9 slide decks. Missing full text: #4, #5, #8.</li>
+<li>Slides come from the archived official workshop program page (captured 2014-10-19):
+  <a href="https://web.archive.org/web/20141019152511/http://math.uc.edu/~aac/pqcrypto2008/program.html">https://web.archive.org/web/20141019152511/http://math.uc.edu/~aac/pqcrypto2008/program.html</a></li>
+</ul>
+<hr>
+<h2>Reference Books</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Author</th>
+<th>Title</th>
+<th>Year / Publisher</th>
+<th>Free legal copy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Aumasson, Jean-Philippe</td>
+<td>Serious Cryptography, 2nd Edition: A Practical Introduction to Modern Encryption</td>
+<td>No Starch Press, 2024</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bernstein, Daniel J. (ed., with Buchmann &amp; Dahmen)</td>
+<td>Post-Quantum Cryptography</td>
+<td>Springer, 2009</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Duan, Stephen &amp; Wei Li</td>
+<td>Applied Post-Quantum Cryptography (2026 LaTeX manuscript)</td>
+<td>—</td>
+<td><a href="https://appliedpqc.io/">https://appliedpqc.io/</a> (HTML + PDF)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Esslinger, Bernhard</td>
+<td>Learning and Experiencing Cryptography with CrypTool and SageMath</td>
+<td>Artech House, 2023</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Katz, Jonathan &amp; Yehuda Lindell</td>
+<td>Introduction to Modern Cryptography, Second Edition</td>
+<td>CRC Press, 2014</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Singh, Simon</td>
+<td>The Code Book: How to Make It, Break It, Hack It, Crack It</td>
+<td>1999</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Wong, David</td>
+<td>Real-World Cryptography</td>
+<td>Manning, 2021</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Zheng, Zhiyong, Kun Tian &amp; Fengxia Liu</td>
+<td>Modern Cryptography Volume 2: A Classical Introduction to Informational and Mathematical Principle</td>
+<td>Springer, 2023</td>
+<td><a href="https://library.oapen.org/handle/20.500.12657/60195">https://library.oapen.org/handle/20.500.12657/60195</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Files in <code>P:\pCloud Save</code>:</p>
+<ul>
+<li>Aumasson - Serious Cryptography, 2nd Edition - A Practical Introduction to Modern Encryption.epub</li>
+<li>Aumasson - Serious Cryptography, 2nd Edition - A Practical Introduction to Modern Encryption.pdf</li>
+<li>Bernstein - Post-Quantum Cryptography.pdf</li>
+<li>Duan - Applied Post-Quantum Cryptography.pdf</li>
+<li>Esslinger - Learning and Experiencing Cryptography with CrypTool and SageMath.pdf</li>
+<li>Katz - Introduction to Modern Cryptography, Second Edition.pdf</li>
+<li>Singh - The Code Book - How to Make It, Break It, Hack It, Crack It.pdf</li>
+<li>Wong - Real-World Cryptography.epub</li>
+<li>Wong - Real-World Cryptography.pdf</li>
+<li>Zheng - Modern Cryptography Volume 2 - A Classical Introduction to Informational and Mathematical Principle.pdf</li>
+</ul>
+<p>Notes:</p>
+<ul>
+<li>Bernstein, Buchmann &amp; Dahmen, <em>Post-Quantum Cryptography</em> (Springer 2009) is a
+  different book from the PQCrypto 2008 LNCS 5299 proceedings above (Buchmann &amp; Ding).</li>
+<li>Aumasson's 2nd ed. exists as EPUB + PDF, Wong as EPUB + PDF.</li>
+<li>crypto-books.html's caption says "9 files"; pCloud currently holds 10 (Aumasson EPUB added).</li>
+</ul>
+<hr>
+<h2>Links</h2>
+<p>From links.txt (all dated Dec. 19 2026).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Title</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preparing for Post-Quantum Cryptography — CrowdStrike</td>
+<td><a href="https://www.crowdstrike.com/">https://www.crowdstrike.com/</a></td>
+</tr>
+<tr>
+<td>Cryptography Incident Review Group</td>
+<td><a href="https://cirg.org/">https://cirg.org/</a></td>
+</tr>
+<tr>
+<td>veorq (Jean-Philippe Aumasson)</td>
+<td><a href="https://github.com/veorq">https://github.com/veorq</a></td>
+</tr>
+<tr>
+<td>Post-Quantum Cryptography (PQC) Readiness Guide — Fortanix (gated download)</td>
+<td><a href="https://resources.fortanix.com/post-quantum-cryptography-pqc-readiness-paid">https://resources.fortanix.com/post-quantum-cryptography-pqc-readiness-paid</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Companion links for Bernhard Esslinger's <em>Learning and Experiencing Cryptography
+with CrypTool and SageMath</em> (see Reference Books #4).</p>
+<div class="tw"><table>
+<tbody>
+<tr>
+<td>CrypTool — free crypto e-learning software</td>
+<td><a href="https://www.cryptool.org/en/">https://www.cryptool.org/en/</a></td>
+</tr>
+<tr>
+<td>SageMath — open-source mathematics software</td>
+<td><a href="https://www.sagemath.org/">https://www.sagemath.org/</a></td>
+</tr>
+</tbody>
+</table></div>
+</body>
+</html>
