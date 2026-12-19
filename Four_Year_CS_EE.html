@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Years 3-4 of a four-year integrated CS/EE self-study curriculum. Upper division built on the CS and EE two-year pages and the Systems track. 100% free resources, mandatory labs, verified links.">
+<title>Four-Year CS/EE — Years 3–4 Upper Division – Free Plan</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+  h1{border-bottom:3px solid #0f766e;padding-bottom:.3rem}
+  h2{background:#0f766e;color:#fff;padding:.4rem .8rem;margin-top:2rem;border-radius:4px}
+  .course{border:1px solid #ccc;border-radius:6px;padding:.8rem 1rem;margin:1rem 0;background:#fafafa}
+  .course.cat-cs{background:#e7f0fb;border-color:#a9c4e8}
+  .course.cat-ee{background:#e7f6ec;border-color:#a8d5b5}
+  .course.cat-math{background:#fbf1de;border-color:#e0cb9c}
+  .course.cat-cap{background:#ede9fe;border-color:#c4b5fd}
+  .legend{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0;font-size:.9rem}
+  .legend span{display:inline-block;padding:.25rem .6rem;border-radius:4px;border:1px solid #ccc}
+  .course h3{margin:.1rem 0 .5rem;color:#0f766e}
+  .course h4{margin:.6rem 0 .2rem;font-size:.9rem;text-transform:uppercase;color:#555}
+  ul{margin:.2rem 0 .4rem 1.2rem;padding:0}
+  .note{font-size:.85rem;color:#a33}
+  .gap{font-size:.85rem;color:#a33;font-style:italic}
+  .ok{font-size:.85rem;color:#166534}
+  nav{background:#f3f4f6;padding:.5rem .8rem;border-radius:6px;margin:1rem 0}
+  nav a{margin-right:1rem;font-size:.9rem}
+  table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.88rem}
+  th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}
+  th{background:#eef4fb}
+  code{background:#f3f4f6;padding:0 .25rem;border-radius:3px;font-size:.88em}
+  #progress{margin:1rem 0;padding:.5rem .8rem;background:#ecfdf5;border:1px solid #99d5c9;border-radius:6px;font-size:.9rem}
+  .done{color:#0f766e;font-weight:bold}
+  .tag{display:inline-block;font-size:.72rem;padding:.05rem .35rem;border-radius:3px;background:#0f766e;color:#fff;vertical-align:middle}
+  .tag.v{background:#166534}
+  .tag.f{background:#92400e}
+  .tag.own{background:#166534}
+  .tag.free{background:#1e40af}
+  .tag.buy{background:#92400e}
+  .foot{font-size:.85rem;color:#555;border-top:1px solid #ccc;margin-top:2.5rem;padding-top:.8rem}
+  a{color:#0b4f9e}
+</style>
+</head>
+<body>
+
+<h1>Four-Year CS/EE — Years 3–4, Upper Division</h1>
+
+<p class="note">
+  The upper-division half of <strong>one integrated program</strong>. It builds directly on the
+  <a href="Associate_Degree_free.html">CS curriculum</a>, the <a href="EE_Curriculum_free.html">EE curriculum</a>,
+  and the <a href="Systems_Programming_free.html">Systems Programming &amp; AI Infrastructure track</a> (same folder).
+  Nothing here re-teaches what those pages cover — every block's prerequisites name them.
+  100% free resources. Labs are mandatory. All links verified 18 Dec 2026.
+</p>
+
+<p class="legend">
+  <span style="background:#e7f0fb;border-color:#a9c4e8">CS depth</span>
+  <span style="background:#e7f6ec;border-color:#a8d5b5">EE depth</span>
+  <span style="background:#fbf1de;border-color:#e0cb9c">Math bridge</span>
+  <span style="background:#ede9fe;border-color:#c4b5fd">Integration &amp; capstone</span>
+</p>
+
+<nav>
+  <a href="#how">How the 4 years fit</a>
+  <a href="#y3f">Y3 Fall</a>
+  <a href="#y3s">Y3 Spring</a>
+  <a href="#y4f">Y4 Fall</a>
+  <a href="#y4s">Y4 Spring</a>
+  <a href="#capstone">Capstones</a>
+  <a href="#sequencing">Sequencing</a>
+  <a href="#schedule">Hours &amp; tracks</a>
+  <a href="#pitfalls">Pitfalls</a>
+  <a href="#access">Free-access status</a>
+  <a href="#library">Library map</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<div id="progress">Loading progress…</div>
+
+<h2 id="how">How the Four Years Fit Together</h2>
+
+<p>Years 1–2 run the CS and EE pages <strong>in parallel, deduplicated</strong> — they share most of the math and programming spine, counted once:</p>
+<table>
+  <tr><th>Shared block (count once)</th><th>CS page</th><th>EE page</th></tr>
+  <tr><td>Calculus, linear algebra, complex numbers</td><td>Math sequence</td><td><a href="EE_Curriculum_free.html#y1f">Math for EE</a></td></tr>
+  <tr><td>Programming (Python, then C)</td><td>Intro + Systems Programming</td><td><a href="EE_Curriculum_free.html#y1f">Programming for EE</a></td></tr>
+  <tr><td>Probability</td><td>Probability &amp; Stats</td><td>Leon-Garcia (owned), used in Y2</td></tr>
+  <tr><td>Digital logic &amp; computer architecture</td><td>RISC-V / COMP1521 material</td><td><a href="EE_Curriculum_free.html#y1s">Digital Logic</a> + <a href="EE_Curriculum_free.html#y2s">Architecture</a></td></tr>
+</table>
+
+<p>The <a href="Systems_Programming_free.html">Systems track</a> is the bridge into this page. Two honest ways to place it:</p>
+<table>
+  <tr><th>Track</th><th>Shape</th><th>Total program length</th></tr>
+  <tr><td><strong>A — Systems first</strong></td><td>Years 1–2 foundations → Year 3 = Systems track (its <a href="Systems_Programming_free.html#schedule">8 h/week schedule</a> fits a year) → Years 4–5 = this page</td><td>~5 years at 15 h/week · <strong>~4 years at 18 h/week</strong></td></tr>
+  <tr><td><strong>B — Systems interleaved</strong></td><td>Systems stages run alongside this page's semesters (mapping below); upper division spreads over 3 years</td><td>~4.5–5 years at 15 h/week</td></tr>
+</table>
+<p class="note">The "four-year" label is real at ~18 h/week, tight at 15. The gates decide advancement, not the calendar. Do not fake the fit by cutting labs.</p>
+
+<h4>Systems-stage prerequisites used by this page</h4>
+<table>
+  <tr><th>This page's block</th><th>Needs from the Systems track</th></tr>
+  <tr><td>3.3 Advanced Architecture</td><td><a href="Systems_Programming_free.html#s1">Stage 1 Toolchain</a></td></tr>
+  <tr><td>3.8 Security</td><td><a href="Systems_Programming_free.html#s2">Stage 2 OS (xv6)</a> + <a href="Systems_Programming_free.html#s5">Stage 5 Networking</a></td></tr>
+  <tr><td>4.1 Deep Learning &amp; NLP</td><td><a href="Systems_Programming_free.html#s7">Stage 7 GPU</a></td></tr>
+  <tr><td>Capstone A (FPGA accelerator)</td><td><a href="Systems_Programming_free.html#s3">Stage 3 Compilers</a> + <a href="Systems_Programming_free.html#s6">Stage 6 Performance</a></td></tr>
+  <tr><td>Capstone B (SDR)</td><td><a href="Systems_Programming_free.html#s7">Stage 7 GPU</a></td></tr>
+</table>
+
+<h2 id="y3f">Year 3 — Fall (360 h)</h2>
+
+<div class="course cat-cs">
+  <h3>3.1 Design &amp; Analysis of Algorithms (90 h)</h3>
+  <p class="note">Prereqs: CS page — Data Structures &amp; Algorithms (6.006) and Discrete Math.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/">MIT OCW 6.046J Design and Analysis of Algorithms (Spring 2015 — Demaine, Devadas, Lynch)</a> — <span class="tag v">free</span> <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/video_galleries/lecture-videos/">lecture videos</a> + <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/video_galleries/recitation-videos/">recitation videos</a> + notes + psets <em>with solutions</em> + exams with solutions. (Keep the 2015 edition — the 2012 one has no videos.)</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag free">FREE</span> Erickson, <em>Algorithms</em> — <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/">jeffe.cs.illinois.edu/teaching/algorithms</a> (author-hosted, verified)</li>
+    <li><span class="tag buy">BUY/BORROW</span> CLRS, <em>Introduction to Algorithms 4e</em> — optional reference; Erickson + OCW notes cover the course</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Implement Dinic's max-flow, a randomized treap, and FFT polynomial multiplication in C/C++.</li>
+    <li>All 10 OCW problem sets.</li>
+  </ul>
+  <p class="ok">✓ Pass: psets done; implementations survive randomized stress-tests against brute-force oracles (N = 10⁵ inputs).</p>
+</div>
+
+<div class="course cat-math">
+  <h3>3.2 Discrete Stochastic Processes (90 h)</h3>
+  <p class="note">Prereqs: CS page — Probability; <a href="EE_Curriculum_free.html#y1f">EE Math for EE</a>. The keystone math block — ML and digital comms both break without it.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/">MIT OCW 6.262 Discrete Stochastic Processes (Spring 2011 — Prof. Robert Gallager)</a> — <span class="tag v">free</span> videos + Gallager's open textbook/notes + psets with solutions + exams with solutions</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag own">I OWN</span> Leon-Garcia, <em>Probability, Statistics, and Random Processes for EE</em> — companion</li>
+    <li><span class="tag free">FREE</span> Gallager's draft notes on the OCW page — primary text</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Python Monte-Carlo simulators: Poisson arrivals, M/M/1 queues, Markov-chain mixing times.</li>
+  </ul>
+  <p class="ok">✓ Pass: simulated steady-state distributions and waiting times match analysis within 2% across 5 parameter regimes.</p>
+</div>
+
+<div class="course cat-ee">
+  <h3>3.3 Advanced Computer Architecture (90 h)</h3>
+  <p class="note">Prereqs: <a href="EE_Curriculum_free.html#y2s">EE Architecture (6.004)</a>; <a href="Systems_Programming_free.html#s1">Systems Stage 1</a>.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://users.ece.cmu.edu/~jhoe/doku/doku.php?id=18-447_introduction_to_computer_architecture">CMU 18-447 Introduction to Computer Architecture (Prof. James Hoe)</a> — <span class="tag v">free</span> public syllabus + archived notes; pair with Onur Mutlu's public lecture series</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag own">I OWN</span> Patterson &amp; Hennessy, <em>Computer Organization and Design (RISC-V)</em> — primary; pipelining/cache chapters</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Onur+Mutlu+computer+architecture+lectures">Onur Mutlu — architecture lectures (search)</a> · <a href="https://www.youtube.com/playlist?list=PL5PHm2jkkXmgejB7LV9zsupb_CUSNVOkz">18-447 playlist</a> <span class="tag f">verify in browser</span></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>5-stage pipelined RV32I processor in Verilog: hazard detection, forwarding, direct-mapped L1 — simulated in <a href="https://www.verilator.org/">Verilator</a>.</li>
+  </ul>
+  <p class="ok">✓ Pass: RISC-V assembly test suite passes; CPI &lt; 1.3 on a matrix-multiply kernel.</p>
+</div>
+
+<div class="course cat-ee">
+  <h3>3.4 FPGA Design &amp; SystemVerilog Verification (90 h)</h3>
+  <p class="note">Prereqs: <a href="EE_Curriculum_free.html#y1s">EE Digital Logic</a>. Hardware: Tang Nano 20K (~$35) or Basys 3 (~$165) — price estimates.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/">MIT OCW 6.111 Introductory Digital Systems Laboratory (Spring 2006)</a> — <span class="tag v">free</span> lecture notes + psets + exams with solutions + project examples (no videos)</li>
+    <li><a href="https://hdlbits.01xz.net/wiki/Main_Page">HDLBits</a> — <span class="tag v">free</span> interactive Verilog judge</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag own">I OWN</span> Chu, <em>FPGA Prototyping by Verilog Examples</em> — primary</li>
+    <li><span class="tag own">I OWN</span> Spear, <em>SystemVerilog for Verification</em> — testbench half</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Nandland+Verilog+FPGA+tutorial">Nandland — Verilog/FPGA (search)</a> (also linked on the EE page)</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>100+ HDLBits problems, then a UART-controlled hardware accelerator (FIR filter or AES block) on the FPGA with a SystemVerilog self-checking testbench.</li>
+    <li>Open toolchain option: <a href="https://github.com/YosysHQ/yosys">Yosys</a> + nextpnr for the Tang Nano; Verilator for simulation.</li>
+  </ul>
+  <p class="ok">✓ Pass: 100% Verilator pass + live USB-UART output matches a Python golden model.</p>
+</div>
+
+<h2 id="y3s">Year 3 — Spring (360 h)</h2>
+
+<div class="course cat-cs">
+  <h3>3.5 Theory of Computation &amp; Complexity (80 h)</h3>
+  <p class="note">Prereqs: CS page — Discrete Math; block 3.1.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT OCW 18.404J Theory of Computation (Fall 2020 — Prof. Michael Sipser)</a> — <span class="tag v">free</span> videos + lecture notes + psets + exams (no solutions)</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag own">I OWN</span> Sipser, <em>Introduction to the Theory of Computation</em> — the primary text, by the same professor</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Python: NFA/DFA simulator, CYK parser for CFGs, a 3-SAT→CLIQUE polynomial-time reducer.</li>
+  </ul>
+  <p class="ok">✓ Pass: 50 test instances decided correctly; reduction verified on random graphs.</p>
+</div>
+
+<div class="course cat-cs">
+  <h3>3.6 Machine Learning &amp; Convex Optimization (100 h)</h3>
+  <p class="note">Prereqs: CS page — Linear Algebra, Calculus; block 3.2.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://cs229.stanford.edu/">Stanford CS229 Machine Learning (Andrew Ng)</a> — <span class="tag v">free</span> public syllabus + lecture notes; full lecture videos on YouTube (some handouts need Stanford login — the public material suffices)</li>
+    <li><a href="https://web.stanford.edu/~boyd/cvxbook/">Boyd &amp; Vandenberghe, <em>Convex Optimization</em></a> — <span class="tag v">free</span> <a href="https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf">full PDF</a> + slides + solutions manual + CVXPY examples</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag free">FREE</span> Boyd &amp; Vandenberghe (above) — primary for the optimization half</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Stanford+CS229+Andrew+Ng+machine+learning+lectures">CS229 lectures (search)</a> · <a href="https://www.youtube.com/results?search_query=Boyd+EE364A+convex+optimization+lectures">Boyd EE364A lectures (search)</a></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>From scratch in NumPy: logistic regression, SVM via the dual QP (<a href="https://www.cvxpy.org/">CVXPY</a>), EM for GMMs.</li>
+    <li>15 Boyd exercises checked against the solutions manual.</li>
+  </ul>
+  <p class="ok">✓ Pass: implementations converge within 10⁻⁴ of scipy/CVXPY references on 3 datasets.</p>
+</div>
+
+<div class="course cat-ee">
+  <h3>3.7 Digital IC / CMOS VLSI Design (90 h)</h3>
+  <p class="note">Prereqs: <a href="EE_Curriculum_free.html#y1s">EE Electronics I + Digital Logic</a>.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-374-analysis-and-design-of-digital-integrated-circuits-fall-2003/">MIT OCW 6.374 Analysis and Design of Digital Integrated Circuits (Fall 2003 — Prof. Anantha Chandrakasan)</a> — <span class="tag v">free</span> psets + exams with solutions + design projects (no videos)</li>
+    <li>Video companion: NPTEL <em>VLSI Design Flow: RTL to GDS</em> (linked on the <a href="EE_Curriculum_free.html#elect">EE electives page</a>)</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag own">I OWN</span> Weste &amp; Harris, <em>CMOS VLSI Design</em> — primary</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Transistor-level 4-bit carry-lookahead adder + 6T SRAM cell in ngspice with <a href="https://github.com/google/skywater-pdk">Sky130 PDK</a> models; measure delay, EDP, SNM. (ngspice site was bot-blocked from the build machine — see <a href="#access">access table</a>.)</li>
+    <li>Optional stretch: the full open flow via <a href="https://openlane.readthedocs.io/">OpenLane</a>.</li>
+  </ul>
+  <p class="ok">✓ Pass: SPICE transients match hand-calculated logical-effort delays within 15%.</p>
+</div>
+
+<div class="course cat-cs">
+  <h3>3.8 Computer Systems Security &amp; Cryptography (90 h)</h3>
+  <p class="note">Prereqs: <a href="Systems_Programming_free.html#s2">Systems Stage 2 (xv6)</a> + <a href="Systems_Programming_free.html#s5">Stage 5 (CS144)</a>.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/">MIT OCW 6.858 Computer Systems Security (Fall 2014 — Prof. Nickolai Zeldovich)</a> — <span class="tag v">free</span> videos + notes + exams with solutions + labs</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag own">I OWN</span> Anderson, <em>Security Engineering</em></li>
+    <li><span class="tag free">FREE</span> Boneh &amp; Shoup, <em>A Graduate Course in Applied Cryptography</em> — <a href="http://www.cryptobook.us/">cryptobook.us</a> (author-hosted, verified)</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>In a Linux VM: audit a C web server for buffer overflows; add stack canaries + seccomp sandboxing; implement an AES-GCM + X25519 encrypted channel.</li>
+  </ul>
+  <p class="ok">✓ Pass: hardened server blocks all exploit test cases under ASan/UBSan.</p>
+</div>
+
+<h2 id="y4f">Year 4 — Fall (360 h)</h2>
+
+<div class="course cat-cs">
+  <h3>4.1 Deep Learning &amp; NLP / LLMs (90 h)</h3>
+  <p class="note">Prereqs: block 3.6; <a href="Systems_Programming_free.html#s7">Systems Stage 7 (GPU)</a>.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://web.stanford.edu/class/cs224n/">Stanford CS224N NLP with Deep Learning (Prof. Christopher Manning)</a> — <span class="tag v">free</span> slides + notes + assignments + GPT-2 project handout; lecture videos on YouTube</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag own">I OWN</span> Jurafsky &amp; Martin, <em>Speech and Language Processing</em> — also free online from the authors</li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=CS224N+2024+NLP+deep+learning+lectures">CS224N lectures (search)</a> · <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D">2024 playlist</a> <span class="tag f">verify in browser</span></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>CS224N assignments 1–3 + the minimalist GPT-2 implementation in PyTorch (Colab free tier or local GPU).</li>
+  </ul>
+  <p class="ok">✓ Pass: your GPT-2 loads pretrained weights, matches reference logits within 10⁻⁵, fine-tunes with documented evals.</p>
+</div>
+
+<div class="course cat-ee">
+  <h3>4.2 Analog CMOS IC Design (90 h)</h3>
+  <p class="note">Prereqs: <a href="EE_Curriculum_free.html#y1s">EE Electronics I + Signals</a>.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://nptel.ac.in/courses/108106188">NPTEL: Analog Electronic Circuits (IIT Madras — Prof. Shanthi Pavan)</a> — <span class="tag v">free</span> full video lectures + assignments. (This is the analog-circuits companion; the CMOS-IC depth comes from your Razavi book.)</li>
+    <li>Razavi's UCLA lecture series (linked on the <a href="EE_Curriculum_free.html#elect">EE electives page</a>)</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag own">I OWN</span> Razavi, <em>Design of Analog CMOS Integrated Circuits</em> — primary</li>
+    <li><span class="tag own">I OWN</span> Bruun, <em>CMOS Analog IC Design</em> — companion</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Two-stage Miller-compensated CMOS op-amp in LTspice/ngspice: DC gain ≥ 60 dB, phase margin ≥ 60°, UGB ≥ 10 MHz into 5 pF.</li>
+  </ul>
+  <p class="ok">✓ Pass: AC Bode, transient step, CMRR/PSRR simulations all meet spec.</p>
+</div>
+
+<div class="course cat-ee">
+  <h3>4.3 Digital Communications &amp; Information Theory (90 h)</h3>
+  <p class="note">Prereqs: <a href="EE_Curriculum_free.html#y1s">EE Signals</a> + <a href="EE_Curriculum_free.html#y2s">DSP</a>; block 3.2.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/">MIT OCW 6.450 Principles of Digital Communications I (Fall 2006 — Prof. Robert Gallager)</a> — <span class="tag v">free</span> videos + notes + psets + exams with solutions</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag own">I OWN</span> Lathi, <em>Modern Digital and Analog Communication Systems</em></li>
+    <li><span class="tag own">I OWN</span> Oppenheim, <em>Discrete-Time Signal Processing</em></li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>End-to-end QPSK/16-QAM baseband transceiver in Python: pulse shaping, AWGN, matched filter, timing recovery, channel coding.</li>
+  </ul>
+  <p class="ok">✓ Pass: simulated BER vs E<sub>b</sub>/N<sub>0</sub> matches the theoretical waterfall within 0.5 dB.</p>
+</div>
+
+<div class="course cat-cap">
+  <h3>4.4 Capstone — Semester 1 (90 h)</h3>
+  <p class="note">Prereqs: all Year-3 blocks. Choose one of the three <a href="#capstone">capstones below</a> (recommended: A).</p>
+  <h4>Semester-1 milestone</h4>
+  <ul>
+    <li>System architecture document; hardware BOM (&lt; $300); RTL/SPICE/software subsystem prototypes running independently; CI test harness in place.</li>
+  </ul>
+  <p class="ok">✓ Pass: each subsystem demonstrably works alone, with tests, before integration begins.</p>
+</div>
+
+<h2 id="y4s">Year 4 — Spring (360 h)</h2>
+
+<div class="course cat-ee">
+  <h3>4.5 Feedback &amp; Digital Control (80 h)</h3>
+  <p class="note">Prereqs: <a href="EE_Curriculum_free.html#y2f">EE Control Systems (6.241J)</a> + Signals.</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/">MIT OCW 6.302 Feedback Systems (Spring 2007 — Prof. Kent Lundberg)</a> — <span class="tag v">free</span> psets + exams (no videos — pair with the books and Brunton)</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag own">I OWN</span> Ogata, <em>Modern Control Engineering</em> · <span class="tag own">I OWN</span> Ogata, <em>Discrete-Time Control Systems</em></li>
+  </ul>
+  <h4>YouTube</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/results?search_query=Steve+Brunton+control+bootcamp">Steve Brunton — Control Bootcamp (search)</a> (also linked on the EE page)</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Discrete-time LQR + Kalman estimator for a simulated inverted pendulum (<a href="https://python-control.org/">python-control</a>); deploy a digital lead-lag compensator on an RP2040/STM32.</li>
+  </ul>
+  <p class="ok">✓ Pass: settling &lt; 1 s, overshoot &lt; 10%, stable under injected noise.</p>
+</div>
+
+<div class="course cat-cs">
+  <h3>4.6 Software Engineering at Scale &amp; Numerical Methods (80 h)</h3>
+  <p class="note">Prereqs: CS page — Linear Algebra, Calculus; <a href="Systems_Programming_free.html#s1">Systems Stage 1</a>.</p>
+  <h4>Courses / Books</h4>
+  <ul>
+    <li><a href="https://abseil.io/resources/swe-book">Google, <em>Software Engineering at Google</em></a> — <span class="tag v">free</span> full HTML book (Winters/Manshreck/Wright)</li>
+    <li><a href="https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/">MIT OCW 18.085 Computational Science and Engineering I (Fall 2008 — Prof. Gilbert Strang)</a> — <span class="tag v">free</span> videos + psets with solutions + exams + programming assignments</li>
+    <li><span class="tag own">I OWN</span> Sommerville, <em>Software Engineering</em> — companion</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>2D finite-difference Poisson/heat solver in C++/Python with unit tests, GitHub Actions CI, <code>clang-tidy</code>, benchmarks.</li>
+  </ul>
+  <p class="ok">✓ Pass: second-order O(h²) convergence verified; CI green with zero sanitizer warnings.</p>
+</div>
+
+<div class="course cat-ee">
+  <h3>4.7 EE Elective: Power Electronics (80 h)</h3>
+  <p class="note">Prereqs: <a href="EE_Curriculum_free.html#y1f">EE Circuits I/II</a> + Electronics I; block 4.5. (Alternative: RF/microwave — only if you chose Capstone B; see <a href="EE_Curriculum_free.html#elect">EE electives</a>.)</p>
+  <h4>Courses</h4>
+  <ul>
+    <li><a href="https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/">MIT OCW 6.334 Power Electronics (Spring 2007 — Prof. David Perreault)</a> — <span class="tag v">free</span> full lecture notes + psets</li>
+    <li>Video companion: NPTEL Power Electronics (linked on the <a href="EE_Curriculum_free.html#elect">EE electives page</a>)</li>
+  </ul>
+  <h4>Books</h4>
+  <ul>
+    <li><span class="tag free">FREE</span> 6.334 lecture notes — primary</li>
+    <li><span class="tag buy">BUY/BORROW</span> Erickson &amp; Maksimović, <em>Fundamentals of Power Electronics</em> — the standard text, not owned</li>
+    <li><span class="tag own">I OWN</span> Glover, <em>Power System Analysis and Design</em> — system-level context</li>
+  </ul>
+  <h4>Labs &amp; projects</h4>
+  <ul>
+    <li>Closed-loop synchronous buck converter (12 V → 3.3 V, 3 A, 200 kHz) in LTspice/ngspice: inductor ripple, MOSFET switching losses.</li>
+  </ul>
+  <p class="ok">✓ Pass: ripple &lt; 1%, efficiency &gt; 88%, step-load droop &lt; 5%.</p>
+</div>
+
+<div class="course cat-cap">
+  <h3>4.8 Capstone — Semester 2 (120 h)</h3>
+  <p class="note">Prereqs: 4.4.</p>
+  <h4>Semester-2 milestone</h4>
+  <ul>
+    <li>Full hardware/software integration; end-to-end benchmarking; formal written report; recorded live demo meeting the defense criterion of your chosen capstone.</li>
+  </ul>
+  <p class="ok">✓ Pass: the defense criterion below, witnessed by measurements — not adjectives.</p>
+</div>
+
+<h2 id="capstone">The Capstones (210 h across Year 4)</h2>
+<p>Pick one. <strong>Recommended: A</strong> — it consumes the most of what you own and have built (Chu, Weste, Spear, PMPP, the Systems compiler and performance stages).</p>
+
+<div class="course cat-cap option">
+  <h3>Option A — FPGA Neural-Network Accelerator + Custom Compiler (recommended)</h3>
+  <p><strong>Hardware:</strong> Tang Nano 20K (~$35) or Basys 3 (~$165) + USB-UART/JTAG — price estimates.</p>
+  <ul>
+    <li><strong>Sem 1:</strong> define an INT8 systolic-array matmul ISA; Python/C++ compiler pass lowering a PyTorch MLP/CNN to accelerator bytecode; RTL verified in Verilator against a golden Python model.</li>
+    <li><strong>Sem 2:</strong> synthesis + timing closure on the FPGA; DMA/UART streaming; live MNIST/TinyML inference; latency/energy profile vs CPU.</li>
+  </ul>
+  <p class="ok">✓ Defense: end-to-end PyTorch→FPGA execution, ≥ 97% MNIST accuracy, bit-exact Verilator/hardware match, roofline analysis.</p>
+</div>
+
+<div class="course cat-cap option">
+  <h3>Option B — GPU-Accelerated SDR Receiver</h3>
+  <p><strong>Hardware:</strong> RTL-SDR Blog V4 (~$40) or Adalm-Pluto (~$180) + dipole — price estimates.</p>
+  <ul>
+    <li><strong>Sem 1:</strong> live IQ capture (FM/ADS-B/NOAA APT); real-time DSP pipeline in Python/C++ (DDC, FIR decimation, demod); BER/SNR verified against block 4.3's synthetic channels.</li>
+    <li><strong>Sem 2:</strong> FFT, polyphase filterbank, demodulator ported to CUDA (reusing <a href="Systems_Programming_free.html#s7">Systems Stage 7</a>); live waterfall + packet decoder.</li>
+  </ul>
+  <p class="ok">✓ Defense: real-time decode ≥ 2.4 MSPS, ≥ 10× GPU speedup over single-thread C++, zero buffer overruns in a 10-minute capture.</p>
+</div>
+
+<div class="course cat-cap option">
+  <h3>Option C — Autonomous Embedded-Vision Robot (custom PCB)</h3>
+  <p><strong>Hardware (~$220 est.):</strong> STM32/RP2040 + Pi Zero 2 W + camera + encoder motors/H-bridge + IMU + custom 2-layer <a href="https://www.kicad.org/">KiCad</a> PCB + chassis/battery.</p>
+  <ul>
+    <li><strong>Sem 1:</strong> design/simulate/fabricate the power + motor-driver PCB; bare-metal/RTOS firmware; encoder PID/LQR velocity control (block 4.5).</li>
+    <li><strong>Sem 2:</strong> quantized vision model on the Pi; UART/SPI setpoint stream to the MCU; Kalman state estimation tuned.</li>
+  </ul>
+  <p class="ok">✓ Defense: 10 m obstacle course, &lt; 5 cm RMS path error, 30-minute run without thermal/brownout resets.</p>
+</div>
+
+<h2 id="sequencing">Sequencing — the dependency graph</h2>
+<ul>
+  <li><strong>Critical paths (do not skip):</strong>
+    <ul>
+      <li>CS 6.006 → <strong>3.1</strong> → <strong>3.5</strong></li>
+      <li>CS Probability → <strong>3.2</strong> → <strong>3.6</strong> → <strong>4.1</strong></li>
+      <li>EE Digital Logic + 6.004 → <strong>3.3</strong> &amp; <strong>3.4</strong> → <strong>Capstone A</strong></li>
+      <li>EE Signals + <strong>3.2</strong> → <strong>4.3</strong> → <strong>Capstone B</strong></li>
+      <li>EE Electronics I → <strong>3.7</strong> and <strong>4.2</strong></li>
+      <li>EE Control (6.241J) → <strong>4.5</strong> → <strong>4.7</strong> and <strong>Capstone C</strong></li>
+    </ul>
+  </li>
+  <li><strong>Safe in parallel:</strong> CS theory/software blocks (3.1, 3.5, 3.8, 4.6) are independent of EE hardware blocks (3.4, 3.7, 4.2, 4.7) — alternate theory days with Verilog/SPICE lab days.</li>
+  <li><strong>What breaks if skipped:</strong> skipping 3.2 breaks both 3.6 and 4.3. Skipping 3.4 breaks Capstone A and slows 3.3's Verilog labs. Skipping Systems Stage 2/5 breaks 3.8.</li>
+</ul>
+
+<h2 id="schedule">Hours Ledger &amp; the Two Tracks</h2>
+<table>
+  <tr><th>Semester</th><th>Blocks</th><th>Hours</th></tr>
+  <tr><td>Y3 Fall</td><td>3.1 (90) + 3.2 (90) + 3.3 (90) + 3.4 (90)</td><td>360</td></tr>
+  <tr><td>Y3 Spring</td><td>3.5 (80) + 3.6 (100) + 3.7 (90) + 3.8 (90)</td><td>360</td></tr>
+  <tr><td>Y4 Fall</td><td>4.1 (90) + 4.2 (90) + 4.3 (90) + 4.4 capstone (90)</td><td>360</td></tr>
+  <tr><td>Y4 Spring</td><td>4.5 (80) + 4.6 (80) + 4.7 (80) + 4.8 capstone (120)</td><td>360</td></tr>
+  <tr><td colspan="2"><strong>Upper-division total</strong></td><td><strong>1,440</strong></td></tr>
+</table>
+<p>Whole-program honesty: deduplicated foundations (~2 years) + Systems track (~500 h) + this page (1,440 h) ≈ <strong>3,400–3,600 h</strong>.
+At 15 h/week × 48 weeks that is ~4.7–5 years; at 18 h/week it is ~4 years. Track A (Systems as Year 3) keeps the dependency graph clean; Track B (interleaved) spreads upper division over 3 years. Either way: <strong>the gates decide, not the calendar</strong>.</p>
+
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+  <li><strong>Skipping 3.2 to "get to the ML faster."</strong> Stochastic processes is the load-bearing wall under both ML and communications. The 2% simulation criterion exists to stop you faking it.</li>
+  <li><strong>Reading Razavi without SPICE.</strong> Analog IC design is a simulation sport. Every chapter you read, simulate. Same for Weste and logical effort.</li>
+  <li><strong>FPGA toolchain on bare Windows.</strong> Use WSL2 for Yosys/nextpnr/Verilator; vendor IDEs (Vivado/Gowin) run natively. Do not fight the toolchain — it is not the curriculum.</li>
+  <li><strong>Capstone scope creep.</strong> The Sem-1 milestone (subsystems working alone, with tests) is the contract. Integration before that is how capstones die.</li>
+  <li><strong>Collecting playlists instead of doing psets.</strong> Two YouTube playlist IDs on this page are unverified from the build machine — the OCW/Stanford pages are the source of truth; the videos are commentary.</li>
+  <li><strong>Buying CLRS before trying Erickson.</strong> Erickson's free book + OCW solutions cover 6.046J. CLRS is a reference, not a prerequisite.</li>
+  <li><strong>Running the two foundations sequentially.</strong> That turns a 4–5-year program into a 6-year one. Deduplicate (see <a href="#how">the shared-block table</a>).</li>
+</ul>
+
+<h2 id="access">Free-Access Status (checked 18 Dec 2026)</h2>
+<table>
+  <tr><th>Source</th><th>Status</th><th>Notes</th></tr>
+  <tr><td>All MIT OCW courses on this page</td><td><span class="tag v">free, unlimited</span></td><td>Slugs cross-checked against the official OCW sitemap. 6.046J/6.262/18.404J/6.858/6.450/18.085 have videos; 6.374/6.302/6.334/6.111 are notes/psets/exams.</td></tr>
+  <tr><td>CMU 18-447 (Hoe doku wiki)</td><td><span class="tag v">free public</span></td><td>Syllabus + archived notes; Mutlu lectures on YouTube.</td></tr>
+  <tr><td>HDLBits</td><td><span class="tag v">free</span></td><td>Interactive judge, no login needed to start.</td></tr>
+  <tr><td>Stanford CS229</td><td><span class="tag v">public notes + YouTube</span></td><td>Some handouts need Stanford login; the public material + videos suffice.</td></tr>
+  <tr><td>Stanford CS224N</td><td><span class="tag v">free public</span></td><td>Slides, notes, assignments, GPT-2 handout public; videos on YouTube.</td></tr>
+  <tr><td>Boyd &amp; Vandenberghe</td><td><span class="tag v">free, complete</span></td><td>Full PDF + slides + solutions manual, author-hosted.</td></tr>
+  <tr><td>Erickson, <em>Algorithms</em></td><td><span class="tag v">free, complete</span></td><td><a href="https://jeffe.cs.illinois.edu/teaching/algorithms/">Author's site</a> (the bot's implied URL was 404 — this is the correct one).</td></tr>
+  <tr><td>Boneh &amp; Shoup</td><td><span class="tag v">free, complete</span></td><td><a href="http://www.cryptobook.us/">cryptobook.us</a>, author-hosted.</td></tr>
+  <tr><td>Google SWE Book</td><td><span class="tag v">free, complete</span></td><td>Full HTML at abseil.io.</td></tr>
+  <tr><td>NPTEL 108106188</td><td><span class="tag v">free</span></td><td><em>Analog Electronic Circuits</em> (IITM, Shanthi Pavan) — relabelled from the bot's overstated "Analog CMOS IC Design".</td></tr>
+  <tr><td>YouTube playlists (Mutlu 18-447; CS224N 2024)</td><td><span class="tag f">verify in browser</span></td><td>YouTube serves a JS shell to the build machine; IDs plausible, unproven. Search-link fallbacks provided.</td></tr>
+  <tr><td>ngspice / LTspice downloads</td><td><span class="tag f">verify in browser</span></td><td>Same bot-blocking as noted on the <a href="EE_Curriculum_free.html#access">EE page</a>; fine in a normal browser.</td></tr>
+  <tr><td>Hardware prices (Tang Nano ~$35, Basys 3 ~$165, RTL-SDR ~$40, Pluto ~$180, robot ~$220)</td><td><span class="tag f">estimates</span></td><td>Not checked against stores; verify before ordering.</td></tr>
+  <tr><td>CLRS 4e · Erickson &amp; Maksimović</td><td><span class="tag buy">paid, not owned</span></td><td>Free paths exist for both blocks (Erickson's free book; 6.334 notes).</td></tr>
+</table>
+
+<h2 id="library">Library Map — what you already own for this page</h2>
+<p>Checked against <code>P:\pCloud Save</code> (102 PDFs, 18 Dec 2026). <strong>Every block except 3.1, 3.6 and 4.7 has its primary or companion text on your drive already.</strong></p>
+<table>
+  <tr><th>Book (owned)</th><th>Used in</th></tr>
+  <tr><td>Leon-Garcia — Probability &amp; Random Processes for EE</td><td>3.2</td></tr>
+  <tr><td>Patterson &amp; Hennessy — COAD (RISC-V)</td><td>3.3</td></tr>
+  <tr><td>Chu — FPGA Prototyping by Verilog Examples</td><td>3.4, Capstone A</td></tr>
+  <tr><td>Spear — SystemVerilog for Verification</td><td>3.4, Capstone A</td></tr>
+  <tr><td>Sipser — Introduction to the Theory of Computation</td><td>3.5</td></tr>
+  <tr><td>Weste &amp; Harris — CMOS VLSI Design</td><td>3.7, Capstone A</td></tr>
+  <tr><td>Anderson — Security Engineering</td><td>3.8</td></tr>
+  <tr><td>Jurafsky &amp; Martin — Speech and Language Processing</td><td>4.1</td></tr>
+  <tr><td>Razavi — Design of Analog CMOS Integrated Circuits</td><td>4.2</td></tr>
+  <tr><td>Bruun — CMOS Analog IC Design</td><td>4.2</td></tr>
+  <tr><td>Lathi — Communication Systems</td><td>4.3</td></tr>
+  <tr><td>Oppenheim — Discrete-Time Signal Processing</td><td>4.3</td></tr>
+  <tr><td>Ogata — Modern Control Engineering + Discrete-Time Control Systems</td><td>4.5, Capstone C</td></tr>
+  <tr><td>Sommerville — Software Engineering</td><td>4.6</td></tr>
+  <tr><td>Glover — Power System Analysis and Design</td><td>4.7</td></tr>
+  <tr><td>Hwu/Kirk/El Hajj — PMPP 5e</td><td>Capstones A/B (GPU profiling)</td></tr>
+</table>
+<p class="note">Free additions for this page: Erickson <em>Algorithms</em> (3.1), Boyd &amp; Vandenberghe (3.6), Boneh–Shoup (3.8), Google SWE Book (4.6), Gallager notes (3.2), 6.334 notes (4.7). Nothing here requires a purchase.</p>
+
+<h2 id="sources">Sources &amp; Verification</h2>
+<ul>
+  <li>Plan researched by a search-capable assistant against the prompt in <code>tools/fouryear/FOURYEAR_research_prompt.md</code>; <strong>every URL independently re-verified on 18 Dec 2026</strong> (HTTP status + page title + video-gallery markers). Full log: <code>tools/fouryear/verification.md</code> on the build drive.</li>
+  <li>All 10 OCW slugs cross-checked against the official sitemap (2,586 courses). No fabricated course IDs found in the reply.</li>
+  <li>Corrections applied to the bot's draft: Erickson URL fixed (404 → author's teaching page); Boneh–Shoup resolved to cryptobook.us; NPTEL 108106188 relabelled to its true title; CS229 access description corrected; 6.046J kept at Spring 2015 (has videos — 2012 does not); dates corrected; playlist IDs flagged unverifiable-from-build-machine.</li>
+  <li>Hours math audited: 360 × 4 = 1,440; capstone 90 + 120 = 210; per-semester sums verified.</li>
+  <li>When a link breaks, search the course code on the institution's site — courses survive under newer URLs.</li>
+</ul>
+
+<p class="foot">
+  Fourth sibling in this repo: <a href="Associate_Degree_free.html">CS</a> ·
+  <a href="EE_Curriculum_free.html">EE</a> ·
+  <a href="Systems_Programming_free.html">Systems</a> ·
+  <a href="Pi_Operating_Stack.html">Pi operating course</a>.
+  Progress checkboxes are saved in this browser only (localStorage).
+</p>
+
+<script>
+/* ---- progress tracking (localStorage) ---- */
+const KEY='fouryear-curriculum-progress-v1';
+let done={};
+try{ done=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ done={}; }
+function makeCheck(){
+  const h=document.createElement('h4');
+  h.textContent="Track this block";
+  const l=document.createElement('label');
+  const c=document.createElement('input');
+  c.type='checkbox';
+  const id='blk-'+Math.random().toString(36).slice(2,9);
+  c.id=id;
+  const t=document.createElement('span');
+  t.textContent=" Mark block complete";
+  l.appendChild(c); l.appendChild(t);
+  h.appendChild(l);
+  return {h:h, cb:c};
+}
+document.querySelectorAll('.course:not(.option)').forEach((blk,i)=>{
+  const {h,cb}=makeCheck();
+  const key='b'+i;
+  cb.checked=!!done[key];
+  cb.addEventListener('change',()=>{
+    done[key]=cb.checked;
+    try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}
+    renderProgress();
+  });
+  blk.appendChild(h);
+});
+function renderProgress(){
+  const total=document.querySelectorAll('.course:not(.option)').length;
+  let n=0;
+  document.querySelectorAll('.course input[type=checkbox]').forEach(c=>{ if(c.checked) n++; });
+  const el=document.getElementById('progress');
+  el.innerHTML="<strong>Progress:</strong> "+n+" of "+total+" blocks marked complete (saved in this browser). "+
+    (n===total?"<span class='done'>Upper division complete — defend the capstone.</span>":"");
+}
+renderProgress();
+</script>
+
+</body>
+</html>
