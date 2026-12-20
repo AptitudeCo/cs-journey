@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering software and open alternatives</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;max-width:760px;margin:3rem auto;padding:0 1rem;color:#222;line-height:1.6}
+  h1{border-bottom:3px solid #1a4f8b;padding-bottom:.3rem}
+  a{color:#0b4f9e}
+  li{margin-bottom:1rem}
+  .muted{color:#666;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<h1>Engineering software and open alternatives</h1>
+<p>Free, downloadable tools and open alternatives for the packages named in the EE software overview —
+  MATLAB/Simulink, PSIM, LabVIEW, LTspice, Multisim, ETAP, Python, Arduino + Raspberry Pi and NPTEL —
+  alongside the SPICE tools used in <a href="EE_Curriculum_free.html">the EE curriculum</a> and
+  <a href="Four_Year_CS_EE.html">the four-year CS/EE curriculum</a>. Link statuses checked 19 Dec 2026;
+  sites that blocked this machine are flagged in the entries.</p>
+
+<ul>
+  <li><p><strong>SPICE</strong> — an abbreviation of <em>Simulation Program with Integrated Circuit Emphasis</em>.
+    It was originally one specific program, developed at UC Berkeley in the early 1970s, which simulated analog
+    circuits numerically from a text netlist (DC operating point, transient, and AC analysis). Today the name also
+    means the whole family of descendant simulators that speak the same netlist language and use the same device
+    models.</p></li>
+
+  <li><p><strong>ngspice</strong> — open-source SPICE for Windows, Linux and macOS; the simulator used for most
+    labs in the EE pages (rectifier + LC filter, CMOS inverter chains, Sky130 transistor-level blocks, buck
+    converters). Download: <a href="https://ngspice.sourceforge.io/download.html">ngspice.sourceforge.io/download.html</a>.
+    Returned 200 from this machine on 19 Dec 2026; earlier checks were blocked here, so use a normal browser if
+    the site misbehaves.</p></li>
+
+  <li><p><strong>LTspice</strong> — free SPICE from Analog Devices, fast switching models and the industry default
+    for power electronics; used in the op-amp and synchronous buck-converter labs. Get it from Analog Devices via
+    <a href="https://www.analog.com/">analog.com</a> or <a href="https://www.ltspice.com/">ltspice.com</a>.
+    Both time out from this machine (bot protection) — verify and download in a browser; the EE page's access
+    table records the same caveat.</p></li>
+
+  <li><p><strong>Falstad Circuit Simulator</strong> — no download, runs in the browser. Good for instantly trying a
+    topology, phasors and filters before building it in SPICE; it is not a substitute for real SPICE device models.
+    <a href="https://www.falstad.com/circuit/">falstad.com/circuit</a> — returned 200 on 19 Dec 2026.</p></li>
+
+  <li><p><strong>Original Berkeley SPICE source</strong> — downloadable, but of historical interest only. For the
+    work in these curricula, use ngspice or LTspice, which are the maintained descendants of that program.</p></li>
+
+  <li><p><strong>MATLAB / Simulink</strong> — MATLAB is named in the EE page (MIT 6.241J MATLAB/Octave labs,
+    6.341 MATLAB problems, and GNU Octave described as MATLAB-compatible); Simulink is not mentioned anywhere.
+    Open routes for the block-diagram role: <a href="https://www.scilab.org/software/xcos">Xcos</a> (part of
+    Scilab), <a href="https://www.openmodelica.org/">OpenModelica</a>,
+    <a href="https://docs.sciml.ai/ModelingToolkit/stable/">ModelingToolkit.jl</a>, and for control algorithms
+    <a href="https://www.python-control.org/">python-control</a> (already cited in Four_Year_CS_EE.html). None
+    is a literal drop-in for Simulink/Simscape libraries, but Xcos is the closest teaching substitute.</p></li>
+
+  <li><p><strong>PSIM</strong> — commercial power-electronics and motor-drive simulator (converter loss, drive
+    efficiency, conducted EMI, code generation), now branded Siemens Simcenter PSIM:
+    <a href="https://www.powersimtech.com/">powersimtech.com</a> →
+    <a href="https://www.siemens.com/en-us/products/simcenter/systems-simulation/psim/">Siemens product page</a>.
+    No student/free download was visible on the official page. (<em>powersim.com</em> is a different company.)
+    Free/open substitutes: ngspice / LTspice, OpenModelica,
+    <a href="https://www.plexim.com/products/plecs">PLECS</a> (commercial), and
+    <a href="https://github.com/upb-lea/gym-electric-motor">gym-electric-motor</a> for drive control in Python.
+    None reproduces PSIM's loss/EMI workflow exactly.</p></li>
+
+  <li><p><strong>LabVIEW (NI)</strong> — proprietary graphical programming for instrumentation, data acquisition
+    and control; current tiers are on <a href="https://www.ni.com/en/shop/labview.html">NI's shop page</a>.
+    NI once offered a free non-commercial Community Edition, but no live page for it was found on the restructured
+    site — verify in a browser. Open options: <a href="https://epics-controls.org/">EPICS</a>,
+    <a href="https://pyvisa.readthedocs.io/en/latest/">PyVISA</a> for SCPI instrument control from Python, plus
+    Python/Jupyter for dashboards. No open tool matches LabVIEW's drag-and-drop environment, but the function is
+    coverable.</p></li>
+
+  <li><p><strong>NI Multisim</strong> — schematic capture plus interactive SPICE aimed at teaching; commercial,
+    with a browser edition at <a href="https://www.multisim.com/live/">Multisim Live</a> (check its current
+    free/paid limits). Free substitutes already on the EE page: KiCad + ngspice (the closest full
+    schematic-to-PCB path), Falstad, LTspice, and <a href="https://www.ti.com/tool/TINA-TI">TINA-TI</a> from TI
+    (check its licence terms).</p></li>
+
+  <li><p><strong>ETAP</strong> — commercial Windows suite for power-system analysis: load flow, short circuit, arc
+    flash, protection and stability (<a href="https://www.etap.com/">etap.com</a>). No student/free path was found
+    from the obvious education URLs. Open options: <a href="https://opendss.epri.com/">OpenDSS</a>,
+    <a href="https://github.com/MATPOWER/matpower">MATPOWER</a> (matpower.org returned 406 to this machine — fine
+    in a browser), <a href="https://pandapower.readthedocs.io/en/latest/">pandapower</a> and
+    <a href="https://pypsa.org/">PyPSA</a>. They cover load flow, OPF and planning well — the EE page already
+    proposes a Python/MATPOWER 3-bus load-flow project — but not ETAP's arc-flash/protection workflow.</p></li>
+
+  <li><p><strong>Arduino + Raspberry Pi</strong> — low-cost prototyping platforms rather than packages needing
+    substitutes: <a href="https://www.arduino.cc/">arduino.cc</a>,
+    <a href="https://www.raspberrypi.com/">raspberrypi.com</a> (403 to this machine, browser fine). The EE pages
+    already name Arduino (PID lab, <a href="https://www.tinkercad.com/">Tinkercad</a>), RP2040/Pico, STM32, ESP32
+    and a Pi Zero 2 W, so the category is covered in practice even though the string "Raspberry Pi" never appears.
+    Alternatives in the same role: ESP32, STM32 Nucleo, RP2040 Pico, BeagleBone, micro:bit.</p></li>
+
+  <li><p><strong>Python</strong> — general-purpose programming and scientific stack
+    (<a href="https://www.python.org/">python.org</a>). Heavily covered across the CS page, EE page, Four-Year page
+    and Systems page: numpy/scipy/sympy, phasor solvers, field solvers, control and load-flow projects.</p></li>
+
+  <li><p><strong>NPTEL</strong> — course provider, not software (<a href="https://nptel.ac.in/">nptel.ac.in</a>).
+    Referenced 67 times in the EE page and 6 in the Four-Year page; no download needed.</p></li>
+</ul>
+
+<p class="muted">See also: the tools table and lab ladder in
+  <a href="EE_Curriculum_free.html">EE_Curriculum_free.html</a>, and the access-status table in
+  <a href="Four_Year_CS_EE.html">Four_Year_CS_EE.html</a>.</p>
+
+</body>
+</html>
