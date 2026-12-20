@@ -7,6 +7,7 @@
 <style>
   body{font-family:Segoe UI,Arial,sans-serif;max-width:760px;margin:3rem auto;padding:0 1rem;color:#222;line-height:1.6}
   h1{border-bottom:3px solid #1a4f8b;padding-bottom:.3rem}
+  h2{margin-top:2rem;border-bottom:1px solid #ccc;padding-bottom:.2rem}
   a{color:#0b4f9e}
   li{margin-bottom:1rem}
   .muted{color:#666;font-size:.9rem}
@@ -96,15 +97,40 @@
 
   <li><p><strong>Python</strong> — general-purpose programming and scientific stack
     (<a href="https://www.python.org/">python.org</a>). Heavily covered across the CS page, EE page, Four-Year page
-    and Systems page: numpy/scipy/sympy, phasor solvers, field solvers, control and load-flow projects.</p></li>
+    and Systems page: numpy/scipy/sympy, phasor solvers, field solvers, control and load-flow projects. The
+    <a href="pedagogy/index.html">one-year cryptography curriculum</a> also uses it for toy Feistel ciphers,
+    HMAC, textbook-RSA breaks, small polynomial solvers and the Month 12 capstone.</p></li>
 
   <li><p><strong>NPTEL</strong> — course provider, not software (<a href="https://nptel.ac.in/">nptel.ac.in</a>).
     Referenced 67 times in the EE page and 6 in the Four-Year page; no download needed.</p></li>
 </ul>
 
+<h2>Cryptography tools from the one-year pedagogy page</h2>
+<p>The live <a href="https://aptitudeco.github.io/cs-journey/pedagogy/">One-Year Cryptography Curriculum</a>
+  (local copy: <a href="pedagogy/index.html">pedagogy/index.html</a>) introduces two free tools in Week 0 and uses
+  them all year. Every link in this section returned 200 on 19 Dec 2026.</p>
+
+<ul>
+  <li><p><strong>CrypTool</strong> — free crypto e-learning suite with clickable demonstrations, the tool family
+    Esslinger's book is built around. Three doors:
+    <a href="https://crypto.online/">CrypTool-Online</a> (browser, nothing to install),
+    <a href="https://www.cryptool.org/en/ct1/downloads/">CrypTool 1</a> (Windows GUI, classical methods) and
+    <a href="https://www.cryptool.org/en/ct2/downloads/">CrypTool 2</a> (workflow-based, modern primitives).
+    Used in Months 1–4 for Caesar/Vigenère frequency analysis, ECB vs CBC ciphertext images and SageMath
+    exercises. Main site: <a href="https://www.cryptool.org/en/">cryptool.org</a>.</p></li>
+
+  <li><p><strong>SageMath</strong> — free open-source mathematics system with number theory, finite fields and
+    lattices. Start in the browser with <a href="https://sagecell.sagemath.org/">SageCell</a>; install later from
+    the <a href="https://www.sagemath.org/download.html">download page</a> and follow the
+    <a href="https://doc.sagemath.org/html/en/tutorial/">tutorial</a>. Week 0 covers modular inverse, factoring,
+    GF(2^8) inversion and a matrix square; Months 4–12 use it for CRT, toy discrete logs, lattice reduction,
+    syndrome decoding and capstone code. Main site: <a href="https://www.sagemath.org/">sagemath.org</a>.</p></li>
+</ul>
+
 <p class="muted">See also: the tools table and lab ladder in
-  <a href="EE_Curriculum_free.html">EE_Curriculum_free.html</a>, and the access-status table in
-  <a href="Four_Year_CS_EE.html">Four_Year_CS_EE.html</a>.</p>
+  <a href="EE_Curriculum_free.html">EE_Curriculum_free.html</a>, the access-status table in
+  <a href="Four_Year_CS_EE.html">Four_Year_CS_EE.html</a>, and the
+  <a href="pedagogy/index.html">one-year cryptography curriculum</a>.</p>
 
 </body>
 </html>
